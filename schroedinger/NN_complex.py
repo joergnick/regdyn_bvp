@@ -65,7 +65,8 @@ def make_laplacian_jacobian_re_im(d, hidden_size, depth=4):
     # - forward_laplacian(params, x): u and Delta u at the nodes x (d, M), propagating value, gradient and Laplacian
     #   through the layers (h = tanh(z): grad h = s1 grad z, Delta h = s1 Delta z + s2 |grad z|^2, s_k = tanh^(k)(z))
     # - jacobian(params, x, a, b): the rows of Re J and Im J, J = a du/dparams + b d(Delta u)/dparams (a, b complex),
-    #   shape (2, M, n_params), by one backward pass per row type through the forward Laplacian graph; every weight
+    #   shape (2, M, n_params), by one backward pass per row type through the forward Laplacian graph (a may also be
+    #   one coefficient per node, shape (M,), e.g. 1 / tau + i theta V(x)); every weight
     #   block is a sum of outer products per node, so all nodes are handled by batched array operations.
     shapes = [(hidden_size, d), (hidden_size, 1)]
     for _ in range(depth - 1):
@@ -99,10 +100,12 @@ def make_laplacian_jacobian_re_im(d, hidden_size, depth=4):
         return out[:, 0] + 1j * out[:, 1], out_lap[:, 0] + 1j * out_lap[:, 1]
 
     def backward(p, h, lap, cache, alpha, beta):
-        # gradient of sum_c alpha_c out_c + beta_c (Delta out)_c per node, in the parameter layout
+        # gradient of sum_c alpha_c out_c + beta_c (Delta out)_c per node, in the parameter layout (alpha: (2,) or
+        # per node (M, 2))
         M = h.shape[0]
         W_out = p[-2]
-        grads = [alpha[None, :, None] * h[:, None, :] + beta[None, :, None] * lap[:, None, :],
+        alpha_ = alpha if alpha.ndim == 2 else alpha[None]
+        grads = [alpha_[:, :, None] * h[:, None, :] + beta[None, :, None] * lap[:, None, :],
                  jnp.broadcast_to(alpha, (M, 2))]
         h_bar = jnp.broadcast_to(alpha @ W_out, h.shape)
         lap_bar = jnp.broadcast_to(beta @ W_out, h.shape)
@@ -124,8 +127,8 @@ def make_laplacian_jacobian_re_im(d, hidden_size, depth=4):
         p, h, lap, cache = forward_pass(params, x)
         a, b = jnp.asarray(a, dtype=jnp.complex128), jnp.asarray(b, dtype=jnp.complex128)
         # Re J = Re(a) du_re - Im(a) du_im + Re(b) dlap_re - Im(b) dlap_im, Im J likewise
-        re = backward(p, h, lap, cache, jnp.stack([a.real, -a.imag]), jnp.stack([b.real, -b.imag]))
-        im = backward(p, h, lap, cache, jnp.stack([a.imag, a.real]), jnp.stack([b.imag, b.real]))
+        re = backward(p, h, lap, cache, jnp.stack([a.real, -a.imag], axis=-1), jnp.stack([b.real, -b.imag]))
+        im = backward(p, h, lap, cache, jnp.stack([a.imag, a.real], axis=-1), jnp.stack([b.imag, b.real]))
         return jnp.stack([re, im])
 
     return jit(forward_laplacian), jit(jacobian)

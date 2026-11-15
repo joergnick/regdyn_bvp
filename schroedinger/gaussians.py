@@ -85,18 +85,20 @@ def _moments_interval_series(A, B, C, n_max, lo, hi, terms=60):
     # several intervals are handled in one call.
     m, h = 0.5 * (lo + hi), 0.5 * (hi - lo)
     B_s, C_s = B - 2 * A * m, C - A * m ** 2 + B * m
-    def next_coefficient(carry, j):
-        p_prev, p_j = carry
-        p_next = (B_s * p_j - 2 * A * p_prev) / (j + 1)
-        return (p_j, p_next), p_next
-
-    # lax.scan instead of a python loop keeps the compile time short
-    _, p_rest = jax.lax.scan(next_coefficient, (jnp.ones_like(B_s), B_s), jnp.arange(1, terms - 1))
-    p = jnp.concatenate([jnp.stack([jnp.ones_like(B_s), B_s], axis=-1), jnp.moveaxis(p_rest, 0, -1)], axis=-1)
     q = np.arange(n_max + terms)
     I = (1 + (-1.0) ** q) / (q + 1) * jnp.asarray(h)[..., None] ** (q + 1)  # (..., n_max + terms)
-    S = jnp.exp(C_s)[..., None] * jnp.einsum("...j,...nj->...n", p, I[..., np.add.outer(np.arange(n_max + 1),
-                                                                                         np.arange(terms))])
+
+    # S_n = sum_j p_j I_{n + j}, accumulated while the p_j are generated (lax.scan: short compile time; no array of
+    # all terms: memory ~ (n_max + 1) instead of terms times the shape of A)
+    def add_term(carry, j):
+        p_prev, p_j, S = carry
+        S = S + p_j[..., None] * jax.lax.dynamic_slice_in_dim(I, j, n_max + 1, axis=-1)
+        p_next = (B_s * p_j - 2 * A * p_prev) / (j + 1)
+        return (p_j, p_next, S), None
+
+    S0 = jnp.ones_like(B_s)[..., None] * I[..., :n_max + 1]  # p_0 = 1
+    (_, _, S), _ = jax.lax.scan(add_term, (jnp.ones_like(B_s), B_s, S0), jnp.arange(1, terms))
+    S = jnp.exp(C_s)[..., None] * S
     if np.ndim(m) == 0 and m == 0:
         return S
     n, i = np.meshgrid(np.arange(n_max + 1), np.arange(n_max + 1), indexing="ij")
@@ -110,16 +112,20 @@ def _moments_interval_erf(A, B, C, n_max, lo, hi):
     # z = i sqrt(A) (x - B/(2A)), which follows from erf(-iz) = 1 - exp(-z^2) w(z). For Im z < 0 we use
     # w(z) = 2 exp(-z^2) - w(-z), where exp(-A x^2 + B x + C - z^2) = exp(B^2/(4A) + C) is the Gaussian's peak.
     # Writing everything in terms of w avoids the overflow of erf for complex arguments.
+    # The peak terms 2 exp(B^2/(4A) + C) cancel exactly if both endpoints lie on the same side (center of the
+    # Gaussian outside the interval); they are only added if the sides differ, which avoids the cancellation.
     def F(x):
         z = 1j * jnp.sqrt(A) * (x - B / (2 * A))
         upper = jnp.imag(z) >= 0
         e_w = jnp.exp(-A * x ** 2 + B * x + C) * faddeeva_upper(jnp.where(upper, z, -z))
-        return -0.5 * jnp.sqrt(jnp.pi / A) * jnp.where(upper, e_w, 2 * jnp.exp(B ** 2 / (4 * A) + C) - e_w)
+        return jnp.where(upper, e_w, -e_w), jnp.where(upper, 0.0, 1.0)
 
     # Integration by parts now has boundary terms:  M_{n+1} = (B M_n + n M_{n-1} - [x^n exp(...)]_lo^hi) / (2A)
     e_hi = jnp.exp(-A * hi ** 2 + B * hi + C)
     e_lo = jnp.exp(-A * lo ** 2 + B * lo + C)
-    moments = [F(hi) - F(lo)]
+    (s_hi, lower_hi), (s_lo, lower_lo) = F(hi), F(lo)
+    peak = jnp.where(lower_hi != lower_lo, 2 * jnp.exp(B ** 2 / (4 * A) + C) * (lower_hi - lower_lo), 0.0)
+    moments = [-0.5 * jnp.sqrt(jnp.pi / A) * (s_hi - s_lo + peak)]
     for n in range(n_max):
         previous = n * moments[n - 1] if n > 0 else 0
         moments.append((B * moments[n] + previous - (hi ** n * e_hi - lo ** n * e_lo)) / (2 * A))

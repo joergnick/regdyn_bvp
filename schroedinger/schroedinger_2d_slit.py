@@ -2,7 +2,7 @@ import os.path
 import time
 
 from gaussians_2d import *
-from schroedinger_1d import FOLDER
+from schroedinger_1d import FOLDER_2D as FOLDER
 import scipy.sparse as sp
 from scipy.sparse.linalg import splu
 import matplotlib.pyplot as plt

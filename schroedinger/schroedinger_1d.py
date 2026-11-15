@@ -10,6 +10,8 @@ import pickle
 jax.config.update("jax_enable_x64", True)
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
+FOLDER_1D = os.path.join(FOLDER, "1d_plots")
+FOLDER_2D = os.path.join(FOLDER, "2d_plots")
 
 # 1D linear Schrödinger equation on [-pi, pi] with homogeneous Dirichlet boundary conditions:
 #     i u_t = - u_xx,     u(-pi) = u(pi) = 0.

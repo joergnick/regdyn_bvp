@@ -3,7 +3,7 @@ import pickle
 import time
 
 from NN_complex import make_forward_re_im, make_laplacian_jacobian_re_im
-from schroedinger_1d import FOLDER
+from schroedinger_1d import FOLDER_2D as FOLDER
 from schroedinger_2d_slit import X0, K_MOMENTUM, SIGMA, SLIT, STRIP, fd_reference_cached
 import jax
 from jax import jit, vmap, random, numpy as jnp
@@ -125,10 +125,13 @@ def network_derivatives(forward):
 
 class ThetaSchroedingerNN2D:
     def __init__(self, params, forward, reg_eps, gauss_iter_steps, theta=0.5, lambda_dampening=1.0, alpha=1.0,
-                 damping=0.9, n_nodes=5, panel=0.5, recompute_jacobian=False, batched=None):
+                 damping=0.9, n_nodes=5, panel=0.5, recompute_jacobian=False, batched=None, quadrature=None,
+                 operator=None):
+        # operator: (D, W) for u_t = i (D Delta u - W(x) u) (W(x) of the nodes x (2, M)) instead of u_t = i Delta u
         # batched: (forward_laplacian, jacobian) of NN_complex.make_laplacian_jacobian_re_im: u, Delta u and the
         # volume Jacobian for all nodes at once in closed form (same values as the autodiff of network_derivatives)
         self.batched = batched
+        self.operator = operator
         # recompute_jacobian: Gauss-Newton with the Jacobian (and system matrix) of the current iterate instead of
         # the Jacobian frozen at p_n
         self.recompute_jacobian = recompute_jacobian
@@ -140,8 +143,11 @@ class ThetaSchroedingerNN2D:
         self.alpha = alpha
         self.damping = damping
         self.fn = network_derivatives(forward)
-        self.xx, self.w = quadrature_omega(n_nodes, panel)
-        self.xx_border, self.w_border, self.tangent = quadrature_gamma(n_nodes, panel)
+        # quadrature: (nodes, weights) of Omega and (nodes, weights, tangent directions) of Gamma as returned by
+        # quadrature_omega and quadrature_gamma, for other geometries (default: the slit)
+        if quadrature is None:
+            quadrature = quadrature_omega(n_nodes, panel) + quadrature_gamma(n_nodes, panel)
+        self.xx, self.w, self.xx_border, self.w_border, self.tangent = quadrature
         # the volume Jacobian is assembled in chunks of nodes (memory); padded with nodes of weight 0
         self.chunk = 1024
         pad = -self.xx.shape[1] % self.chunk
@@ -154,7 +160,9 @@ class ThetaSchroedingerNN2D:
         rows = jnp.arange(xb.shape[1])
 
         def tangential(grad):
-            # (M, 2, ...) -> derivative along the boundary at every node
+            # (M, 2, ...) -> derivative along the boundary at every node; tangent: axis index (M,) or unit vector (M, 2)
+            if np.ndim(self.tangent) == 2:
+                return jnp.einsum("mi,mi...->m...", jnp.asarray(self.tangent, dtype=grad.real.dtype), grad)
             return grad[rows, self.tangent]
 
         def gram(J, weights):
@@ -171,9 +179,17 @@ class ThetaSchroedingerNN2D:
             return jnp.concatenate([jnp.real(v), jnp.imag(v)], axis=1).reshape(-1)
 
         def u_laplace(p, x):
-            if self.batched is not None:
-                return self.batched[0](p, x)
-            return fn["u"](p, x), fn["laplace"](p, x)
+            # u and A u (A = Delta, or D Delta - W with operator)
+            u, lap = self.batched[0](p, x) if self.batched is not None else (fn["u"](p, x), fn["laplace"](p, x))
+            if self.operator is not None:
+                lap = self.operator[0] * lap - self.operator[1](x) * u
+            return u, lap
+
+        def coefficients(x):
+            # J = a du + b d(Delta u): a = 1 / tau, b = -i theta (with operator: a = 1 / tau + i theta W, b = -i theta D)
+            if self.operator is None:
+                return 1 / tau, -1j * self.theta
+            return 1 / tau + 1j * self.theta * self.operator[1](x), -1j * self.theta * self.operator[0]
 
         def volume_jacobian(p):
             # chunk by chunk (memory): the Jacobian J of the volume residual, stored once as the real matrix
@@ -183,9 +199,10 @@ class ThetaSchroedingerNN2D:
 
             def body(carry, chunk):
                 x, sw = chunk
+                a, b = coefficients(x)
                 if self.batched is not None:
-                    return carry, sw * self.batched[1](p, x, 1 / tau, -1j * self.theta)
-                J = fn["du"](p, x) / tau - 1j * self.theta * fn["dlaplace"](p, x)
+                    return carry, sw * self.batched[1](p, x, a, b)
+                J = (a * fn["du"](p, x).T).T + b * fn["dlaplace"](p, x)
                 return carry, jnp.stack([sw * jnp.real(J), sw * jnp.imag(J)])
 
             _, A = jax.lax.scan(body, None, chunks)
@@ -244,8 +261,7 @@ class ThetaSchroedingerNN2D:
 
         def volume_jacobian_rows(p):
             chunks = (xx.reshape(2, -1, self.chunk).transpose(1, 0, 2), self.sqrt_w.reshape(-1, self.chunk, 1))
-            _, A = jax.lax.scan(lambda c, ch: (c, ch[1] * self.batched[1](p, ch[0], 1 / tau, -1j * self.theta)),
-                                None, chunks)
+            _, A = jax.lax.scan(lambda c, ch: (c, ch[1] * self.batched[1](p, ch[0], *coefficients(ch[0]))), None, chunks)
             return A.reshape(-1, p.shape[0])
 
         @jit
@@ -299,10 +315,20 @@ class ThetaSchroedingerNN2D:
         # callback(frame, t, params) is called at every saved frame (e.g. to plot during the run)
         saved = []
         self.gn_ratios = []
+        self.recomputed = []
         tau = time_bound / steps
         step = self.make_step(tau)
         for i in range(steps):
-            self.params, ratio = step(self.params)
+            params, ratio = step(self.params)
+            for _ in range(2):
+                # a non-finite step is recomputed from the same state (twice at most): two q10 runs produced a NaN
+                # that the recomputation from the saved state did not reproduce; a genuine blow-up repeats
+                if jnp.all(jnp.isfinite(params)):
+                    break
+                print(f"step {i} non-finite, recomputed", flush=True)
+                self.recomputed.append(i)
+                params, ratio = step(self.params)
+            self.params = params
             self.gn_ratios.append(float(ratio))
             if i % 10 == 0:
                 print(f"integration step {i}, GN |last update|/|first update| {ratio:.2e}", flush=True)
@@ -435,7 +461,7 @@ def solve_slit_nn(hidden_size=20, eps=1e-2, gauss_steps=5, damping=0.9, alpha=1.
         plt.close(fig)
 
     start = time.time()
-    saved = integrator.integrate(N, T, save_frames=n_frames, callback=snapshot)
+    saved = integrator.integrate(N, T, save_frames=n_frames, callback=snapshot if plot else None)
     runtime = time.time() - start
     print(f"integration: {runtime:.1f} s")
     frames_params = [params] + saved

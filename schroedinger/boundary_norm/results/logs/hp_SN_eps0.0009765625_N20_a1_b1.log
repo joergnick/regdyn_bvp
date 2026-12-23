@@ -1,0 +1,22 @@
+SN: schroedinger, 25 packets, box (np.float64(5.480999810047421), np.float64(-4.780999810047421), np.float64(4.780999810047421)), eps 0.0009765625, N 20, Gamma: 1 L2 + 1 H1 seminorm
+  step 2/20, t = 0.020, GN ratio 4.9e-01, 2.99 s per step
+  step 4/20, t = 0.040, GN ratio 7.0e-01, 2.16 s per step
+  step 6/20, t = 0.060, GN ratio 7.6e-01, 1.91 s per step
+  step 8/20, t = 0.080, GN ratio 1.8e+00, 1.76 s per step
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/schroedinger/fast/csne.py:25: RuntimeWarning: invalid value encountered in add
+  G += A.T @ A
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/schroedinger/fast/csne.py:37: RuntimeWarning: invalid value encountered in multiply
+  factor = sl.cho_factor(G * d[:, None] * d[None, :], lower=True, check_finite=False)
+  step 10/20, t = 0.100, GN ratio nan, 1.60 s per step
+  step 12/20, t = 0.120, GN ratio nan, 1.43 s per step
+  step 14/20, t = 0.140, GN ratio nan, 1.32 s per step
+  step 16/20, t = 0.160, GN ratio nan, 1.24 s per step
+  step 18/20, t = 0.180, GN ratio nan, 1.17 s per step
+  step 20/20, t = 0.200, GN ratio nan, 1.12 s per step
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/schroedinger/boundary_norm/halfplane.py:246: RuntimeWarning: overflow encountered in square
+  e = float(np.sqrt(np.sum(wt * np.abs(u - ue) ** 2)))
+fit error 3.0e-06; t: 0.00 0.05 0.10 0.15 0.20
+rel. L2 error: 3.651e-06 3.132e-01 inf inf inf
+||u||_Gamma:   1.436e-05 1.639e-01 inf inf inf
+||u_y||_Gamma: 2.786e-05 3.017e-01 inf inf inf
+runtime 22.5 s

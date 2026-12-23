@@ -1,0 +1,62 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.11e-05
+step 10, t = 0.0125, GN ratio 1.4e-01, discarded updates 0/2 (total 0), 9.11 s per step
+step 20, t = 0.0250, GN ratio 1.2e-01, discarded updates 0/2 (total 0), 8.77 s per step
+step 30, t = 0.0375, GN ratio 1.5e-01, discarded updates 0/2 (total 0), 9.03 s per step
+step 40, t = 0.0500, GN ratio 1.6e-01, discarded updates 0/2 (total 0), 8.19 s per step
+step 50, t = 0.0625, GN ratio 1.6e-01, discarded updates 0/2 (total 0), 7.31 s per step
+step 60, t = 0.0750, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 6.69 s per step
+step 70, t = 0.0875, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 6.22 s per step
+step 80, t = 0.1000, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 5.94 s per step
+step 90, t = 0.1125, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 5.79 s per step
+step 100, t = 0.1250, GN ratio 1.6e-01, discarded updates 0/2 (total 0), 5.75 s per step
+step 110, t = 0.1375, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 5.85 s per step
+step 120, t = 0.1500, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 6.06 s per step
+step 130, t = 0.1625, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 6.31 s per step
+step 140, t = 0.1750, GN ratio 2.7e-01, discarded updates 0/2 (total 0), 6.49 s per step
+step 150, t = 0.1875, GN ratio 3.2e-01, discarded updates 0/2 (total 0), 6.56 s per step
+step 160, t = 0.2000, GN ratio 3.1e-01, discarded updates 0/2 (total 0), 6.65 s per step
+step 170, t = 0.2125, GN ratio 3.2e-01, discarded updates 0/2 (total 0), 6.74 s per step
+step 180, t = 0.2250, GN ratio 4.2e-01, discarded updates 0/2 (total 0), 6.88 s per step
+step 190, t = 0.2375, GN ratio 3.7e-01, discarded updates 0/2 (total 0), 6.92 s per step
+step 200, t = 0.2500, GN ratio 4.2e-01, discarded updates 0/2 (total 0), 6.99 s per step
+step 210, t = 0.2625, GN ratio 4.0e-01, discarded updates 0/2 (total 0), 7.08 s per step
+step 220, t = 0.2750, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 7.32 s per step
+step 230, t = 0.2875, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 7.50 s per step
+step 240, t = 0.3000, GN ratio 3.3e-01, discarded updates 0/2 (total 0), 7.58 s per step
+step 250, t = 0.3125, GN ratio 4.0e-01, discarded updates 0/2 (total 0), 7.68 s per step
+step 260, t = 0.3250, GN ratio 4.4e-01, discarded updates 0/2 (total 0), 7.99 s per step
+step 270, t = 0.3375, GN ratio 5.3e-01, discarded updates 0/2 (total 0), 8.23 s per step
+step 280, t = 0.3500, GN ratio 5.1e-01, discarded updates 0/2 (total 0), 8.50 s per step
+step 290, t = 0.3625, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 8.72 s per step
+step 300, t = 0.3750, GN ratio 6.2e-01, discarded updates 0/2 (total 0), 9.07 s per step
+step 310, t = 0.3875, GN ratio 1.7e+01, discarded updates 0/2 (total 0), 9.56 s per step
+step 312, t = 0.3900, GN ratio nan, discarded updates 2/2 (total 2), 9.67 s per step
+step 313, t = 0.3912, GN ratio nan, discarded updates 2/2 (total 4), 9.68 s per step
+step 314, t = 0.3925, GN ratio nan, discarded updates 2/2 (total 6), 9.70 s per step
+step 315, t = 0.3937, GN ratio nan, discarded updates 2/2 (total 8), 9.73 s per step
+step 316, t = 0.3950, GN ratio nan, discarded updates 2/2 (total 10), 9.73 s per step
+step 317, t = 0.3962, GN ratio nan, discarded updates 2/2 (total 12), 9.74 s per step
+step 318, t = 0.3975, GN ratio nan, discarded updates 2/2 (total 14), 9.75 s per step
+step 319, t = 0.3987, GN ratio nan, discarded updates 2/2 (total 16), 9.78 s per step
+step 320, t = 0.4000, GN ratio nan, discarded updates 2/2 (total 18), 9.80 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.108e-05 | 0.0e+00                       | 3.26e-37
+0.05 | 8.024e-04 | 2.7e-05                       | 2.50e-09
+0.10 | 2.493e-03 | 1.0e-04                       | 8.32e-10
+0.15 | 2.971e-03 | 2.3e-04                       | 6.90e-08
+0.20 | 4.279e-03 | 4.2e-04                       | 8.74e-07
+0.25 | 6.231e-02 | 6.4e-04                       | 2.91e-04
+0.30 | 1.282e-01 | 9.0e-04                       | 2.65e-03
+0.35 | 1.266e-01 | 1.2e-03                       | 1.81e-02
+0.40 | 1.124e+07 | 1.7e-03                       | nan
+integration: 3152.9 s
+python(20685) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(20698) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(20715) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(20724) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(20727) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(20737) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(20750) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(20754) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(20757) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(20763) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.

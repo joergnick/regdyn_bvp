@@ -1,0 +1,32 @@
+  step 3/30, 18 s, GN 10 (5 rejected), defect 1.39e-02, on other nodes 1.40e-02
+  step 6/30, 35 s, GN 2 (5 rejected), defect 1.30e+00, on other nodes 1.31e+00
+  step 9/30, 54 s, GN 3 (5 rejected), defect 5.02e-01, on other nodes 5.01e-01
+  step 12/30, 77 s, GN 9 (6 rejected), defect 1.74e-01, on other nodes 1.74e-01
+  step 15/30, 95 s, GN 10 (3 rejected), defect 2.89e-01, on other nodes 2.90e-01
+  step 18/30, 119 s, GN 10 (1 rejected), defect 2.84e-01, on other nodes 2.85e-01
+  step 21/30, 137 s, GN 10 (2 rejected), defect 2.81e-01, on other nodes 2.81e-01
+  step 24/30, 157 s, GN 10 (0 rejected), defect 1.85e-01, on other nodes 1.85e-01
+  step 27/30, 178 s, GN 10 (2 rejected), defect 1.13e-01, on other nodes 1.14e-01
+  step 30/30, 197 s, GN 8 (5 rejected), defect 1.03e-01, on other nodes 1.05e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "corner_terms": 0, "split": 1, "N": 30, "eps": 0.0001, "alpha": 1} 
+  3363 parameters, fit 7.1e-06, 197 s, GN 7.7, rejected 3.6 | error rms 35.78 42.90 50.75 57.27 63.51 69.38 | worst 35.78 42.90 50.75 57.27 63.51 69.38 | time step 11.57 22.45 32.40 41.56 50.00 57.86 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/semilinear_convergence.png
+  step 3/30, 16 s, GN 2 (4 rejected), defect 1.13e+00, on other nodes 1.13e+00
+  step 6/30, 33 s, GN 3 (4 rejected), defect 1.41e+00, on other nodes 1.43e+00
+  step 9/30, 51 s, GN 2 (2 rejected), defect 1.27e+00, on other nodes 1.27e+00
+  step 12/30, 66 s, GN 10 (4 rejected), defect 3.19e-02, on other nodes 3.21e-02
+  step 15/30, 83 s, GN 10 (4 rejected), defect 1.24e-01, on other nodes 1.23e-01
+  step 18/30, 1074 s, GN 10 (2 rejected), defect 1.07e-01, on other nodes 1.08e-01
+  step 21/30, 1099 s, GN 10 (3 rejected), defect 8.53e-02, on other nodes 8.57e-02
+  step 24/30, 5159 s, GN 10 (4 rejected), defect 4.37e-02, on other nodes 4.47e-02
+  step 27/30, 7198 s, GN 10 (4 rejected), defect 3.47e-02, on other nodes 3.66e-02
+  step 30/30, 9448 s, GN 10 (3 rejected), defect 4.60e-02, on other nodes 4.68e-02
+{"m": 0, "sigma": 0.1, "compact": true, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "corner_terms": 0, "split": 1, "N": 30, "eps": 0.0001, "alpha": 0} 
+  3363 parameters, fit 7.1e-06, 9448 s, GN 7.9, rejected 3.6 | error rms 33.51 54.93 60.40 67.08 72.75 78.73 | worst 33.51 54.93 60.40 67.08 72.75 78.73 | time step 11.57 22.45 32.40 41.56 50.00 57.86 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/semilinear_convergence.png
+  step 6/60, 8865 s, GN 24 (2 rejected), defect 2.87e-03, on other nodes 2.52e-02
+  step 12/60, 22900 s, GN 23 (2 rejected), defect 1.89e-02, on other nodes 3.01e-02
+  step 18/60, 28267 s, GN 6 (7 rejected), defect 1.18e-01, on other nodes 1.18e-01
+  step 24/60, 28312 s, GN 10 (3 rejected), defect 1.24e-01, on other nodes 1.25e-01
+  step 30/60, 28359 s, GN 7 (4 rejected), defect 3.54e-01, on other nodes 3.57e-01
+  step 36/60, 28406 s, GN 10 (3 rejected), defect 1.81e-01, on other nodes 1.79e-01

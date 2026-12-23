@@ -1,0 +1,52 @@
+  LM 0: relative L2 error 1.03e+00, eps 5.0e-01, 2 s
+  LM 20: relative L2 error 6.79e-04, eps 2.0e-03, 11 s
+  LM 40: relative L2 error 3.52e-04, eps 2.0e-03, 21 s
+  LM 60: relative L2 error 2.58e-04, 29 s
+  step 16/160, 9 s, GN 12 (1 rejected), defect 2.95e-03
+  step 32/160, 17 s, GN 12 (1 rejected), defect 5.72e-03
+  step 48/160, 25 s, GN 12 (1 rejected), defect 4.16e-03
+  step 64/160, 34 s, GN 19 (1 rejected), defect 1.41e-02
+  step 80/160, 43 s, GN 20 (2 rejected), defect 1.17e-02
+  step 96/160, 51 s, GN 19 (2 rejected), defect 1.58e-02
+  step 112/160, 60 s, GN 14 (0 rejected), defect 1.73e-02
+  step 128/160, 70 s, GN 20 (3 rejected), defect 7.87e-02
+  step 144/160, 80 s, GN 20 (2 rejected), defect 2.86e-02
+  step 160/160, 88 s, GN 20 (3 rejected), defect 5.38e-02
+{"problem": "horseshoe", "m": 2, "width": 24, "depth": 4, "activation": "sin", "scale_x": 2.0, "T": 2.0, "N": 160, "eps": 0.0001, "fit_iterations": 60, "alpha": 1.0}
+  => n = 1995, fit 2.6e-04, error 2.56e-04 2.71e-03 6.04e-03 1.94e-02 3.16e-02 (projection 2.98e-02), defect max 2.12e+00 mean 3.11e-02, GN 14.2, rejected 223, 88 s
+  step 16/160, 8 s, GN 10 (1 rejected), defect 2.01e-03
+  step 32/160, 16 s, GN 9 (1 rejected), defect 2.67e-03
+  step 48/160, 24 s, GN 6 (1 rejected), defect 3.22e-03
+  step 64/160, 31 s, GN 10 (1 rejected), defect 4.76e-03
+  step 80/160, 39 s, GN 11 (1 rejected), defect 5.85e-03
+  step 96/160, 46 s, GN 9 (1 rejected), defect 6.48e-03
+  step 112/160, 54 s, GN 10 (1 rejected), defect 7.67e-03
+  step 128/160, 62 s, GN 10 (1 rejected), defect 9.19e-03
+  step 144/160, 70 s, GN 10 (1 rejected), defect 9.29e-03
+  step 160/160, 78 s, GN 10 (1 rejected), defect 1.21e-02
+{"problem": "horseshoe", "m": 2, "width": 24, "depth": 4, "activation": "sin", "scale_x": 2.0, "T": 2.0, "N": 160, "eps": 0.0001, "fit_iterations": 60, "alpha": 0.01}
+  => n = 1995, fit 2.6e-04, error 2.56e-04 2.69e-03 5.35e-03 8.19e-03 1.09e-02 (projection 4.36e-03), defect max 1.53e-02 mean 5.81e-03, GN 8.6, rejected 152, 78 s
+  step 16/160, 8 s, GN 10 (1 rejected), defect 1.64e-03
+  step 32/160, 15 s, GN 6 (1 rejected), defect 2.47e-03
+  step 48/160, 22 s, GN 6 (1 rejected), defect 3.22e-03
+  step 64/160, 29 s, GN 9 (1 rejected), defect 3.96e-03
+  step 80/160, 37 s, GN 9 (1 rejected), defect 4.65e-03
+  step 96/160, 44 s, GN 3 (0 rejected), defect 6.86e-03
+  step 112/160, 52 s, GN 8 (1 rejected), defect 6.57e-03
+  step 128/160, 60 s, GN 10 (1 rejected), defect 8.12e-03
+  step 144/160, 67 s, GN 12 (1 rejected), defect 9.12e-03
+  step 160/160, 75 s, GN 10 (1 rejected), defect 9.73e-03
+{"problem": "horseshoe", "m": 2, "width": 24, "depth": 4, "activation": "sin", "scale_x": 2.0, "T": 2.0, "N": 160, "eps": 0.0001, "fit_iterations": 60, "alpha": 0.0}
+  => n = 1995, fit 2.6e-04, error 2.56e-04 2.69e-03 5.42e-03 8.32e-03 1.10e-02 (projection 4.82e-03), defect max 1.23e-02 mean 4.94e-03, GN 8.0, rejected 150, 75 s
+  step 16/160, 8 s, GN 7 (1 rejected), defect 1.83e-03
+  step 32/160, 15 s, GN 6 (1 rejected), defect 3.56e-03
+  step 48/160, 22 s, GN 9 (1 rejected), defect 3.94e-03
+  step 64/160, 30 s, GN 8 (1 rejected), defect 4.87e-03
+  step 80/160, 37 s, GN 10 (1 rejected), defect 6.20e-03
+  step 96/160, 45 s, GN 9 (1 rejected), defect 5.54e-03
+  step 112/160, 53 s, GN 12 (1 rejected), defect 7.87e-03
+  step 128/160, 61 s, GN 9 (0 rejected), defect 7.11e-03
+  step 144/160, 68 s, GN 11 (1 rejected), defect 8.75e-03
+  step 160/160, 76 s, GN 10 (1 rejected), defect 9.56e-03
+{"problem": "horseshoe", "m": 2, "width": 24, "depth": 4, "activation": "sin", "scale_x": 2.0, "T": 2.0, "N": 160, "eps": 0.0001, "fit_iterations": 60, "alpha": 0.0, "lam": 0.0}
+  => n = 1995, fit 2.6e-04, error 2.56e-04 2.63e-03 5.21e-03 7.91e-03 1.07e-02 (projection 3.27e-03), defect max 1.46e-02 mean 5.58e-03, GN 8.1, rejected 147, 76 s

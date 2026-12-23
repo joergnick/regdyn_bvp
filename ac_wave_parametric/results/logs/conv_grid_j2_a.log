@@ -1,0 +1,161 @@
+  step 5/30, 7 s, defect on other nodes 5.96e-01, GN 3.6, rejected 2.2
+  step 10/30, 14 s, defect on other nodes 6.98e-01, GN 2.6, rejected 3.6
+  step 15/30, 21 s, defect on other nodes 2.88e-01, GN 4.2, rejected 3.8
+  step 20/30, 28 s, defect on other nodes 3.93e-01, GN 5.0, rejected 2.8
+  step 25/30, 34 s, defect on other nodes 2.37e-01, GN 5.0, rejected 2.6
+  step 30/30, 40 s, defect on other nodes 3.61e-01, GN 5.0, rejected 2.2
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 0, "N": 30, "eps": 0.0001, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 40 s | error 23.07 47.27 60.44 67.02 74.12 81.56 | network part 18.86 38.97 45.78 46.47 47.49 50.13 | from the boundary values 0.29 5.71 13.74 15.50 17.54 20.53 | trace at T: L2 1.29e-01, H1/2 3.17e-01, H1 1.38e+00 | defect interior 2.41e+00 boundary 8.46e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 5/30, 6 s, defect on other nodes 8.16e-01, GN 3.6, rejected 3.4
+  step 10/30, 11 s, defect on other nodes 9.05e-01, GN 3.4, rejected 3.8
+  step 15/30, 17 s, defect on other nodes 4.25e-01, GN 4.6, rejected 4.2
+  step 20/30, 22 s, defect on other nodes 6.64e-01, GN 5.0, rejected 1.6
+  step 25/30, 27 s, defect on other nodes 6.74e-01, GN 5.0, rejected 1.4
+  step 30/30, 32 s, defect on other nodes 4.53e-01, GN 5.0, rejected 1.4
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 30, "eps": 0.0001, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 32 s | error 26.16 53.44 60.74 69.43 73.68 79.15 | network part 21.59 50.37 52.99 57.88 59.31 62.20 | from the boundary values 0.24 2.62 6.87 9.32 11.62 13.59 | trace at T: L2 1.12e-01, H1/2 1.37e-01, H1 4.82e-01 | defect interior 2.51e+00 boundary 1.70e+00
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 5/30, 6 s, defect on other nodes 4.39e-01, GN 3.2, rejected 4.6
+  step 10/30, 12 s, defect on other nodes 9.86e-01, GN 4.8, rejected 3.8
+  step 15/30, 17 s, defect on other nodes 3.23e-01, GN 4.4, rejected 3.2
+  step 20/30, 22 s, defect on other nodes 1.27e-01, GN 5.0, rejected 3.2
+  step 25/30, 27 s, defect on other nodes 3.56e-01, GN 5.0, rejected 2.2
+  step 30/30, 32 s, defect on other nodes 1.10e-01, GN 5.0, rejected 2.8
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 0, "N": 30, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 32 s | error 55.20 62.98 67.83 70.30 75.76 82.49 | network part 56.61 62.18 62.91 61.18 62.96 65.98 | from the boundary values 0.69 2.53 6.35 13.37 21.35 29.03 | trace at T: L2 1.72e-01, H1/2 4.58e-01, H1 1.88e+00 | defect interior 3.24e+00 boundary 7.89e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 5/30, 7 s, defect on other nodes 1.01e+00, GN 3.8, rejected 4.8
+  step 10/30, 13 s, defect on other nodes 1.08e+00, GN 3.8, rejected 4.2
+  step 15/30, 19 s, defect on other nodes 3.27e-01, GN 4.4, rejected 3.0
+  step 20/30, 24 s, defect on other nodes 5.57e-01, GN 5.0, rejected 2.2
+  step 25/30, 29 s, defect on other nodes 4.14e-01, GN 5.0, rejected 1.8
+  step 30/30, 34 s, defect on other nodes 6.14e-01, GN 5.0, rejected 2.0
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 30, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 34 s | error 34.28 56.77 60.35 67.38 72.23 76.55 | network part 33.09 51.31 50.33 53.70 54.26 55.57 | from the boundary values 0.34 1.23 2.37 3.49 4.34 5.28 | trace at T: L2 3.35e-02, H1/2 7.13e-02, H1 2.98e-01 | defect interior 3.01e+00 boundary 1.29e+00
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 10/60, 10 s, defect on other nodes 1.16e-02, GN 5.0, rejected 0.1
+  step 20/60, 19 s, defect on other nodes 8.96e-01, GN 3.2, rejected 2.4
+  step 30/60, 30 s, defect on other nodes 1.11e-01, GN 5.0, rejected 3.3
+  step 40/60, 41 s, defect on other nodes 6.77e-02, GN 4.9, rejected 3.2
+  step 50/60, 50 s, defect on other nodes 5.00e-01, GN 5.0, rejected 2.4
+  step 60/60, 60 s, defect on other nodes 8.27e-02, GN 5.0, rejected 2.2
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 0, "N": 60, "eps": 0.0001, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 60 s | error 3.22 27.19 31.12 36.07 45.80 56.21 | network part 0.56 26.66 29.82 34.10 43.53 53.49 | from the boundary values 0.02 4.10 16.47 27.35 38.50 49.93 | trace at T: L2 1.71e-01, H1/2 6.03e-01, H1 2.82e+00 | defect interior 1.61e+00 boundary 7.81e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 10/60, 10 s, defect on other nodes 7.84e-02, GN 5.0, rejected 0.1
+  step 20/60, 21 s, defect on other nodes 1.79e-01, GN 4.1, rejected 3.4
+  step 30/60, 34 s, defect on other nodes 4.88e-01, GN 4.4, rejected 4.3
+  step 40/60, 44 s, defect on other nodes 4.11e-01, GN 5.0, rejected 2.0
+  step 50/60, 55 s, defect on other nodes 3.68e-01, GN 4.8, rejected 2.9
+  step 60/60, 66 s, defect on other nodes 3.55e-01, GN 5.0, rejected 2.7
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 60, "eps": 0.0001, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 66 s | error 3.37 13.51 16.42 21.40 25.12 28.12 | network part 1.15 11.83 12.89 16.09 17.93 18.71 | from the boundary values 0.02 0.22 0.54 0.90 1.41 1.90 | trace at T: L2 1.43e-02, H1/2 2.58e-02, H1 1.71e-01 | defect interior 1.42e+00 boundary 9.43e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 10/60, 8 s, defect on other nodes 1.29e-01, GN 5.0, rejected 0.6
+  step 20/60, 19 s, defect on other nodes 1.80e-01, GN 3.9, rejected 3.1
+  step 30/60, 29 s, defect on other nodes 2.66e-01, GN 5.0, rejected 2.7
+  step 40/60, 39 s, defect on other nodes 8.02e-02, GN 5.0, rejected 3.1
+  step 50/60, 49 s, defect on other nodes 4.23e-02, GN 5.0, rejected 3.5
+  step 60/60, 59 s, defect on other nodes 7.21e-02, GN 5.0, rejected 3.3
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 0, "N": 60, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 59 s | error 3.80 26.17 27.84 29.13 31.80 35.12 | network part 1.68 24.32 24.91 24.64 25.79 27.69 | from the boundary values 0.02 2.61 5.26 9.34 13.54 17.79 | trace at T: L2 7.90e-02, H1/2 2.14e-01, H1 1.26e+00 | defect interior 1.63e+00 boundary 3.32e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 10/60, 10 s, defect on other nodes 9.10e-01, GN 4.5, rejected 1.2
+  step 20/60, 20 s, defect on other nodes 1.29e-01, GN 3.8, rejected 3.6
+  step 30/60, 31 s, defect on other nodes 4.81e-01, GN 5.0, rejected 3.0
+  step 40/60, 41 s, defect on other nodes 7.31e-01, GN 4.9, rejected 2.5
+  step 50/60, 52 s, defect on other nodes 4.09e-01, GN 5.0, rejected 2.2
+  step 60/60, 61 s, defect on other nodes 3.41e-01, GN 5.0, rejected 2.2
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 60, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 61 s | error 9.87 18.98 20.77 31.07 36.86 38.63 | network part 9.96 18.79 19.38 28.14 32.75 33.18 | from the boundary values 0.04 0.28 0.47 0.80 1.24 1.74 | trace at T: L2 1.25e-02, H1/2 2.74e-02, H1 1.54e-01 | defect interior 2.12e+00 boundary 7.01e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 20/120, 16 s, defect on other nodes 5.70e-03, GN 5.0, rejected 0.1
+  step 40/120, 33 s, defect on other nodes 3.74e-02, GN 5.0, rejected 0.6
+  step 60/120, 51 s, defect on other nodes 8.59e-02, GN 5.0, rejected 0.6
+  step 80/120, 69 s, defect on other nodes 7.20e-02, GN 5.0, rejected 0.1
+  step 100/120, 85 s, defect on other nodes 5.14e-02, GN 5.0, rejected 0.0
+  step 120/120, 101 s, defect on other nodes 6.54e-02, GN 5.0, rejected 0.0
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 0, "N": 120, "eps": 0.0001, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 101 s | error 0.84 2.27 3.51 4.53 6.03 7.82 | network part 0.15 1.64 2.60 3.25 4.52 6.21 | from the boundary values 0.01 0.75 1.33 2.31 3.97 5.96 | trace at T: L2 2.02e-02, H1/2 1.01e-01, H1 1.01e+00 | defect interior 2.25e-01 boundary 1.38e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 20/120, 20 s, defect on other nodes 1.05e-02, GN 5.0, rejected 0.1
+  step 40/120, 42 s, defect on other nodes 1.03e-01, GN 4.5, rejected 3.2
+  step 60/120, 61 s, defect on other nodes 2.73e-01, GN 4.7, rejected 3.6
+  step 80/120, 84 s, defect on other nodes 2.12e-01, GN 4.8, rejected 3.4
+  step 100/120, 105 s, defect on other nodes 1.47e-01, GN 4.7, rejected 3.6
+  step 120/120, 127 s, defect on other nodes 1.05e-01, GN 4.5, rejected 4.4
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 120, "eps": 0.0001, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 127 s | error 0.84 2.64 3.63 5.39 6.11 6.89 | network part 0.21 2.14 2.56 4.00 4.09 4.23 | from the boundary values 0.01 0.13 0.28 0.41 0.55 0.76 | trace at T: L2 5.02e-03, H1/2 1.31e-02, H1 7.93e-02 | defect interior 6.25e-01 boundary 6.13e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 20/120, 16 s, defect on other nodes 2.00e-02, GN 5.0, rejected 0.1
+  step 40/120, 34 s, defect on other nodes 5.91e-02, GN 4.2, rejected 2.4
+  step 60/120, 51 s, defect on other nodes 9.00e-02, GN 5.0, rejected 3.3
+  step 80/120, 72 s, defect on other nodes 8.59e-02, GN 5.0, rejected 3.6
+  step 100/120, 92 s, defect on other nodes 8.05e-02, GN 5.0, rejected 3.7
+  step 120/120, 111 s, defect on other nodes 9.71e-02, GN 5.0, rejected 3.3
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 0, "N": 120, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 111 s | error 0.90 11.72 15.31 20.28 26.52 33.18 | network part 0.33 11.57 15.08 19.96 26.17 32.79 | from the boundary values 0.01 3.10 10.14 17.41 24.85 32.19 | trace at T: L2 5.01e-02, H1/2 3.77e-01, H1 3.85e+00 | defect interior 1.07e+00 boundary 4.91e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 20/120, 19 s, defect on other nodes 7.12e-02, GN 4.8, rejected 0.4
+  step 40/120, 42 s, defect on other nodes 6.23e-02, GN 4.0, rejected 3.8
+  step 60/120, 62 s, defect on other nodes 2.39e-01, GN 4.8, rejected 3.8
+  step 80/120, 83 s, defect on other nodes 2.36e-01, GN 4.8, rejected 3.3
+  step 100/120, 103 s, defect on other nodes 2.03e-01, GN 4.8, rejected 3.6
+  step 120/120, 125 s, defect on other nodes 1.52e-01, GN 4.8, rejected 3.4
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 120, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 125 s | error 1.11 7.29 7.65 8.90 9.70 10.27 | network part 0.84 7.23 7.40 8.34 8.80 8.98 | from the boundary values 0.00 0.41 0.73 1.01 1.30 1.60 | trace at T: L2 7.41e-03, H1/2 1.60e-02, H1 8.78e-02 | defect interior 9.07e-01 boundary 9.28e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 40/240, 34 s, defect on other nodes 5.40e-03, GN 5.0, rejected 0.3
+  step 80/240, 67 s, defect on other nodes 5.74e-02, GN 5.0, rejected 0.9
+  step 120/240, 102 s, defect on other nodes 6.40e-02, GN 5.0, rejected 0.8
+  step 160/240, 137 s, defect on other nodes 7.43e-02, GN 5.0, rejected 0.4
+  step 200/240, 173 s, defect on other nodes 7.55e-02, GN 5.0, rejected 0.2
+  step 240/240, 204 s, defect on other nodes 9.39e-02, GN 5.0, rejected 0.1
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 0, "N": 240, "eps": 0.0001, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 204 s | error 0.22 1.32 2.49 3.48 4.25 5.03 | network part 0.09 1.27 2.45 3.41 4.15 4.90 | from the boundary values 0.01 0.81 2.20 3.33 4.24 5.11 | trace at T: L2 8.08e-03, H1/2 4.68e-02, H1 7.71e-01 | defect interior 2.34e-01 boundary 5.81e-02
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 40/240, 38 s, defect on other nodes 7.80e-03, GN 5.0, rejected 0.4
+  step 80/240, 78 s, defect on other nodes 1.03e-01, GN 4.8, rejected 2.1
+  step 120/240, 120 s, defect on other nodes 2.42e-01, GN 4.6, rejected 3.1
+  step 160/240, 167 s, defect on other nodes 2.09e-01, GN 4.4, rejected 4.5
+  step 200/240, 215 s, defect on other nodes 1.40e-01, GN 4.2, rejected 5.2
+  step 240/240, 259 s, defect on other nodes 1.41e-01, GN 4.5, rejected 4.4
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 240, "eps": 0.0001, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 259 s | error 0.25 1.47 1.63 3.27 3.52 3.81 | network part 0.14 1.44 1.52 3.13 3.30 3.51 | from the boundary values 0.01 0.05 0.19 0.30 0.42 0.55 | trace at T: L2 4.32e-03, H1/2 9.07e-03, H1 5.24e-02 | defect interior 6.40e-01 boundary 4.53e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 40/240, 37 s, defect on other nodes 7.91e-03, GN 5.0, rejected 0.4
+  step 80/240, 74 s, defect on other nodes 4.31e-02, GN 5.0, rejected 0.6
+  step 120/240, 115 s, defect on other nodes 1.13e-01, GN 4.9, rejected 1.2
+  step 160/240, 161 s, defect on other nodes 1.79e-01, GN 4.7, rejected 4.2
+  step 200/240, 208 s, defect on other nodes 3.19e-01, GN 4.8, rejected 4.0
+  step 240/240, 245 s, defect on other nodes 3.61e-01, GN 4.8, rejected 3.4
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 0, "N": 240, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 245 s | error 0.23 1.41 3.06 5.24 8.21 11.49 | network part 0.09 1.38 2.97 5.15 8.13 11.41 | from the boundary values 0.01 0.40 1.51 5.37 8.97 13.30 | trace at T: L2 3.47e-02, H1/2 2.73e-01, H1 6.66e+00 | defect interior 5.92e-01 boundary 3.48e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 40/240, 37 s, defect on other nodes 3.06e-02, GN 5.0, rejected 0.3
+  step 80/240, 80 s, defect on other nodes 5.40e-02, GN 4.9, rejected 2.4
+  step 120/240, 129 s, defect on other nodes 1.90e-01, GN 4.5, rejected 4.5
+  step 160/240, 171 s, defect on other nodes 3.24e-01, GN 4.8, rejected 3.0
+  step 200/240, 220 s, defect on other nodes 2.52e-01, GN 4.9, rejected 3.1
+  step 240/240, 260 s, defect on other nodes 3.10e-01, GN 4.9, rejected 3.2
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 240, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 260 s | error 0.29 1.06 1.59 4.24 5.84 7.07 | network part 0.21 0.98 1.44 4.10 5.65 6.81 | from the boundary values 0.01 0.04 0.09 0.17 0.35 0.56 | trace at T: L2 5.36e-03, H1/2 9.80e-03, H1 5.39e-02 | defect interior 8.93e-01 boundary 3.15e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 80/480, 69 s, defect on other nodes 5.25e-03, GN 4.8, rejected 0.4
+  step 160/480, 140 s, defect on other nodes 6.20e-02, GN 5.0, rejected 1.0
+  step 240/480, 213 s, defect on other nodes 7.44e-02, GN 5.0, rejected 1.0
+  step 320/480, 286 s, defect on other nodes 8.76e-02, GN 5.0, rejected 0.4
+  step 400/480, 357 s, defect on other nodes 1.01e-01, GN 5.0, rejected 0.3
+  step 480/480, 425 s, defect on other nodes 1.29e-01, GN 4.8, rejected 0.1
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 0, "N": 480, "eps": 0.0001, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 425 s | error 0.10 1.19 2.19 3.37 4.58 5.65 | network part 0.08 1.18 2.18 3.37 4.57 5.64 | from the boundary values 0.01 0.84 2.21 3.57 4.90 6.18 | trace at T: L2 8.62e-03, H1/2 7.54e-02, H1 1.38e+00 | defect interior 3.34e-01 boundary 4.86e-02
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 80/480, 72 s, defect on other nodes 7.59e-03, GN 4.8, rejected 0.4
+  step 160/480, 145 s, defect on other nodes 1.73e-01, GN 4.9, rejected 1.4
+  step 240/480, 224 s, defect on other nodes 3.66e-01, GN 4.7, rejected 2.6
+  step 320/480, 309 s, defect on other nodes 3.46e-01, GN 4.1, rejected 4.5
+  step 400/480, 389 s, defect on other nodes 4.14e-01, GN 4.8, rejected 3.4
+  step 480/480, 473 s, defect on other nodes 3.24e-01, GN 4.8, rejected 3.2
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 480, "eps": 0.0001, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 473 s | error 0.14 1.16 1.67 3.84 4.78 5.89 | network part 0.13 1.16 1.67 3.82 4.75 5.85 | from the boundary values 0.01 0.03 0.09 0.14 0.24 0.46 | trace at T: L2 1.13e-02, H1/2 1.80e-02, H1 6.16e-02 | defect interior 1.08e+00 boundary 6.74e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 80/480, 71 s, defect on other nodes 3.29e-03, GN 5.0, rejected 0.7
+  step 160/480, 137 s, defect on other nodes 2.67e-02, GN 5.0, rejected 0.8
+  step 240/480, 204 s, defect on other nodes 2.06e-01, GN 5.0, rejected 0.3
+  step 320/480, 3481 s, defect on other nodes 9.74e-02, GN 4.9, rejected 2.4
+  step 400/480, 3732 s, defect on other nodes 1.08e-01, GN 5.0, rejected 0.7
+  step 480/480, 4049 s, defect on other nodes 1.47e-01, GN 4.6, rejected 3.1
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 0, "N": 480, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 4049 s | error 0.07 0.77 1.62 4.54 6.24 7.89 | network part 0.05 0.76 1.60 4.54 6.23 7.88 | from the boundary values 0.01 0.44 1.01 1.70 3.89 6.27 | trace at T: L2 3.17e-02, H1/2 1.37e-01, H1 1.69e+00 | defect interior 5.34e-01 boundary 3.20e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+  step 80/480, 270 s, defect on other nodes 1.11e-02, GN 5.0, rejected 0.8
+  step 160/480, 609 s, defect on other nodes 4.90e-02, GN 4.8, rejected 2.1
+  step 240/480, 948 s, defect on other nodes 2.39e-01, GN 4.4, rejected 5.0
+  step 320/480, 1226 s, defect on other nodes 2.62e-01, GN 4.3, rejected 5.0
+  step 400/480, 1550 s, defect on other nodes 1.94e-01, GN 4.5, rejected 4.3
+  step 480/480, 1835 s, defect on other nodes 1.76e-01, GN 4.6, rejected 3.9
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 480, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 1835 s | error 0.09 0.74 1.27 2.82 3.37 4.00 | network part 0.07 0.73 1.25 2.80 3.35 3.96 | from the boundary values 0.00 0.03 0.06 0.10 0.16 0.23 | trace at T: L2 2.69e-03, H1/2 4.58e-03, H1 2.31e-02 | defect interior 7.00e-01 boundary 1.98e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/convergence_grid_j2.png
+stage finished

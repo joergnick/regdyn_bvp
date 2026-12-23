@@ -1,0 +1,62 @@
+20 of 20 runs to do
+[1/20] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 30, "eps": 1e-05, "refresh": 5, "gauss_steps": 5, "max_rejections": 20}
+  step 5/30, 86 s, defect on other nodes 1.29e-01, GN 5.0, rejected 0.2
+  step 10/30, 207 s, defect on other nodes 7.18e-02, GN 5.0, rejected 3.6
+  step 15/30, 330 s, defect on other nodes 5.23e-02, GN 5.0, rejected 5.0
+  step 20/30, 449 s, defect on other nodes 1.23e-01, GN 5.0, rejected 4.4
+  step 25/30, 571 s, defect on other nodes 1.27e-01, GN 5.0, rejected 3.2
+  step 30/30, 686 s, defect on other nodes 5.58e-02, GN 5.0, rejected 4.8
+{"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 30, "eps": 1e-05, "refresh": 5, "gauss_steps": 5, "max_rejections": 20} fit 1.2e-05, 686 s | error 12.08 28.66 37.57 45.85 54.27 62.19 | network part 2.43 19.90 20.23 20.17 21.00 22.43 | from the boundary values 0.02 1.43 3.33 5.27 7.60 10.64 | trace at T: L2 4.13e-02, H1/2 1.69e-01, H1 1.25e+00 | defect interior 1.03e+00 boundary 2.11e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_runs/n3363_L2_N30_eps1e-05_GN5.png
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_convergence_gn5.png
+[6/20] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "N": 30, "eps": 0.0001, "refresh": 5, "gauss_steps": 5, "max_rejections": 20}
+  step 5/30, 112 s, defect on other nodes 7.10e-02, GN 5.0, rejected 0.0
+  step 10/30, 234 s, defect on other nodes 1.09e-01, GN 5.0, rejected 5.6
+  step 15/30, 346 s, defect on other nodes 1.97e-01, GN 5.0, rejected 4.8
+  step 20/30, 462 s, defect on other nodes 2.94e-01, GN 5.0, rejected 3.8
+  step 25/30, 574 s, defect on other nodes 2.27e-01, GN 5.0, rejected 4.0
+  step 30/30, 684 s, defect on other nodes 2.16e-01, GN 5.0, rejected 4.0
+{"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "N": 30, "eps": 0.0001, "refresh": 5, "gauss_steps": 5, "max_rejections": 20} fit 1.2e-05, 684 s | error 11.87 23.32 34.34 45.09 54.26 62.60 | network part 1.08 2.17 2.35 7.03 7.50 9.05 | from the boundary values 0.01 0.17 0.35 0.58 0.83 1.12 | trace at T: L2 5.30e-03, H1/2 1.70e-02, H1 8.36e-02 | defect interior 8.24e-01 boundary 3.41e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_runs/n3363_H1_N30_eps0.0001_GN5.png
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_convergence_gn5.png
+[10/20] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "N": 60, "eps": 0.0001, "refresh": 5, "gauss_steps": 5, "max_rejections": 20}
+  step 10/60, 227 s, defect on other nodes 1.65e-02, GN 5.0, rejected 0.1
+  step 20/60, 465 s, defect on other nodes 3.45e-01, GN 5.0, rejected 3.5
+  step 30/60, 703 s, defect on other nodes 2.43e-01, GN 5.0, rejected 4.5
+  step 40/60, 930 s, defect on other nodes 2.13e-01, GN 5.0, rejected 4.2
+  step 50/60, 1163 s, defect on other nodes 8.59e-02, GN 5.0, rejected 3.5
+  step 60/60, 1396 s, defect on other nodes 6.37e-02, GN 5.0, rejected 3.9
+{"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "N": 60, "eps": 0.0001, "refresh": 5, "gauss_steps": 5, "max_rejections": 20} fit 1.2e-05, 1396 s | error 3.16 6.41 9.68 13.39 16.29 19.24 | network part 0.16 1.76 1.98 3.97 3.68 3.65 | from the boundary values 0.00 0.19 0.34 0.47 0.63 0.80 | trace at T: L2 4.72e-03, H1/2 1.25e-02, H1 5.30e-02 | defect interior 4.92e-01 boundary 4.07e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_runs/n3363_H1_N60_eps0.0001_GN5.png
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_convergence_gn5.png
+[11/20] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 240, "eps": 1e-05, "refresh": 5, "gauss_steps": 5, "max_rejections": 20}
+  step 40/240, 739 s, defect on other nodes 2.57e-03, GN 4.8, rejected 0.0
+  step 80/240, 1523 s, defect on other nodes 1.56e-02, GN 5.0, rejected 0.0
+  step 120/240, 2351 s, defect on other nodes 9.69e-02, GN 5.0, rejected 1.6
+  step 160/240, 3218 s, defect on other nodes 1.30e+00, GN 5.0, rejected 4.7
+  step 200/240, 4068 s, defect on other nodes 1.34e+00, GN 5.0, rejected 4.7
+  step 240/240, 4955 s, defect on other nodes 5.07e-01, GN 5.0, rejected 4.6
+{"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 240, "eps": 1e-05, "refresh": 5, "gauss_steps": 5, "max_rejections": 20} fit 1.2e-05, 4955 s | error 0.20 0.75 2.35 6.21 9.47 10.09 | network part 0.02 0.63 2.26 6.15 9.39 10.00 | from the boundary values 0.01 0.34 0.82 1.45 2.75 5.27 | trace at T: L2 1.74e-02, H1/2 1.58e-01, H1 2.79e+00 | defect interior 1.52e+00 boundary 3.05e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_runs/n3363_L2_N240_eps1e-05_GN5.png
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_convergence_gn5.png
+[18/20] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "N": 240, "eps": 0.0001, "refresh": 5, "gauss_steps": 5, "max_rejections": 20}
+  step 40/240, 768 s, defect on other nodes 9.54e-03, GN 3.4, rejected 0.0
+  step 80/240, 1690 s, defect on other nodes 1.63e-01, GN 5.0, rejected 3.2
+  step 120/240, 2644 s, defect on other nodes 3.32e-01, GN 5.0, rejected 3.6
+  step 160/240, 3614 s, defect on other nodes 1.65e-01, GN 5.0, rejected 4.7
+  step 200/240, 4533 s, defect on other nodes 5.30e-02, GN 5.0, rejected 1.7
+  step 240/240, 5476 s, defect on other nodes 4.48e-02, GN 5.0, rejected 1.4
+{"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "N": 240, "eps": 0.0001, "refresh": 5, "gauss_steps": 5, "max_rejections": 20} fit 1.2e-05, 5476 s | error 0.24 1.35 1.37 1.87 1.80 1.95 | network part 0.13 1.28 1.16 1.59 1.36 1.37 | from the boundary values 0.00 0.07 0.15 0.24 0.36 0.50 | trace at T: L2 2.59e-03, H1/2 8.04e-03, H1 3.88e-02 | defect interior 5.54e-01 boundary 3.39e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_runs/n3363_H1_N240_eps0.0001_GN5.png
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_convergence_gn5.png
+[20/20] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "N": 480, "eps": 0.0001, "refresh": 5, "gauss_steps": 5, "max_rejections": 20}
+  step 80/480, 1595 s, defect on other nodes 1.02e-02, GN 3.0, rejected 0.0
+  step 160/480, 3122 s, defect on other nodes 2.07e-01, GN 4.8, rejected 2.4
+  step 240/480, 4061 s, defect on other nodes 4.07e-01, GN 5.0, rejected 3.0
+  step 320/480, 5139 s, defect on other nodes 1.99e-01, GN 5.0, rejected 3.8
+  step 400/480, 6132 s, defect on other nodes 1.04e-01, GN 4.9, rejected 1.0
+  step 480/480, 6728 s, defect on other nodes 1.02e-01, GN 5.0, rejected 1.0
+{"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "N": 480, "eps": 0.0001, "refresh": 5, "gauss_steps": 5, "max_rejections": 20} fit 1.2e-05, 6728 s | error 0.14 1.25 1.29 1.67 1.52 1.58 | network part 0.13 1.25 1.27 1.64 1.47 1.52 | from the boundary values 0.00 0.02 0.06 0.09 0.15 0.21 | trace at T: L2 1.44e-03, H1/2 3.24e-03, H1 2.56e-02 | defect interior 7.25e-01 boundary 2.11e-01
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_runs/n3363_H1_N480_eps0.0001_GN5.png
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_convergence_gn5.png
+study finished

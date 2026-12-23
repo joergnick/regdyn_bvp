@@ -1,0 +1,1 @@
+{"tag": "grid92_rect_exterior_tot1_GN2_rec1_svd_qr_p10_cg4_ck8_tail12_qr_p10_cg4_ck8_tail12_fast_rho0.05_T0.4_N640_eps0.0009765625", "eps": 0.0009765625, "N": 640, "error": [2.2450033197475486e-05, 0.0005452762748907259, 0.0012274899364319778], "steps": 160, "runtime": 360.61561703681946, "partial": true}

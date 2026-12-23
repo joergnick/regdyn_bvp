@@ -1,0 +1,215 @@
+01:34:52 start  eps 0.0009765625 N 160
+01:34:52 start  eps 0.0009765625 N 80
+02:10:39 end (exit 0)  eps 0.0009765625 N 80
+02:10:39 start  eps 0.00390625 N 320
+03:02:54 end (exit 0)  eps 0.0009765625 N 160
+03:02:54 start  eps 0.0009765625 N 320
+04:56:53 end (exit 0)  eps 0.00390625 N 320
+04:56:53 start QR_SOLVER=normal eps 0.0009765625 N 320
+06:16:04 end (exit 0) QR_SOLVER=normal eps 0.0009765625 N 320
+06:16:04 start  eps 0.0009765625 N 40
+06:42:12 end (exit 0)  eps 0.0009765625 N 320
+06:42:12 start  eps 0.0009765625 N 640
+11:43:49 end (exit 0)  eps 0.0009765625 N 640
+12:46:53 killed  eps 0.0009765625 N 40 (stuck at step 30 since 06:25; rerun in the full study with node cap)
+12:48:18 start  eps 1.0 N 8
+12:48:18 start  eps 0.25 N 8
+12:48:18 start  eps 0.0625 N 8
+12:48:18 start  eps 0.015625 N 8
+12:51:42 end (exit 0)  eps 1.0 N 8
+12:51:42 start  eps 0.00390625 N 8
+12:52:20 end (exit 0)  eps 0.25 N 8
+12:52:20 start  eps 0.0009765625 N 8
+12:52:34 end (exit 0)  eps 0.0625 N 8
+12:52:34 start  eps 0.00390625 N 16
+12:52:38 end (exit 0)  eps 0.015625 N 8
+12:52:38 start  eps 0.0009765625 N 16
+12:58:56 end (exit 0)  eps 0.0009765625 N 16
+12:58:56 start  eps 0.25 N 24
+13:07:40 end (pid 79056, started by a study queue)
+13:07:40 start  eps 1.0 N 16
+13:08:10 end (pid 78769, started by a study queue)
+13:08:11 start  eps 0.25 N 16
+13:13:11 end (pid 78802, started by a study queue)
+13:13:11 start  eps 0.0625 N 16
+13:13:19 end (exit 0)  eps 1.0 N 16
+13:13:19 start  eps 0.015625 N 16
+13:15:20 end (exit 0)  eps 0.25 N 16
+13:15:20 start  eps 1.0 N 24
+13:16:41 end (pid 78818, started by a study queue)
+13:16:41 start  eps 0.0625 N 24
+13:20:32 end (exit 0)  eps 0.0625 N 16
+13:20:32 start  eps 0.015625 N 24
+13:22:03 end (exit 0)  eps 0.015625 N 16
+13:22:03 start  eps 0.00390625 N 24
+13:22:37 end (exit 0)  eps 1.0 N 24
+13:22:37 start  eps 0.0009765625 N 24
+13:26:37 end (exit 0)  eps 0.0625 N 24
+13:26:37 start  eps 1.0 N 40
+13:32:04 end (exit 0)  eps 0.015625 N 24
+13:32:05 start  eps 0.25 N 40
+13:32:06 end (exit 0)  eps 0.0009765625 N 24
+13:32:06 start  eps 0.0625 N 40
+13:37:08 end (exit 0)  eps 1.0 N 40
+13:37:09 start  eps 0.015625 N 40
+13:38:56 end (exit 0)  eps 0.00390625 N 24
+13:38:56 start  eps 0.00390625 N 40
+13:44:38 end (exit 0)  eps 0.25 N 40
+13:44:38 start  eps 0.0009765625 N 40
+13:47:49 end (exit 0)  eps 0.0625 N 40
+13:47:49 start  eps 1.0 N 80
+13:54:21 end (exit 0)  eps 0.015625 N 40
+13:54:21 start  eps 0.25 N 80
+14:02:52 end (exit 0)  eps 0.0009765625 N 40
+14:02:52 start  eps 0.0625 N 80
+14:05:04 end (exit 0)  eps 0.00390625 N 40
+14:05:05 start  eps 0.015625 N 80
+14:05:47 end (exit 0)  eps 1.0 N 80
+14:05:47 start  eps 0.00390625 N 80
+14:16:26 end (exit 0)  eps 0.25 N 80
+14:16:26 start QR_SOLVER=cholesky eps 0.0009765625 N 80
+14:34:46 end (exit 0)  eps 0.0625 N 80
+14:34:46 start  eps 1.0 N 160
+14:41:07 end (exit 0) QR_SOLVER=cholesky eps 0.0009765625 N 80
+14:41:07 start  eps 0.25 N 160
+14:42:33 end (exit 0)  eps 0.015625 N 80
+14:42:33 start  eps 0.0625 N 160
+14:57:52 end (exit 0)  eps 0.00390625 N 80
+14:57:52 start  eps 0.015625 N 160
+15:12:07 end (exit 0)  eps 1.0 N 160
+15:12:07 start  eps 0.00390625 N 160
+15:24:12 end (exit 0)  eps 0.25 N 160
+15:24:12 start QR_SOLVER=cholesky eps 0.0009765625 N 160
+15:39:41 end (exit 0)  eps 0.0625 N 160
+15:39:42 start  eps 1.0 N 320
+16:10:52 end (exit 0)  eps 0.015625 N 160
+16:10:52 start  eps 0.25 N 320
+16:12:06 end (exit 0) QR_SOLVER=cholesky eps 0.0009765625 N 160
+16:12:06 start  eps 0.0625 N 320
+16:56:27 end (exit 0)  eps 1.0 N 320
+16:56:27 start  eps 0.015625 N 320
+17:02:14 end (exit 0)  eps 0.00390625 N 160
+17:02:14 start QR_SOLVER=cholesky eps 0.00390625 N 320
+18:19:46 end (exit 0)  eps 0.25 N 320
+18:19:47 start QR_SOLVER=cholesky eps 0.0009765625 N 320
+18:54:21 paused (SIGSTOP) runs 88299 90306 90527 92520 and pool workers
+12:12:51 resumed (SIGCONT) runs 88299 90306 90527 92520 and pool workers
+12:27:57 end (exit 0) QR_SOLVER=cholesky eps 0.0009765625 N 320
+12:27:57 start  eps 1.0 N 640
+12:28:00 removed queued Cholesky run; killed Cholesky eps 2^-10 N 320 (pid 92520, at step ~40)
+12:29:16 eps 2^-10 N 8 had crashed (MemoryError in start grid, 2026-11-15); cap fixed, requeued first
+12:36:32 end (exit 0)  eps 0.0625 N 320
+12:36:33 start  eps 0.0009765625 N 8
+12:49:09 end (exit 0) QR_SOLVER=cholesky eps 0.00390625 N 320
+12:49:09 start  eps 0.25 N 640
+13:08:22 end (exit 0)  eps 0.0009765625 N 8
+13:08:23 start  eps 0.0625 N 640
+13:19:03 removed all N 1280 runs from the queue (user: finish the lines down to one tau < 1e-3 = N 640)
+14:02:25 end (exit 0)  eps 0.015625 N 320
+14:02:25 start  eps 0.015625 N 640
+15:59:25 paused (SIGSTOP) eps 0.0625 N 640 (pid 4880) and eps 0.015625 N 640 (pid 7177); queued eps 0.00390625 N 640 moved to todo_hold.txt
+16:02:47 start  eps 0.00390625 N 640
+16:02:52 full capacity for 1 h: resumed (SIGCONT) 4880 7177, eps 0.00390625 N 640 started by a new pool worker
+16:11:12 end (exit 0)  eps 1.0 N 640
+16:56:51 end (exit 0)  eps 0.25 N 640
+17:03:08 end of full-capacity hour: paused (SIGSTOP) 
+17:03:08 end of full-capacity hour: paused (SIGSTOP) run_qr.py 0.00390625 640
+17:31:15 end (exit 0)  eps 0.0625 N 640
+18:05:28 end (exit 0)  eps 0.015625 N 640
+19:09:12 resumed (SIGCONT) eps 0.00390625 N 640 (pid 10625)
+21:40:11 end (exit 0)  eps 0.00390625 N 640
+00:10:54 QR_GAMMA=value study (||u_1||_Gamma^2): 47 runs queued in results/todo_gammavalue.txt, 4 pool workers
+00:10:54 start QR_GAMMA=value eps 0.25 N 8
+00:10:56 start QR_GAMMA=value eps 0.0625 N 8
+00:10:58 start QR_GAMMA=value eps 0.015625 N 8
+00:11:00 start QR_GAMMA=value eps 0.00390625 N 8
+00:13:54 end (exit 0) QR_GAMMA=value eps 0.25 N 8
+00:13:54 start QR_GAMMA=value eps 0.0009765625 N 8
+00:14:01 end (exit 0) QR_GAMMA=value eps 0.0625 N 8
+00:14:01 start QR_GAMMA=value eps 1.0 N 16
+00:14:18 end (exit 0) QR_GAMMA=value eps 0.015625 N 8
+00:14:18 start QR_GAMMA=value eps 0.25 N 16
+00:16:06 end (exit 0) QR_GAMMA=value eps 0.00390625 N 8
+00:16:06 start QR_GAMMA=value eps 0.0625 N 16
+00:18:19 end (exit 0) QR_GAMMA=value eps 1.0 N 16
+00:18:19 start QR_GAMMA=value eps 0.015625 N 16
+00:19:28 end (exit 0) QR_GAMMA=value eps 0.25 N 16
+00:19:28 start QR_GAMMA=value eps 0.00390625 N 16
+00:21:53 end (exit 0) QR_GAMMA=value eps 0.0625 N 16
+00:21:53 start QR_GAMMA=value eps 0.0009765625 N 16
+00:25:24 end (exit 0) QR_GAMMA=value eps 0.015625 N 16
+00:25:24 start QR_GAMMA=value eps 1.0 N 24
+00:28:45 end (exit 0) QR_GAMMA=value eps 0.0009765625 N 8
+00:28:45 start QR_GAMMA=value eps 0.25 N 24
+00:31:45 end (exit 0) QR_GAMMA=value eps 1.0 N 24
+00:31:45 start QR_GAMMA=value eps 0.0625 N 24
+00:31:48 end (exit 0) QR_GAMMA=value eps 0.0009765625 N 16
+00:31:48 start QR_GAMMA=value eps 0.015625 N 24
+00:35:54 end (exit 0) QR_GAMMA=value eps 0.00390625 N 16
+00:35:54 start QR_GAMMA=value eps 0.00390625 N 24
+00:36:59 end (exit 0) QR_GAMMA=value eps 0.25 N 24
+00:36:59 start QR_GAMMA=value eps 0.0009765625 N 24
+00:41:05 end (exit 0) QR_GAMMA=value eps 0.0625 N 24
+00:41:05 start QR_GAMMA=value eps 1.0 N 40
+00:42:14 end (exit 0) QR_GAMMA=value eps 0.015625 N 24
+00:42:15 start QR_GAMMA=value eps 0.25 N 40
+00:47:11 end (exit 0) QR_GAMMA=value eps 0.0009765625 N 24
+00:47:11 start QR_GAMMA=value eps 0.0625 N 40
+00:51:24 end (exit 0) QR_GAMMA=value eps 1.0 N 40
+00:51:24 start QR_GAMMA=value eps 0.015625 N 40
+00:55:16 end (exit 0) QR_GAMMA=value eps 0.25 N 40
+00:55:16 start QR_GAMMA=value eps 0.00390625 N 40
+01:00:43 end (exit 0) QR_GAMMA=value eps 0.00390625 N 24
+01:00:43 start QR_GAMMA=value eps 0.0009765625 N 40
+01:02:47 end (exit 0) QR_GAMMA=value eps 0.0625 N 40
+01:02:47 start QR_GAMMA=value eps 1.0 N 80
+01:09:24 end (exit 0) QR_GAMMA=value eps 0.015625 N 40
+01:09:24 start QR_GAMMA=value eps 0.25 N 80
+01:17:30 end (exit 0) QR_GAMMA=value eps 0.00390625 N 40
+01:17:30 start QR_GAMMA=value eps 0.0625 N 80
+01:22:38 end (exit 0) QR_GAMMA=value eps 1.0 N 80
+01:22:38 start QR_GAMMA=value eps 0.015625 N 80
+01:30:19 end (exit 0) QR_GAMMA=value eps 0.0009765625 N 40
+01:30:19 start QR_GAMMA=value eps 0.00390625 N 80
+01:35:45 end (exit 0) QR_GAMMA=value eps 0.25 N 80
+01:35:45 start QR_GAMMA=value eps 0.0009765625 N 80
+01:48:35 end (exit 0) QR_GAMMA=value eps 0.0625 N 80
+01:48:35 start QR_GAMMA=value eps 1.0 N 160
+01:57:49 end (exit 0) QR_GAMMA=value eps 0.015625 N 80
+01:57:49 start QR_GAMMA=value eps 0.25 N 160
+02:12:59 end (exit 0) QR_GAMMA=value eps 0.00390625 N 80
+02:12:59 start QR_GAMMA=value eps 0.0625 N 160
+02:24:09 end (exit 0) QR_GAMMA=value eps 1.0 N 160
+02:24:09 start QR_GAMMA=value eps 0.015625 N 160
+02:26:51 end (exit 0) QR_GAMMA=value eps 0.0009765625 N 80
+02:26:51 start QR_GAMMA=value eps 0.00390625 N 160
+02:42:29 end (exit 0) QR_GAMMA=value eps 0.25 N 160
+02:42:29 start QR_GAMMA=value eps 0.0009765625 N 160
+03:05:30 end (exit 0) QR_GAMMA=value eps 0.0625 N 160
+03:05:30 start QR_GAMMA=value eps 1.0 N 320
+03:24:46 end (exit 0) QR_GAMMA=value eps 0.015625 N 160
+03:24:46 start QR_GAMMA=value eps 0.25 N 320
+03:47:56 end (exit 0) QR_GAMMA=value eps 0.00390625 N 160
+03:47:56 start QR_GAMMA=value eps 0.0625 N 320
+04:13:15 end (exit 0) QR_GAMMA=value eps 1.0 N 320
+04:13:15 start QR_GAMMA=value eps 0.015625 N 320
+04:21:15 end (exit 0) QR_GAMMA=value eps 0.0009765625 N 160
+04:21:15 start QR_GAMMA=value eps 0.00390625 N 320
+04:52:45 end (exit 0) QR_GAMMA=value eps 0.25 N 320
+04:52:45 start QR_GAMMA=value eps 0.0009765625 N 320
+05:29:37 end (exit 0) QR_GAMMA=value eps 0.0625 N 320
+05:29:37 start QR_GAMMA=value eps 1.0 N 640
+06:11:55 end (exit 0) QR_GAMMA=value eps 0.015625 N 320
+06:11:55 start QR_GAMMA=value eps 0.25 N 640
+07:02:36 end (exit 0) QR_GAMMA=value eps 0.00390625 N 320
+07:02:36 start QR_GAMMA=value eps 0.0625 N 640
+07:42:44 end (exit 0) QR_GAMMA=value eps 1.0 N 640
+07:42:44 start QR_GAMMA=value eps 0.015625 N 640
+08:03:51 end (exit 0) QR_GAMMA=value eps 0.0009765625 N 320
+08:03:51 start QR_GAMMA=value eps 0.00390625 N 640
+09:07:06 end (exit 0) QR_GAMMA=value eps 0.25 N 640
+09:07:06 start QR_GAMMA=value eps 0.0009765625 N 640
+10:46:12 end (exit 0) QR_GAMMA=value eps 0.0625 N 640
+11:58:33 end (exit 0) QR_GAMMA=value eps 0.015625 N 640
+13:06:57 end (exit 0) QR_GAMMA=value eps 0.00390625 N 640
+13:59:51 end (exit 0) QR_GAMMA=value eps 0.0009765625 N 640

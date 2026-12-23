@@ -1,0 +1,50 @@
+  122 parameters evolve, identity up to 8.5e-05, 6 s
+  step 20, 12 s, defect 1.14e-01, iterations 5.0, rejected 2.5
+  step 40, 24 s, defect 4.12e-02, iterations 5.0, rejected 1.6
+  step 60, 37 s, defect 5.53e-02, iterations 5.0, rejected 3.8
+  step 80, 50 s, defect 5.53e-02, iterations 5.0, rejected 2.6
+  step 100, 65 s, defect 4.91e-02, iterations 5.0, rejected 2.7
+  step 120, 79 s, defect 5.19e-02, iterations 5.0, rejected 3.9
+RESULT {"alpha": 0, "N": 120} 122 parameters, 79 s, start 0.56 % | without time step 1.23 1.18 1.59 2.29 2.68 3.17 | total 1.45 1.98 2.84 3.51 4.39 5.16 | p 1.11 0.97 1.28 1.84 1.99 2.25 | v at the corner 0.03 0.11 0.28 0.15 0.07 0.08
+  8 parameters evolve, identity up to 8.5e-05, 7 s
+  step 20, 10 s, defect 3.54e-02, iterations 3.0, rejected 0.0
+  step 40, 18 s, defect 3.51e-02, iterations 3.0, rejected 0.0
+  step 60, 27 s, defect 3.54e-02, iterations 3.0, rejected 0.0
+  step 80, 34 s, defect 3.56e-02, iterations 3.0, rejected 0.0
+  step 100, 42 s, defect 3.64e-02, iterations 3.0, rejected 0.0
+  step 120, 49 s, defect 3.56e-02, iterations 3.0, rejected 0.0
+RESULT {"alpha": 0, "N": 120, "frozen": "network"} 8 parameters, 49 s, start 0.56 % | without time step 0.55 0.84 1.26 1.62 1.92 2.31 | total 0.84 1.53 2.23 2.96 3.69 4.43 | p 0.38 0.60 0.87 1.16 1.36 1.63 | v at the corner 0.02 0.07 0.17 0.18 0.04 0.02
+  122 parameters evolve, identity up to 8.5e-05, 7 s
+  step 40, 25 s, defect 3.62e-02, iterations 5.0, rejected 0.2
+  step 80, 47 s, defect 4.56e-02, iterations 4.9, rejected 0.1
+  step 120, 69 s, defect 5.46e-02, iterations 5.0, rejected 1.4
+  step 160, 92 s, defect 4.72e-02, iterations 5.0, rejected 3.0
+  step 200, 114 s, defect 4.11e-02, iterations 5.0, rejected 1.5
+  step 240, 136 s, defect 4.08e-02, iterations 5.0, rejected 0.9
+RESULT {"alpha": 0, "N": 240} 122 parameters, 136 s, start 0.56 % | without time step 0.66 1.03 1.04 0.94 0.98 1.04 | total 0.69 1.11 1.23 1.29 1.45 1.66 | p 0.54 0.75 0.67 0.70 0.71 0.74 | v at the corner 0.02 0.05 0.14 0.13 0.06 0.03
+  234 parameters evolve, identity up to 4.8e-05, 19 s
+  step 20, 68 s, defect 1.63e-01, iterations 5.0, rejected 3.7
+  step 40, 136 s, defect 2.94e-01, iterations 5.0, rejected 5.0
+  step 60, 201 s, defect 8.02e-01, iterations 5.0, rejected 5.0
+  step 80, 262 s, defect 1.88e+00, iterations 5.0, rejected 5.0
+  step 100, 321 s, defect 2.51e+00, iterations 5.0, rejected 5.0
+  step 120, 379 s, defect 1.92e+00, iterations 5.0, rejected 5.0
+RESULT {"alpha": 0, "N": 120, "width": 32} 234 parameters, 379 s, start 0.56 % | without time step 3.41 9.72 29.21 59.30 89.17 97.23 | total 3.54 10.12 30.08 60.57 89.65 97.46 | p 2.93 7.05 18.07 36.99 59.71 66.92 | v at the corner 0.10 2.77 8.65 18.39 8.26 10.12
+finished
+  8 parameters evolve, identity up to 8.5e-05, 4 s
+  step 40, 9 s, defect 3.65e-02, iterations 3.0, rejected 0.0
+  step 80, 18 s, defect 3.58e-02, iterations 3.0, rejected 0.0
+  step 120, 31 s, defect 3.58e-02, iterations 3.0, rejected 0.0
+  step 160, 43 s, defect 3.64e-02, iterations 3.0, rejected 0.0
+  step 200, 56 s, defect 3.75e-02, iterations 3.0, rejected 0.0
+  step 240, 70 s, defect 3.66e-02, iterations 3.0, rejected 0.0
+RESULT {"alpha": 0, "N": 240, "frozen": "network"} 8 parameters, 70 s, start 0.56 % | without time step 0.41 0.47 0.56 0.63 0.62 0.74 | total 0.46 0.63 0.79 0.98 1.14 1.37 | p 0.30 0.34 0.40 0.45 0.44 0.53 | v at the corner 0.02 0.04 0.05 0.06 0.02 0.02
+  8 parameters evolve, identity up to 8.5e-05, 6 s
+  step 20, 96 s, defect 3.56e-02, iterations 3.0, rejected 0.0
+  step 40, 200 s, defect 3.51e-02, iterations 3.0, rejected 0.0
+  step 60, 280 s, defect 3.54e-02, iterations 3.0, rejected 0.0
+  step 80, 329 s, defect 3.57e-02, iterations 3.0, rejected 0.0
+  step 100, 377 s, defect 3.64e-02, iterations 3.0, rejected 0.0
+  step 120, 426 s, defect 3.57e-02, iterations 3.0, rejected 0.0
+RESULT {"alpha": 0, "N": 120, "frozen": "network", "nodes": 100000} 8 parameters, 426 s, start 0.56 % | without time step 0.55 0.84 1.26 1.62 1.92 2.31 | total 0.84 1.53 2.25 2.97 3.68 4.42 | p 0.38 0.60 0.88 1.16 1.36 1.64 | v at the corner 0.02 0.07 0.17 0.18 0.04 0.02
+finished

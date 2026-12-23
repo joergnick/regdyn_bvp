@@ -1,0 +1,20 @@
+  step 40/120, 37 s, defect on other nodes 2.69e-02, GN 5.0, rejected 0.3
+  step 80/120, 88 s, defect on other nodes 6.61e-02, GN 4.6, rejected 2.6
+  step 120/120, 140 s, defect on other nodes 2.54e-01, GN 4.7, rejected 4.1
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 120, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "T": 0.6, "frames": 3, "kind": "fourier", "activation": "tanh", "features": 12, "sigma_b": 0.5} fit 2.0e-04, 140 s | error 0.32 2.10 2.51 | network part 0.24 2.06 2.41 | from the boundary values 0.02 0.30 0.55 | trace at T: L2 7.95e-03, H1/2 4.73e-03, H1 2.27e-02 | defect interior 4.25e-01 boundary 4.07e-01
+  LM 100: relative L2 error 2.01e-04, 135 s
+  step 40/120, 36 s, defect on other nodes 3.06e-02, GN 5.0, rejected 0.3
+  step 80/120, 75 s, defect on other nodes 5.40e-02, GN 4.9, rejected 2.4
+  step 120/120, 122 s, defect on other nodes 1.90e-01, GN 4.5, rejected 4.5
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 120, "eps": 1e-05, "refresh": 2, "max_refresh": 2, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "T": 0.6, "frames": 3, "kind": "fourier", "activation": "tanh", "features": 12, "period": 3.0} fit 2.0e-04, 122 s | error 0.29 1.06 1.59 | network part 0.21 0.98 1.44 | from the boundary values 0.01 0.04 0.09 | trace at T: L2 6.89e-04, H1/2 2.62e-03, H1 2.49e-02 | defect interior 3.09e-01 boundary 3.46e-01
+  LM 100: relative L2 error 2.05e-04, 135 s
+  step 40/120, 114 s, defect on other nodes 5.47e-03, GN 5.0, rejected 0.0
+  step 80/120, 206 s, defect on other nodes 1.25e-01, GN 5.0, rejected 3.0
+  step 120/120, 316 s, defect on other nodes 1.71e-01, GN 5.0, rejected 4.6
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 120, "eps": 1e-05, "refresh": 5, "max_refresh": 5, "gauss_steps": 5, "max_rejections": 20, "seed": 1, "node_seed": 1, "T": 0.6, "frames": 3, "kind": "fourier", "activation": "tanh", "features": 12, "sigma_b": 0.5} fit 2.1e-04, 316 s | error 0.21 0.72 1.13 | network part 0.04 0.61 0.96 | from the boundary values 0.01 0.04 0.18 | trace at T: L2 2.55e-03, H1/2 5.81e-03, H1 4.45e-02 | defect interior 2.32e-01 boundary 3.45e-01
+  LM 100: relative L2 error 2.17e-04, 184 s
+  step 40/120, 84 s, defect on other nodes 5.39e-03, GN 5.0, rejected 0.0
+  step 80/120, 174 s, defect on other nodes 7.98e-02, GN 5.0, rejected 3.1
+  step 120/120, 268 s, defect on other nodes 2.49e-01, GN 5.0, rejected 4.6
+{"omega": 270, "width": 20, "depth": 3, "graded": true, "n_interior": 3766, "n_boundary": 1883, "alpha": 1, "N": 120, "eps": 1e-05, "refresh": 5, "max_refresh": 5, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "T": 0.6, "frames": 3, "kind": "fourier", "activation": "tanh", "features": 24, "period": 4.0} fit 2.2e-04, 268 s | error 0.21 0.89 1.56 | network part 0.04 0.78 1.40 | from the boundary values 0.01 0.03 0.09 | trace at T: L2 1.13e-03, H1/2 4.35e-03, H1 4.18e-02 | defect interior 3.40e-01 boundary 4.48e-01
+stage finished

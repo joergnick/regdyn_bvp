@@ -1,0 +1,7 @@
+  step 20/200, 575 s, GN 9 (0 rejected), defect 2.67e-02, on other nodes 3.31e-02
+  step 40/200, 1850 s, GN 4 (5 rejected), defect 8.37e-02, on other nodes 9.61e-02
+  step 60/200, 2181 s, GN 4 (7 rejected), defect 9.77e-02, on other nodes 1.12e-01
+  step 80/200, 2485 s, GN 9 (0 rejected), defect 5.93e-02, on other nodes 8.34e-02
+  step 100/200, 2780 s, GN 4 (3 rejected), defect 1.08e-01, on other nodes 1.66e-01
+  step 120/200, 3114 s, GN 4 (6 rejected), defect 1.36e-01, on other nodes 1.81e-01
+  step 140/200, 21678 s, GN 10 (0 rejected), defect 7.71e-02, on other nodes 1.41e-01

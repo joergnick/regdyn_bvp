@@ -1,0 +1,32 @@
+  LM 0: relative L2 error 1.13e+00, eps 5.0e-01, 3 s
+  LM 20: relative L2 error 2.02e-04, eps 2.0e-03, 25 s
+  LM 40: relative L2 error 1.36e-04, eps 4.9e-04, 46 s
+  LM 60: relative L2 error 9.02e-05, 66 s
+  step 48/480, 48 s, GN 6 (1 rejected), defect 3.08e-03
+  step 96/480, 96 s, GN 6 (1 rejected), defect 5.96e-03
+  step 144/480, 146 s, GN 7 (1 rejected), defect 9.53e-03
+  step 192/480, 196 s, GN 7 (0 rejected), defect 1.69e-02
+  step 240/480, 243 s, GN 6 (0 rejected), defect 2.76e-02
+  step 288/480, 289 s, GN 5 (0 rejected), defect 4.56e-02
+  step 336/480, 335 s, GN 3 (0 rejected), defect 7.46e-02
+  step 384/480, 380 s, GN 3 (0 rejected), defect 1.07e-01
+  step 432/480, 427 s, GN 3 (0 rejected), defect 1.53e-01
+  step 480/480, 474 s, GN 5 (0 rejected), defect 2.11e-01
+{"problem": "horseshoe", "depth": 4, "activation": "sin", "scale_x": 2.0, "T": 4.0, "N": 480, "frames": 8, "eps": 0.0001, "fit_iterations": 60, "alpha": 0.01, "m": 4, "width": 28}
+  => n = 2719, fit 9.0e-05, error 9.27e-05 1.59e-03 3.29e-03 6.24e-03 1.22e-02 2.31e-02 3.97e-02 6.43e-02 1.02e-01 (projection 1.02e-01), defect max 2.17e-01 mean 5.47e-02, GN 5.3, rejected 197, 474 s
+  LM 0: relative L2 error 1.16e+00, eps 5.0e-01, 3 s
+  LM 20: relative L2 error 5.09e-04, eps 4.9e-04, 31 s
+  LM 40: relative L2 error 2.57e-04, eps 4.9e-04, 61 s
+  LM 60: relative L2 error 1.62e-04, 90 s
+  step 48/480, 73 s, GN 8 (1 rejected), defect 6.16e-03
+  step 96/480, 164 s, GN 8 (0 rejected), defect 1.20e-02
+  step 144/480, 246 s, GN 6 (0 rejected), defect 3.03e-02
+  step 192/480, 327 s, GN 7 (0 rejected), defect 6.00e-02
+  step 240/480, 397 s, GN 3 (0 rejected), defect 1.15e-01
+  step 288/480, 461 s, GN 3 (0 rejected), defect 1.78e-01
+  step 336/480, 513 s, GN 3 (1 rejected), defect 2.63e-01
+  step 384/480, 567 s, GN 4 (0 rejected), defect 3.79e-01
+  step 432/480, 620 s, GN 4 (1 rejected), defect 4.82e-01
+  step 480/480, 674 s, GN 6 (0 rejected), defect 6.10e-01
+{"problem": "horseshoe", "depth": 4, "activation": "sin", "scale_x": 2.0, "T": 4.0, "N": 480, "frames": 8, "eps": 0.0001, "fit_iterations": 60, "alpha": 0.01, "m": 8, "width": 28}
+  => n = 2831, fit 1.6e-04, error 1.63e-04 2.56e-03 7.86e-03 2.30e-02 5.45e-02 9.65e-02 1.63e-01 2.56e-01 3.60e-01 (projection 3.40e-01), defect max 6.16e-01 mean 1.82e-01, GN 5.6, rejected 253, 674 s

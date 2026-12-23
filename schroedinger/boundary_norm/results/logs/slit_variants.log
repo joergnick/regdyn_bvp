@@ -1,0 +1,16 @@
+  galpha0                ||u||_Gamma 3.402e-02  ||d_tan u||_Gamma 7.472e-01
+  galpha0.001            ||u||_Gamma 2.265e-02  ||d_tan u||_Gamma 7.887e-01
+  galpha0.1              ||u||_Gamma 3.686e-02  ||d_tan u||_Gamma 2.191e-01
+  galpha0_gbeta0.1       ||u||_Gamma 1.180e-01  ||d_tan u||_Gamma 1.287e+00
+  galpha0_gbeta17        ||u||_Gamma 6.367e-02  ||d_tan u||_Gamma 7.680e-01
+  galpha0_gends1         ||u||_Gamma 3.330e-02  ||d_tan u||_Gamma 2.492e-01
+  galpha1                ||u||_Gamma 2.712e-02  ||d_tan u||_Gamma 1.586e-01
+  galpha10               ||u||_Gamma 4.101e-02  ||d_tan u||_Gamma 1.570e-01
+  galpha1_gends0         ||u||_Gamma 5.317e-02  ||d_tan u||_Gamma 6.818e-01
+  galpha0                ||u||_Gamma 9.143e-02  ||d_tan u||_Gamma 1.097e+00
+  galpha0.1              ||u||_Gamma 4.072e-02  ||d_tan u||_Gamma 3.647e-01
+  galpha0_gbeta0.1       ||u||_Gamma 2.694e-01  ||d_tan u||_Gamma 1.340e+00
+  galpha0_gbeta17        ||u||_Gamma 2.512e-02  ||d_tan u||_Gamma 4.680e-01
+  galpha1                ||u||_Gamma 2.271e-02  ||d_tan u||_Gamma 1.215e-01
+  galpha10               ||u||_Gamma 1.780e-02  ||d_tan u||_Gamma 6.300e-02
+  galpha1_gends0         ||u||_Gamma 6.940e-02  ||d_tan u||_Gamma 8.657e-01

@@ -1,0 +1,42 @@
+  LM 0: relative L2 error 1.86e+00, eps 5.0e-01, 7 s
+  LM 20: relative L2 error 3.55e-03, eps 2.0e-03, 54 s
+  LM 40: relative L2 error 1.72e-03, eps 4.9e-04, 94 s
+  LM 60: relative L2 error 6.78e-04, eps 4.9e-04, 139 s
+  LM 80: relative L2 error 3.42e-04, eps 4.9e-04, 184 s
+  LM 100: relative L2 error 3.47e-04, 225 s
+  step 48/480, 45 s, GN 6 (0 rejected), defect 6.60e-03, on other nodes 6.97e-03, 2000 parameters evolve
+  step 96/480, 89 s, GN 6 (0 rejected), defect 1.21e-02, on other nodes 1.34e-02, 2000 parameters evolve
+  step 144/480, 129 s, GN 4 (0 rejected), defect 2.58e-02, on other nodes 2.89e-02, 2000 parameters evolve
+  step 192/480, 168 s, GN 3 (0 rejected), defect 5.43e-02, on other nodes 6.00e-02, 2000 parameters evolve
+  step 240/480, 206 s, GN 3 (0 rejected), defect 1.11e-01, on other nodes 1.22e-01, 2000 parameters evolve
+  step 288/480, 247 s, GN 2 (0 rejected), defect 2.18e-01, on other nodes 2.40e-01, 2000 parameters evolve
+  step 336/480, 285 s, GN 2 (0 rejected), defect 3.89e-01, on other nodes 4.26e-01, 2000 parameters evolve
+  step 384/480, 322 s, GN 2 (0 rejected), defect 6.18e-01, on other nodes 6.72e-01, 2000 parameters evolve
+  step 432/480, 360 s, GN 2 (0 rejected), defect 8.77e-01, on other nodes 9.49e-01, 2000 parameters evolve
+  step 480/480, 397 s, GN 2 (0 rejected), defect 1.18e+00, on other nodes 1.29e+00, 2000 parameters evolve
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 100, "T": 3.0, "frames": 6, "width": 80, "N": 480, "eps": 0.0001, "alpha": 0, "a_max": 0.33, "beta": 1.0, "n_interior": 45173, "n_boundary": 22586, "defect_tol": 0.4428, "tol_power": 2, "max_evolved": 2000, "fit_evolved": 3000}
+  => n = 20003, fit 3.5e-04, error 3.51e-04 5.09e-03 1.29e-02 3.42e-02 9.83e-02 2.24e-01 3.91e-01 (projection 3.85e-01), defect max 1.18e+00 mean 2.87e-01, GN 3.6, rejected 1, 397 s
+  step 48/480, 34 s, GN 9 (0 rejected), defect 2.93e-03, on other nodes 3.24e-03, 2000 parameters evolve
+  step 96/480, 62 s, GN 10 (0 rejected), defect 4.79e-03, on other nodes 5.67e-03, 2000 parameters evolve
+  step 144/480, 88 s, GN 8 (0 rejected), defect 8.35e-03, on other nodes 1.07e-02, 2000 parameters evolve
+  step 192/480, 115 s, GN 7 (0 rejected), defect 1.72e-02, on other nodes 2.00e-02, 2000 parameters evolve
+  step 240/480, 139 s, GN 5 (0 rejected), defect 2.68e-02, on other nodes 3.29e-02, 2000 parameters evolve
+  step 288/480, 162 s, GN 4 (0 rejected), defect 4.98e-02, on other nodes 5.63e-02, 2000 parameters evolve
+  step 336/480, 185 s, GN 4 (0 rejected), defect 7.89e-02, on other nodes 9.33e-02, 2000 parameters evolve
+  step 384/480, 207 s, GN 3 (0 rejected), defect 1.13e-01, on other nodes 1.30e-01, 2000 parameters evolve
+  step 432/480, 231 s, GN 3 (0 rejected), defect 1.49e-01, on other nodes 1.68e-01, 2000 parameters evolve
+  step 480/480, 252 s, GN 3 (0 rejected), defect 2.09e-01, on other nodes 2.40e-01, 2000 parameters evolve
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 60, "T": 3.0, "frames": 6, "width": 36, "N": 480, "eps": 0.0001, "alpha": 0, "a_max": 0.33, "beta": 1.0, "n_interior": 9600, "n_boundary": 4800, "defect_tol": 0.02, "tol_power": 2, "max_evolved": 2000}
+  => n = 4251, fit 1.5e-04, error 1.51e-04 4.42e-03 9.14e-03 1.59e-02 2.96e-02 5.44e-02 9.42e-02 (projection 8.76e-02), defect max 2.09e-01 mean 5.50e-02, GN 5.7, rejected 3, 252 s
+  step 48/480, 35 s, GN 8 (0 rejected), defect 3.00e-03, on other nodes 3.27e-03, 2000 parameters evolve
+  step 96/480, 67 s, GN 8 (0 rejected), defect 5.47e-03, on other nodes 5.70e-03, 2000 parameters evolve
+  step 144/480, 98 s, GN 9 (0 rejected), defect 8.80e-03, on other nodes 1.03e-02, 2000 parameters evolve
+  step 192/480, 129 s, GN 6 (0 rejected), defect 1.68e-02, on other nodes 2.18e-02, 2000 parameters evolve
+  step 240/480, 158 s, GN 4 (0 rejected), defect 2.94e-02, on other nodes 3.63e-02, 2000 parameters evolve
+  step 288/480, 187 s, GN 3 (0 rejected), defect 5.98e-02, on other nodes 7.00e-02, 2000 parameters evolve
+  step 336/480, 215 s, GN 3 (0 rejected), defect 1.02e-01, on other nodes 1.17e-01, 2000 parameters evolve
+  step 384/480, 240 s, GN 3 (0 rejected), defect 1.60e-01, on other nodes 1.79e-01, 2000 parameters evolve
+  step 432/480, 265 s, GN 3 (0 rejected), defect 2.35e-01, on other nodes 2.67e-01, 2000 parameters evolve
+  step 480/480, 290 s, GN 2 (0 rejected), defect 3.58e-01, on other nodes 3.97e-01, 2000 parameters evolve
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 60, "T": 3.0, "frames": 6, "width": 48, "N": 480, "eps": 0.0001, "alpha": 0, "a_max": 0.33, "beta": 1.0, "n_interior": 16700, "n_boundary": 8350, "defect_tol": 0.0605, "tol_power": 2, "max_evolved": 2000, "fit_interior": 2500}
+  => n = 7395, fit 3.1e-05, error 3.13e-05 4.50e-03 9.18e-03 1.64e-02 3.35e-02 6.96e-02 1.36e-01 (projection 1.33e-01), defect max 3.62e-01 mean 7.87e-02, GN 5.2, rejected 8, 290 s

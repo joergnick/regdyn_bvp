@@ -1,0 +1,11 @@
+step 819, t = 0.31, GN ratio 1.6e-04
+step 1638, t = 0.63, GN ratio 5.8e-05
+step 2457, t = 0.94, GN ratio 6.5e-03
+step 3276, t = 1.26, GN ratio 1.1e-05
+step 4095, t = 1.57, GN ratio 4.8e-04
+step 4914, t = 1.88, GN ratio 6.6e-06
+step 5733, t = 2.20, GN ratio 4.1e-06
+step 6552, t = 2.51, GN ratio 1.2e-05
+step 7371, t = 2.83, GN ratio 1.1e-05
+step 8190, t = 3.14, GN ratio 1.6e-05
+{"s": 1.0, "deg": 4, "N": 8192, "runtime": 83.97081017494202, "rel_error_T": 1.0006099526892238}

@@ -1,0 +1,22 @@
+slit, fast step, Gamma: 1 L2 + 0 H1 seminorm (wall ends: 0); results /Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/schroedinger/boundary_norm/results/results_slit_galpha0_rho0.05_T0.4.jsonl
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+  [fast] step 10: 13800 nodes, 138 cells, 1.95 s per step
+step 10, t = 0.1000, GN ratio 2.9e-01, discarded updates 0/2 (total 0), 1.84 s per step
+  [fast] step 20: 13800 nodes, 138 cells, 1.71 s per step
+step 20, t = 0.2000, GN ratio 2.8e-01, discarded updates 0/2 (total 0), 1.77 s per step
+  [fast] step 30: 15400 nodes, 154 cells, 1.61 s per step
+step 30, t = 0.3000, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 1.72 s per step
+  [fast] step 40: 20600 nodes, 206 cells, 1.90 s per step
+step 40, t = 0.4000, GN ratio 3.0e-01, discarded updates 0/2 (total 0), 1.76 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 9.923e-02 | 2.7e-05                       | 3.19e-09
+0.10 | 1.503e-01 | 1.0e-04                       | 4.36e-08
+0.15 | 1.949e-01 | 2.3e-04                       | 1.99e-07
+0.20 | 2.382e-01 | 4.2e-04                       | 1.91e-06
+0.25 | 2.792e-01 | 6.4e-04                       | 2.17e-05
+0.30 | 3.196e-01 | 9.0e-04                       | 1.13e-04
+0.35 | 3.753e-01 | 1.2e-03                       | 7.19e-04
+0.40 | 4.434e-01 | 1.7e-03                       | 3.77e-03
+integration: 72.9 s
+mass outside the error grid: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00

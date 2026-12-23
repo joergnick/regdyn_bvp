@@ -1,0 +1,32 @@
+13:19:28 started eps 0.000976562, N 5120
+13:19:28 started eps 0.000976562, N 2560
+13:28:17 started eps 0.000976562, N 192
+13:28:17 started eps 0.000976562, N 224
+13:37:21 finished eps 0.000976562, N 192 (exit 0)
+13:37:26 started eps 0.000976562, N 256
+13:37:47 finished eps 0.000976562, N 224 (exit 0)
+13:37:52 started eps 0.000976562, N 288
+13:48:20 finished eps 0.000976562, N 256 (exit 0)
+13:48:26 started eps 0.000976562, N 352
+13:49:37 finished eps 0.000976562, N 288 (exit 0)
+13:49:42 started eps 0.000976562, N 384
+14:02:44 finished eps 0.000976562, N 352 (exit 0)
+14:02:49 started eps 0.000976562, N 448
+14:04:55 finished eps 0.000976562, N 384 (exit 0)
+14:05:01 started eps 0.000976562, N 512
+14:20:15 finished eps 0.000976562, N 448 (exit 0)
+14:20:21 started eps 0.000976562, N 576
+14:24:39 finished eps 0.000976562, N 512 (exit 0)
+14:24:45 started eps 0.000976562, N 768
+14:42:22 finished eps 0.000976562, N 576 (exit 0)
+14:42:27 started eps 0.000976562, N 896
+14:53:12 finished eps 0.000976562, N 768 (exit 0)
+14:53:17 started eps 0.000976562, N 1024
+15:13:44 finished eps 0.000976562, N 896 (exit 0)
+15:13:49 started eps 0.000976562, N 1152
+15:28:47 finished eps 0.000976562, N 1024 (exit 0)
+15:28:53 started eps 0.000976562, N 2560
+15:53:37 finished eps 0.000976562, N 1152 (exit 0)
+15:53:42 started eps 0.000976562, N 5120
+17:00:42 finished eps 0.000976562, N 2560 (exit 0)
+18:17:43 finished eps 0.000976562, N 5120 (exit 0)

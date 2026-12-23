@@ -1,0 +1,72 @@
+  LM 0: relative L2 error 1.45e+00, eps 5.0e-01, 3 s
+  LM 20: relative L2 error 1.72e-03, eps 2.0e-03, 7 s
+  LM 40: relative L2 error 5.65e-04, eps 2.0e-03, 10 s
+  LM 60: relative L2 error 3.73e-04, 14 s
+  step 24/240, 5 s, GN 9 (0 rejected), defect 3.67e-03
+  step 48/240, 8 s, GN 11 (0 rejected), defect 6.34e-03
+  step 72/240, 12 s, GN 10 (0 rejected), defect 7.47e-03
+  step 96/240, 15 s, GN 10 (0 rejected), defect 1.43e-02
+  step 120/240, 18 s, GN 9 (0 rejected), defect 2.70e-02
+  step 144/240, 21 s, GN 11 (0 rejected), defect 4.25e-02
+  step 168/240, 25 s, GN 9 (0 rejected), defect 7.04e-02
+  step 192/240, 29 s, GN 8 (0 rejected), defect 1.13e-01
+  step 216/240, 33 s, GN 9 (0 rejected), defect 1.64e-01
+  step 240/240, 37 s, GN 15 (0 rejected), defect 2.08e-01
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 60, "T": 1.5, "frames": 3, "width": 20, "N": 240, "eps": 0.0001, "alpha": 0, "a_max": 0.6, "beta": 1.0}
+  => n = 1403, fit 3.7e-04, error 4.00e-04 7.64e-03 6.05e-02 2.21e-01 (projection 1.92e-01), defect max 2.16e-01 mean 5.66e-02, GN 10.7, rejected 80, 37 s
+  LM 0: relative L2 error 1.47e+00, eps 5.0e-01, 3 s
+  LM 20: relative L2 error 5.29e-04, eps 2.0e-03, 12 s
+  LM 40: relative L2 error 1.12e-03, eps 4.9e-04, 22 s
+  LM 60: relative L2 error 1.70e-04, 31 s
+  step 24/240, 8 s, GN 9 (0 rejected), defect 2.43e-03
+  step 48/240, 14 s, GN 9 (0 rejected), defect 4.41e-03
+  step 72/240, 21 s, GN 9 (0 rejected), defect 5.61e-03
+  step 96/240, 28 s, GN 10 (0 rejected), defect 7.97e-03
+  step 120/240, 35 s, GN 10 (0 rejected), defect 1.19e-02
+  step 144/240, 41 s, GN 10 (0 rejected), defect 2.11e-02
+  step 168/240, 48 s, GN 8 (0 rejected), defect 3.04e-02
+  step 192/240, 54 s, GN 10 (0 rejected), defect 5.02e-02
+  step 216/240, 60 s, GN 8 (0 rejected), defect 7.29e-02
+  step 240/240, 67 s, GN 9 (0 rejected), defect 1.10e-01
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 60, "T": 1.5, "frames": 3, "width": 24, "N": 240, "eps": 0.0001, "alpha": 0, "a_max": 0.6, "beta": 1.0}
+  => n = 1971, fit 1.7e-04, error 1.79e-04 5.55e-03 3.44e-02 1.14e-01 (projection 1.00e-01), defect max 1.13e-01 mean 2.65e-02, GN 9.4, rejected 5, 67 s
+  step 24/240, 23 s, GN 10 (0 rejected), defect 1.97e-03
+  step 48/240, 43 s, GN 9 (0 rejected), defect 3.76e-03
+  step 72/240, 65 s, GN 9 (0 rejected), defect 5.04e-03
+  step 96/240, 86 s, GN 10 (0 rejected), defect 6.90e-03
+  step 120/240, 107 s, GN 10 (0 rejected), defect 1.01e-02
+  step 144/240, 128 s, GN 9 (0 rejected), defect 1.63e-02
+  step 168/240, 149 s, GN 8 (0 rejected), defect 2.50e-02
+  step 192/240, 171 s, GN 9 (0 rejected), defect 3.80e-02
+  step 216/240, 190 s, GN 9 (0 rejected), defect 5.61e-02
+  step 240/240, 212 s, GN 8 (0 rejected), defect 7.98e-02
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 60, "T": 1.5, "frames": 3, "width": 28, "N": 240, "eps": 0.0001, "alpha": 0, "a_max": 0.6, "beta": 1.0, "n_interior": 6000, "n_boundary": 3000}
+  => n = 2635, fit 1.5e-04, error 1.50e-04 4.84e-03 1.43e-02 4.92e-02 (projection 3.38e-02), defect max 7.98e-02 mean 2.03e-02, GN 8.8, rejected 1, 212 s
+  LM 0: relative L2 error 1.56e+00, eps 5.0e-01, 7 s
+  LM 20: relative L2 error 5.02e-04, eps 2.0e-03, 91 s
+  LM 40: relative L2 error 2.60e-04, eps 2.0e-03, 168 s
+  LM 60: relative L2 error 1.39e-04, 244 s
+  step 24/240, 50 s, GN 10 (0 rejected), defect 1.75e-03
+  step 48/240, 92 s, GN 8 (0 rejected), defect 3.04e-03
+  step 72/240, 133 s, GN 9 (0 rejected), defect 3.65e-03
+  step 96/240, 175 s, GN 9 (0 rejected), defect 4.58e-03
+  step 120/240, 216 s, GN 8 (0 rejected), defect 5.73e-03
+  step 144/240, 257 s, GN 9 (0 rejected), defect 7.73e-03
+  step 168/240, 300 s, GN 9 (0 rejected), defect 1.03e-02
+  step 192/240, 346 s, GN 10 (0 rejected), defect 1.41e-02
+  step 216/240, 392 s, GN 9 (0 rejected), defect 1.89e-02
+  step 240/240, 437 s, GN 9 (0 rejected), defect 2.50e-02
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 60, "T": 1.5, "frames": 3, "width": 36, "N": 240, "eps": 0.0001, "alpha": 0, "a_max": 0.6, "beta": 1.0}
+  => n = 4251, fit 1.4e-04, error 1.38e-04 4.50e-03 1.32e-02 3.48e-02 (projection 2.22e-02), defect max 2.57e-02 mean 8.22e-03, GN 9.1, rejected 21, 437 s
+  step 24/240, 80 s, GN 10 (0 rejected), defect 1.77e-03
+  step 48/240, 150 s, GN 9 (0 rejected), defect 3.29e-03
+  step 72/240, 218 s, GN 9 (0 rejected), defect 3.87e-03
+  step 96/240, 287 s, GN 10 (0 rejected), defect 4.73e-03
+  step 120/240, 355 s, GN 9 (0 rejected), defect 6.21e-03
+  step 144/240, 426 s, GN 9 (0 rejected), defect 9.01e-03
+  step 168/240, 495 s, GN 9 (0 rejected), defect 1.20e-02
+  step 192/240, 565 s, GN 9 (0 rejected), defect 1.60e-02
+  step 216/240, 633 s, GN 9 (0 rejected), defect 2.00e-02
+  step 240/240, 701 s, GN 9 (0 rejected), defect 2.69e-02
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 60, "T": 1.5, "frames": 3, "width": 36, "N": 240, "eps": 0.0001, "alpha": 0, "a_max": 0.6, "beta": 1.0, "n_interior": 9600, "n_boundary": 4800}
+  => n = 4251, fit 1.4e-04, error 1.38e-04 4.47e-03 9.83e-03 2.00e-02 (projection 1.09e-02), defect max 2.69e-02 mean 8.95e-03, GN 8.8, rejected 21, 701 s

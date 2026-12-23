@@ -1,0 +1,19 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+step 3, t = 0.1500: packets [0, 1, 2, 4, 6, 8, 9, 13, 14, 17, 23, 25, 31, 33, 35, 36, 37, 38, 39, 43, 45, 46, 47, 48, 49, 56, 57, 60, 64, 66, 68, 69] thrown away (outside the FD box, ||u_j|| < 1e-06 on it), 60 active
+step 4, t = 0.2000, GN ratio nan, discarded updates 2/2 (total 2), 5.23 s per step
+step 5, t = 0.2500, GN ratio nan, discarded updates 2/2 (total 4), 5.37 s per step
+step 6, t = 0.3000, GN ratio nan, discarded updates 2/2 (total 6), 5.47 s per step
+step 7, t = 0.3500, GN ratio nan, discarded updates 2/2 (total 8), 5.30 s per step
+step 8, t = 0.4000, GN ratio nan, discarded updates 2/2 (total 10), 5.19 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 1.697e+00 | 2.7e-05                       | 3.83e-06
+0.10 | 1.856e+04 | 1.0e-04                       | 6.10e-02
+0.15 | 3.997e+33 | 2.3e-04                       | nan
+0.20 | 3.997e+33 | 4.2e-04                       | nan
+0.25 | 3.997e+33 | 6.4e-04                       | nan
+0.30 | 3.997e+33 | 9.0e-04                       | nan
+0.35 | 3.997e+33 | 1.2e-03                       | nan
+0.40 | 3.997e+33 | 1.7e-03                       | nan
+integration: 43.4 s
+mass outside the error grid: 7.8e-16 1.3e-04 1.3e+01 nan nan nan nan nan nan

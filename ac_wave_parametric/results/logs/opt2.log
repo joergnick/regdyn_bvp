@@ -1,0 +1,4 @@
+{'muon': 'quintic', 'rate': 0.02} 2.45e-02 115 s
+{'rate': 0.001, 'clip': 0.1} 4.01e-02 57 s
+{'muon': 'quintic', 'rate': 0.02, 'skip': True, 'depth': 5} 3.48e-02 137 s
+{'muon': 'quintic', 'rate': 0.06} 3.95e-02 76 s

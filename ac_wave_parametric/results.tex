@@ -1,0 +1,171 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx,booktabs,hyperref}
+\graphicspath{{plots/}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\divg}{\nabla\!\cdot}
+\hypersetup{pdfencoding=auto}
+\title{Parametric acoustic waves in a horseshoe: numerical results}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Problem and scheme}
+
+\subsection*{Parametric wave equation} Let $\Omega\subset\R^2$ be the horseshoe (two legs of length $1$, joined by a half annulus of centre line radius $0.8$, width $0.7$) and $\A=[-1,1]^m$ with the uniform probability measure. For all $a\in\A$ we seek $y=(p,v)(x,t;a)$ with
+\begin{equation}\label{eq:wave}
+c^{-2}\partial_t p+\divg v=0,\qquad \partial_t v+\nabla p=0\quad\text{in }\Omega,\qquad p=0\quad\text{on }\Gamma,
+\end{equation}
+\begin{equation}
+c(x;a)=1+a_{\max}\sum_{j=1}^m a_j\chi_j(x),\qquad \chi_j(x)=e^{-|x-x_j|^2/(2\cdot 0.3^2)},\qquad a_{\max}=0.2,
+\end{equation}
+where the $x_j$ are equally spaced on the centre line. The main case is $m=1$ with a narrower bump in the left leg, at distance $0.75$ from its end and with width $0.15$ instead of $0.3$. The initial velocity is $v_0=0$, and the initial pressure is a pulse of width $\sigma=0.125$ at the end of the left leg, localized in both directions,
+\[
+p_0=\frac s\sigma\,e^{\frac12-\frac{s^2}{2\sigma^2}}\bigl(g(r)-g(r-2w)-g(r+2w)\bigr),\qquad g(r)=e^{-\frac{r^2}{2\sigma^2}},
+\]
+where $s$ is the distance from the end of the leg, $r$ the distance from its centre line and $w=0.35$ half its width. The two mirror images make $p_0$ and $\Delta p_0$ vanish on $\Gamma$. One network approximates the solution for all coefficients at once,
+\[
+u(t)=\Phi(\theta(t)),\qquad \Phi(\theta)\colon\Omega\times\A\to\R^3,\quad (x,a)\mapsto (p,v_1,v_2).
+\]
+
+\subsection*{Norms} In $\norm{(p,v)}_\Omega^2=\int_\A\int_\Omega c^{-2}p^2+|v|^2\,dx\,da$ the operator $A_0$ of \eqref{eq:wave} is skew-adjoint for every $a$, so the abstract setting applies pointwise in $a$. On the boundary we use $\norm{p}_\Gamma^2=\int_\A\norm{p}_{L^2(\Gamma)}^2+\alpha\norm{\partial_\tau p}_{L^2(\Gamma)}^2\,da$ with the tangential derivative $\partial_\tau$, where $\alpha=1$ is the $H^1(\Gamma)$ norm of the theory and $\alpha=0$ the $L^2(\Gamma)$ norm.
+
+\subsection*{Regularized parametric midpoint rule} With $\bar u=\tfrac12(u_{n+1}+u_n)$, every time step approximately solves
+\[
+\norm{\frac{u_{n+1}-u_n}{h}-A\bar u}_\Omega^2+\norm{\frac{p_{n+1}-p_n}{h}}_\Gamma^2+\varepsilon^2\norm{\frac{\theta_{n+1}-\theta_n}{h}}^2=\delta_n^2\to\min
+\]
+by the Gau\ss--Newton iteration of the paper with its modified regularization. The error bounds of the paper are proved for the implicit Euler method; for the midpoint rule, the statements below are numerical observations.
+
+\subsection*{Implementation}
+\begin{itemize}
+\item \emph{Network:} fully connected, four hidden layers, activation $\sin$. All Jacobians are computed in closed form and batched over the nodes (JAX, double precision).
+\item \emph{Quadrature:} Sobol points in $\Omega\times\A$ and $\Gamma\times\A$ with a new random shift in every step. The cost per node does not depend on $m$.
+\item \emph{Gau\ss--Newton:} the Jacobian is computed once per step, as in the paper. An update is accepted if the functional decreases by at least a tenth of the decrease that the linear model predicts, and is otherwise repeated with more damping. After two rejections in a row the Jacobian is recomputed. The iteration stops when the predicted decrease is below $1\,\%$. Without this safeguard the iteration diverged for $\varepsilon\le 10^{-3}$ at moderate step sizes.
+\item \emph{Initial value:} the hidden layers are fitted to $u_0$, $Au_0$ and $A^2u_0$ together (the outputs for the last two are dropped afterwards). If only $u_0$ is fitted, the tangent space does not contain $\partial_t v(0)=-\nabla p_0$, and the first step alone dominated the error: on the square, with $393$ parameters, fitting all three functions reduced the largest defect from $1.6\cdot10^{-1}$ to $3.2\cdot10^{-3}$.
+\end{itemize}
+Defects are the square root of the first two terms, without the regularization. All errors are relative, in $L^2(\Omega\times\A)$ for $(p,v)$, against a spectral element solution for $32$ parameters $a$ that the integrator never uses. Every setting was run once. The runs on the square, in the table of Result 4 and with the wide pulse computed the Jacobian twice per step. Those on the square and those with the wide pulse, except for the comparison of $\alpha$, also used an earlier stopping rule.
+
+\section{Results}
+
+\subsection*{Result 1: second order in $h$, up to a level set by $\varepsilon$ and the network}
+\begin{figure}[t]
+\centering
+\includegraphics[height=4.1cm]{convergence_tau_square}\\[2mm]
+\includegraphics[height=4.1cm]{convergence_tau_m1}
+\caption{Error at $T=2$ over the step size. Top: square, $c=1$, exact solution known, $1383$ parameters. Bottom: horseshoe, $m=1$, all $a\in[-1,1]$ at once, $1971$ parameters, $\varepsilon=10^{-4}$. Dashed: the midpoint rule without network.}\label{fig:conv}
+\end{figure}
+On the square (Figure~\ref{fig:conv}, top) the errors for $\varepsilon=10^{-4}$ are
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$N$ & $20$ & $40$ & $80$ & $160$ & $320$\\
+\midrule
+error at $T$ & $3.6\cdot10^{-2}$ & $9.0\cdot10^{-3}$ & $2.3\cdot10^{-3}$ & $6.3\cdot10^{-4}$ & $2.9\cdot10^{-4}$\\
+observed order & & $1.98$ & $1.99$ & $1.85$ & $1.11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For larger $\varepsilon$ the error levels off earlier, at $8\cdot10^{-2}$, $6\cdot10^{-3}$ and $7\cdot10^{-4}$ for $\varepsilon=10^{-1},10^{-2},10^{-3}$, i.e.\ roughly proportional to $\varepsilon$. This is the behaviour $O(h^2+\delta)$ that one expects from the theory.
+
+On the horseshoe with $m=1$ (Figure~\ref{fig:conv}, bottom; $\varepsilon=10^{-4}$, $\alpha=0$) the error splits into the error of the midpoint rule without network and the distance between the two numerical solutions:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+$N$ & $80$ & $160$ & $320$ & $640$\\
+\midrule
+error at $T$ & $25.0\,\%$ & $6.9\,\%$ & $3.0\,\%$ & $3.0\,\%$\\
+midpoint rule without network & $24.9\,\%$ & $6.5\,\%$ & $1.6\,\%$ & $0.4\,\%$\\
+distance to the midpoint rule without network & $2.5\,\%$ & $2.4\,\%$ & $2.5\,\%$ & $3.0\,\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The time discretization converges with second order. The part of the network hardly depends on $h$, so from $N=320$ on only a larger network reduces the error. The pulse is short, which makes the time step much more demanding than the one for the wide pulse below.
+
+\subsection*{Result 2: one network represents the solution for all coefficients}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{family_m1}
+\caption{One network ($m=1$, $2635$ parameters) evaluated at $a=-1,0,1$, with its relative error. Where the wave is slower ($a=-1$) it is focused.}\label{fig:family}
+\end{figure}
+Figure~\ref{fig:family} shows one network for $m=1$, with $T=3$, $N=480$, $\varepsilon=10^{-4}$ and $\alpha=0$. The size of the network is decisive. Errors over all $a\in[-1,1]$, and time for the $480$ steps:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+number of parameters & $1403$ & $1971$ & $2635$ & midpoint rule without network\\
+\midrule
+error at $t=1$ & $1.3\,\%$ & $1.0\,\%$ & $0.9\,\%$ & $0.8\,\%$\\
+error at $t=2$ & $6.1\,\%$ & $3.0\,\%$ & $2.3\,\%$ & $1.6\,\%$\\
+error at $t=3$ & $19.2\,\%$ & $9.4\,\%$ & $5.3\,\%$ & $2.4\,\%$\\
+run time & $70$ s & $131$ s & $268$ s & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The error is larger at the ends $a=\pm1$ than in the middle (Figure~\ref{fig:family}).
+
+
+\subsection*{Result 3: $L^2(\Gamma)$ or $H^1(\Gamma)$ in the boundary term}
+The theory needs $\alpha=1$. In all runs so far $\alpha=0$ was more accurate and faster (errors at $T=2$, $\varepsilon=10^{-4}$):
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+problem & parameters & $N$ & $\alpha=0$ & $\alpha=1$\\
+\midrule
+$m=1$, pulse localized in both directions & $1971$ & $320$ & $3.0\,\%$ & $6.2\,\%$\\
+same & $1971$ & $160$ & $6.9\,\%$ & $8.8\,\%$\\
+$m=2$, pulse sharp in the direction of the leg & $1423$ & $320$ & $3.0\,\%$ & $6.0\,\%$\\
+$m=2$, wide pulse & $1995$ & $160$ & $1.1\,\%$ & $1.4\,\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first case the run takes $93$ s for $\alpha=0$ and $196$ s for $\alpha=1$, because the Gau\ss--Newton iteration rejects many more updates. The boundary values at $T$ are $\norm{p}_{L^2(\Gamma\times\A)}=1.3\cdot10^{-3}$ for $\alpha=0$ and $1.9\cdot10^{-3}$ for $\alpha=1$. Only the tangential derivative is larger for $\alpha=0$, with $3.1\cdot10^{-2}$ instead of $8.1\cdot10^{-3}$. A likely reason is that, with $\alpha=1$, a network of this size spends much of its freedom on $\partial_\tau p$, which is larger than $p$ by a wave number.
+
+\subsection*{Result 4: importance sampling}
+The nodes are drawn from a density and weighted by its inverse. Two densities were compared with uniform Sobol points, both mixed with $50\,\%$ uniform points: one proportional to $|Au_n|^2$, which follows the wave, and the leverage scores of the Jacobian, which follow the tangent space of the network. Test case: $m=2$, $\sigma=0.125$ in the direction of the leg only, $1423$ parameters, $T=2$, $N=320$, $\varepsilon=10^{-4}$, $\alpha=0$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+nodes in $\Omega\times\A$ / on $\Gamma\times\A$ & uniform & following the wave & leverage scores\\
+\midrule
+$1636$ / $1636$ & $2.6\,\%$ & & \\
+$1200$ / $1200$ & & & $2.5\,\%$\\
+$1636$ / $427$ & $5.4\,\%$ & $12.0\,\%$ & \\
+$1200$ / $427$ & & $35.8\,\%$ & $7.6\,\%$\\
+$854$ / $427$ & $42.7\,\%$ & $35.4\,\%$ & $9.8\,\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Following the wave does not help, although the wave covers only a small part of $\Omega$: the network also has to stay zero where there is no wave, and few nodes control this there. Leverage scores reach the accuracy of uniform points with about a quarter fewer nodes.
+
+In the main case ($m=1$, $1971$ parameters, $T=2$, $N=320$), with the Jacobian computed once per step and cheaper estimates of the scores:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+nodes & number in $\Omega\times\A$ and on $\Gamma\times\A$ & error at $T$ & run time\\
+\midrule
+uniform & $2266$ each & $3.0\,\%$ & $93$ s\\
+leverage scores & $1400$ each & $4.0\,\%$ & $74$ s\\
+uniform & $1400$ each & $8.0\,\%$ & $71$ s\\
+\bottomrule
+\end{tabular}
+\end{center}
+The gain in time is moderate, because the Gram matrix $J^TJ$ takes only about a third of a step (measured with $1423$ parameters). Its share grows with the number of parameters.
+
+\subsection*{Run time} One time step takes about $0.15$, $0.29$ and $0.56$ s for $1403$, $1971$ and $2635$ parameters ($m=1$, $\alpha=0$, Apple M4, CPU only), i.e.\ a run with $320$ steps takes $48$, $93$ and $180$ s. The initial fit adds $15$ to $75$ s once. Computing the Jacobian once instead of twice per step saved about $30\,\%$ ($47$ instead of $66$ s for $m=2$ and $1423$ parameters, with an error of $3.0$ instead of $2.6\,\%$).
+
+\subsection*{Earlier runs with a wide pulse}
+These runs use $\sigma=0.25$ in the direction of the leg and the lowest transversal mode $\cos(\pi r/2w)$ across it, and equally spaced bumps of width $0.3$. For $m=4$ ($2719$ parameters, $T=4$, $N=480$, and $\partial_\tau p$ weighted by $0.01$) the error over all $a\in[-1,1]^4$ is $1.2\,\%$ at $t=2$ and $10.2\,\%$ at $t=4$, for $m=8$ with $2831$ parameters $5.5\,\%$ and $36.0\,\%$. At about $2000$ parameters ($m=2$, $T=2$, $N=160$, $\varepsilon=10^{-3}$, $\alpha=1$) the architectures compare as follows:
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+activation & $\sin$ & $\sin$ & $\sin$ & $\tanh$ & $\sin$ & $\sin$ & $\sin$\\
+layers $\times$ width & $4\times24$ & $6\times19$ & $6\times19$ & $4\times24$ & $3\times30$ & $4\times24$ & $2\times42$\\
+skip connections & no & yes & no & no & no & yes & no\\
+\midrule
+error at $T$ & $1.7\,\%$ & $1.8\,\%$ & $1.9\,\%$ & $2.0\,\%$ & $2.1\,\%$ & $2.4\,\%$ & $2.6\,\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

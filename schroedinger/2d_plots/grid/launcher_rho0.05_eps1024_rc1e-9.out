@@ -1,0 +1,19 @@
+19:51:08 started eps 0.000976562, N 8
+19:51:08 started eps 0.000976562, N 16
+19:53:00 finished eps 0.000976562, N 8 (exit 0)
+19:53:05 started eps 0.000976562, N 24
+19:53:10 finished eps 0.000976562, N 16 (exit 0)
+19:53:15 started eps 0.000976562, N 40
+19:55:27 finished eps 0.000976562, N 24 (exit 0)
+19:55:32 started eps 0.000976562, N 80
+19:56:07 finished eps 0.000976562, N 40 (exit 0)
+19:56:13 started eps 0.000976562, N 160
+19:59:45 finished eps 0.000976562, N 80 (exit 0)
+19:59:50 started eps 0.000976562, N 192
+20:03:08 finished eps 0.000976562, N 160 (exit 0)
+20:03:13 started eps 0.000976562, N 224
+20:07:30 finished eps 0.000976562, N 192 (exit 0)
+20:07:36 started eps 0.000976562, N 256
+20:12:09 finished eps 0.000976562, N 224 (exit 0)
+20:12:14 started eps 0.000976562, N 288
+20:17:30 stopped (replaced by the multi-eps study)

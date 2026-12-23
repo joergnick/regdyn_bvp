@@ -1,0 +1,9 @@
+36 of 36 runs to do
+[3/36] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 30, "eps": 0.0001, "refresh": 40, "gauss_steps": 40, "max_rejections": 40}
+  step 5/30, 227 s, defect on other nodes 2.81e-03, GN 11.0, rejected 0.4
+  step 10/30, 603 s, defect on other nodes 1.21e-02, GN 17.2, rejected 18.6
+  step 15/30, 1079 s, defect on other nodes 2.35e-02, GN 19.0, rejected 25.4
+  step 20/30, 1495 s, defect on other nodes 2.51e-02, GN 16.0, rejected 26.2
+  step 25/30, 2021 s, defect on other nodes 1.89e-01, GN 22.6, rejected 18.4
+20 of 20 runs to do
+[3/20] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 60, "eps": 1e-05, "refresh": 40, "gauss_steps": 40, "max_rejections": 40}

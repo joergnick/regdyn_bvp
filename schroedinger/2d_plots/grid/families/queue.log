@@ -1,0 +1,104 @@
+23:05:29 started grid92_al1 eps 0.0025 N 80
+23:06:39 started grid92_al3 eps 0.0025 N 80
+23:07:49 started grid92_A1.5 eps 0.0025 N 80
+23:09:00 started slit_gauss_grid_T0.4 eps 0.000625 N 160
+23:10:10 started slit_gauss_grid_T0.4 eps 0.0003125 N 160
+23:12:34 started grid92_al1 eps 0.0025 N 160
+23:13:46 started grid92_al1 eps 0.00125 N 160
+23:14:58 started grid92_al3 eps 0.0025 N 160
+23:21:52 finished ('grid92_al1', '{"GRID_ALPHA": "1.0", "GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 80) (exit 0)
+23:22:19 started grid92_al3 eps 0.00125 N 160
+23:23:29 finished ('grid92_al3', '{"GRID_ALPHA": "3.0", "GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 80) (exit 0)
+23:23:33 started grid92_A1.5 eps 0.0025 N 160
+23:33:53 started grid92_A1.5 eps 0.00125 N 160
+23:49:16 started grid92_A1.5 eps 0.0025 N 160
+23:50:36 started grid92_A1.5 eps 0.00125 N 160
+23:51:47 started grid92_deg2 eps 0.0025 N 80
+23:52:57 started grid92_fan eps 0.0025 N 80
+23:55:00 started slit_gauss_grid_T0.4 eps 0.01 N 320
+23:56:10 started slit_gauss_grid_T0.4 eps 0.005 N 320
+00:16:14 finished ('grid92_A1.5', '{"GRID_A": "1.5", "GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 160) (exit -15)
+plot failed: [Errno 2] No such file or directory: '/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/2d_plots/grid/results_grid92_A1.5.jsonl'
+00:16:14 finished ('grid92_A1.5', '{"GRID_A": "1.5", "GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.00125, 160) (exit -15)
+plot failed: [Errno 2] No such file or directory: '/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/2d_plots/grid/results_grid92_A1.5.jsonl'
+00:16:15 started grid92_A1.5 eps 0.0025 N 160
+00:17:27 started grid92_A1.5 eps 0.00125 N 160
+00:23:24 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 80) (exit 0)
+00:23:28 started slit_gauss_grid_T0.4 eps 0.0025 N 320
+00:36:41 finished ('grid92_fan', '{"GRID_CHECKER": "1", "GRID_FAN": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 80) (exit 0)
+00:36:43 started slit_gauss_grid_T0.4 eps 0.00125 N 320
+00:45:55 finished ('grid92_A1.5', '{"GRID_A": "1.5", "GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 160) (exit -15)
+plot failed: [Errno 2] No such file or directory: '/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/2d_plots/grid/results_grid92_A1.5.jsonl'
+00:45:55 finished ('grid92_A1.5', '{"GRID_A": "1.5", "GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.00125, 160) (exit -15)
+plot failed: [Errno 2] No such file or directory: '/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/2d_plots/grid/results_grid92_A1.5.jsonl'
+00:45:55 started slit_gauss_grid_T0.4 eps 0.000625 N 320
+00:47:05 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.01, 320) (exit 0)
+00:47:07 started slit_gauss_grid_T0.4 eps 0.0003125 N 320
+00:48:17 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.005, 320) (exit 0)
+00:48:18 started grid92_deg2 eps 0.0025 N 160
+00:49:34 started grid92_deg2 eps 0.00125 N 160
+00:50:46 started grid92_deg3 eps 0.0025 N 80
+01:05:44 started grid92_fan eps 0.0025 N 160
+01:11:05 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 320) (exit 0)
+01:11:06 started grid92_fan eps 0.00125 N 160
+01:36:47 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.00125, 320) (exit 0)
+01:37:19 finished ('grid92_fan', '{"GRID_CHECKER": "1", "GRID_FAN": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 160) (exit -15)
+01:37:21 finished ('grid92_fan', '{"GRID_CHECKER": "1", "GRID_FAN": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.00125, 160) (exit -15)
+01:37:24 started grid175 eps 0.0025 N 80
+01:42:24 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.000625, 320) (exit 0)
+01:42:26 started slit_gauss_grid_T0.4 eps 0.01 N 640
+01:44:38 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0003125, 320) (exit 0)
+01:44:40 started slit_gauss_grid_T0.4 eps 0.005 N 640
+01:53:03 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 160) (exit 0)
+01:53:06 started slit_gauss_grid_T0.4 eps 0.0025 N 640
+01:55:40 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.00125, 160) (exit 0)
+01:55:43 started slit_gauss_grid_T0.4 eps 0.00125 N 640
+02:05:37 started grid92_deg2 eps 0.01 N 80
+02:10:43 finished ('grid92_deg3', '{"GRID_CHECKER": "1", "GRID_DEG": "3", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 80) (exit 0)
+02:10:45 started grid92_deg2 eps 0.005 N 80
+02:43:56 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.01, 80) (exit 0)
+02:44:00 started grid92_deg2 eps 0.00125 N 80
+02:47:02 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.005, 80) (exit 0)
+02:47:05 started grid92_deg2 eps 0.000625 N 80
+03:18:36 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.00125, 80) (exit 0)
+03:18:39 started grid92_deg2 eps 0.0003125 N 80
+03:19:49 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.000625, 80) (exit 0)
+03:19:51 started grid92_deg2 eps 0.01 N 160
+03:21:11 finished ('grid175', '{"GRID_CHECKER": "0", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 80) (exit 0)
+03:21:12 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.01, 640) (exit 0)
+03:21:14 started grid92_deg2 eps 0.005 N 160
+03:22:25 started grid92_deg2 eps 0.000625 N 160
+03:23:35 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.005, 640) (exit 0)
+03:23:39 started grid92_deg2 eps 0.0003125 N 160
+03:32:25 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 640) (exit 0)
+03:32:27 started slit_gauss_grid_T0.4 eps 0.000625 N 640
+03:35:46 started slit_gauss_grid_T0.4 eps 0.0003125 N 640
+03:36:56 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.00125, 640) (exit 0)
+03:47:44 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0003125, 80) (exit 0)
+03:47:46 started grid92_deg2 eps 0.01 N 320
+04:12:03 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.01, 160) (exit 0)
+04:12:04 started grid92_deg2 eps 0.005 N 320
+04:13:57 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.005, 160) (exit 0)
+04:13:59 started grid92_deg2 eps 0.0025 N 320
+04:15:09 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.000625, 160) (exit 0)
+04:15:11 started grid92_deg2 eps 0.00125 N 320
+04:16:21 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0003125, 160) (exit 0)
+04:16:25 started grid92_deg2 eps 0.000625 N 320
+04:48:52 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.000625, 640) (exit 0)
+04:48:55 started grid92_deg2 eps 0.0003125 N 320
+04:50:05 finished ('slit_gauss_grid_T0.4', '{"GRID_CHECKER": "1", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0003125, 640) (exit 0)
+04:50:08 started grid92_deg3 eps 0.0025 N 160
+05:48:04 started slit_gauss_grid_T0.4 eps 0.01 N 1280
+05:49:15 finished ('grid92_deg3', '{"GRID_CHECKER": "1", "GRID_DEG": "3", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 160) (exit -15)
+05:56:11 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.01, 320) (exit 0)
+05:56:14 started slit_gauss_grid_T0.4 eps 0.005 N 1280
+06:21:17 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.005, 320) (exit 0)
+06:21:19 started slit_gauss_grid_T0.4 eps 0.0025 N 1280
+06:25:09 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0025, 320) (exit 0)
+06:25:12 started slit_gauss_grid_T0.4 eps 0.00125 N 1280
+06:26:22 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.00125, 320) (exit 0)
+06:26:23 started slit_gauss_grid_T0.4 eps 0.000625 N 1280
+06:27:33 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.000625, 320) (exit 0)
+06:27:36 started slit_gauss_grid_T0.4 eps 0.0003125 N 1280
+06:55:29 finished ('grid92_deg2', '{"GRID_CHECKER": "1", "GRID_DEG": "2", "GRID_GN": "2", "GRID_SOLVER": "svd", "GRID_T": "0.4", "GRID_VOLUME": "exterior"}', 0.0003125, 320) (exit 0)
+06:55:32 started grid92_deg2 eps 0.01 N 640

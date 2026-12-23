@@ -1,0 +1,24 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+step 1, t = 0.0500: packets [13, 14] thrown away (outside the FD box, ||u_j|| < 1e-06 on it), 90 active
+step 3, t = 0.1500, GN ratio 0.0e+00, discarded updates 1/2 (total 1), 3.41 s per step
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/schroedinger_2d_smooth_slit.py:338: RuntimeWarning: overflow encountered in square
+  out.append((float(np.sqrt(np.sum(np.abs(u - reference) ** 2)) * 2 * h), estimate))
+/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+step 4, t = 0.2000, GN ratio nan, discarded updates 2/2 (total 3), 3.19 s per step
+step 5, t = 0.2500, GN ratio nan, discarded updates 2/2 (total 5), 2.93 s per step
+step 6, t = 0.3000, GN ratio nan, discarded updates 2/2 (total 7), 2.79 s per step
+step 7, t = 0.3500, GN ratio nan, discarded updates 2/2 (total 9), 2.68 s per step
+step 8, t = 0.4000, GN ratio nan, discarded updates 2/2 (total 11), 2.61 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 4.172e+02 | 2.7e-05                       | 1.41e-02
+0.10 | 3.334e+04 | 1.0e-04                       | 5.92e-01
+0.15 | inf | 2.3e-04                       | nan
+0.20 | inf | 4.2e-04                       | nan
+0.25 | inf | 6.4e-04                       | nan
+0.30 | inf | 9.0e-04                       | nan
+0.35 | inf | 1.2e-03                       | nan
+0.40 | inf | 1.7e-03                       | nan
+integration: 23.3 s
+mass outside the error grid: 7.8e-16 -3.5e+12 -2.2e+16 nan nan nan nan nan nan

@@ -1,0 +1,9 @@
+step 32, t = 0.39, GN ratio 3.6e+00
+step 64, t = 0.79, GN ratio 1.5e-03
+step 96, t = 1.18, GN ratio 1.2e-03
+step 128, t = 1.57, GN ratio 1.8e-03
+step 160, t = 1.96, GN ratio 2.5e-03
+step 192, t = 2.36, GN ratio 2.0e-03
+step 224, t = 2.75, GN ratio 1.8e-03
+step 256, t = 3.14, GN ratio 8.3e-04
+{"s": 0.5, "deg": 16, "N": 256, "runtime": 2.1617510318756104, "rel_error_T": 1.960102194315599}

@@ -1,0 +1,32 @@
+  step 20, 27 s, defect median 6.65e-03 max 1.90e-02, GN 9.6, rejected 10.9, smallest width 3.7e-02
+  step 40, 48 s, defect median 5.54e-03 max 1.31e-02, GN 9.8, rejected 8.3, smallest width 3.3e-02
+  step 60, 71 s, defect median 7.71e-02 max 2.60e-01, GN 10.0, rejected 9.3, smallest width 6.6e-03
+  step 80, 95 s, defect median 1.70e-01 max 2.08e-01, GN 9.7, rejected 10.2, smallest width 4.6e-03
+  step 100, 120 s, defect median 1.71e-01 max 2.10e-01, GN 9.6, rejected 11.2, smallest width 3.3e-03
+  step 120, 144 s, defect median 2.66e-01 max 3.38e-01, GN 9.7, rejected 10.6, smallest width 2.4e-03
+{"K": 92, "N": 120, "T": 0.6, "frames": 3, "alpha": 1, "spread": 0.35} 
+  2024 parameters, 144 s | error % 0.35 1.76 2.32 | time step alone 0.21 0.44 0.72
+  step 20, 23 s, defect median 8.72e-03 max 2.13e-02, GN 9.9, rejected 8.2, smallest width 4.2e-02
+  step 40, 44 s, defect median 6.64e-03 max 1.49e-02, GN 9.9, rejected 8.1, smallest width 3.8e-02
+  step 60, 66 s, defect median 4.12e-02 max 1.28e-01, GN 10.0, rejected 8.7, smallest width 7.1e-03
+  step 80, 90 s, defect median 1.88e-01 max 3.39e-01, GN 9.7, rejected 10.2, smallest width 5.2e-03
+  step 100, 117 s, defect median 1.92e-01 max 4.38e-01, GN 9.3, rejected 12.8, smallest width 4.0e-03
+  step 120, 146 s, defect median 3.02e-01 max 3.64e-01, GN 8.2, rejected 15.8, smallest width 2.7e-03
+{"K": 92, "N": 120, "T": 0.6, "frames": 3, "alpha": 1, "spread": 0.5} 
+  2024 parameters, 146 s | error % 0.40 2.01 2.92 | time step alone 0.21 0.44 0.72
+  step 20, 36 s, defect median 1.37e-02 max 1.42e-02, GN 5.8, rejected 21.0, smallest width 4.0e-02
+  step 40, 68 s, defect median 1.31e-02 max 1.77e-02, GN 4.5, rejected 20.1, smallest width 4.1e-02
+  step 60, 95 s, defect median 4.49e-02 max 1.03e-01, GN 9.1, rejected 11.9, smallest width 3.1e-02
+  step 80, 122 s, defect median 2.66e-01 max 4.72e-01, GN 8.9, rejected 13.3, smallest width 8.6e-03
+  step 100, 152 s, defect median 4.31e-01 max 4.51e-01, GN 7.5, rejected 16.8, smallest width 7.3e-03
+  step 120, 180 s, defect median 4.13e-01 max 5.76e-01, GN 8.6, rejected 13.6, smallest width 5.7e-03
+{"K": 92, "N": 120, "T": 0.6, "frames": 3, "alpha": 1, "spread": 0.35, "eps": 0.001} 
+  2024 parameters, 180 s | error % 0.70 3.55 4.71 | time step alone 0.21 0.44 0.72
+  step 20, 25 s, defect median 6.62e-03 max 1.62e-02, GN 9.1, rejected 11.1, smallest width 3.7e-02
+  step 40, 49 s, defect median 5.26e-03 max 7.48e-03, GN 9.7, rejected 9.8, smallest width 3.3e-02
+  step 60, 78 s, defect median 1.37e-02 max 3.06e-02, GN 8.7, rejected 15.2, smallest width 1.8e-02
+  step 80, 111 s, defect median 4.00e-02 max 5.00e-02, GN 7.0, rejected 19.5, smallest width 9.0e-03
+  step 100, 139 s, defect median 3.35e-02 max 4.32e-02, GN 8.3, rejected 15.0, smallest width 8.1e-03
+  step 120, 166 s, defect median 6.68e-02 max 1.15e-01, GN 8.6, rejected 13.8, smallest width 4.6e-03
+{"K": 92, "N": 120, "T": 0.6, "frames": 3, "alpha": 0, "spread": 0.35} 
+  2024 parameters, 166 s | error % 0.32 1.42 2.05 | time step alone 0.21 0.44 0.72

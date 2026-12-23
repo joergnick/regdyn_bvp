@@ -1,0 +1,24 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.08e-05
+step 10, t = 0.0500, GN ratio 2.9e-01, discarded updates 0/2 (total 0), 39.27 s per step
+step 20, t = 0.1000, GN ratio 3.2e-01, discarded updates 0/2 (total 0), 52.05 s per step
+step 30, t = 0.1500, GN ratio 3.0e-01, discarded updates 0/2 (total 0), 81.02 s per step
+step 40, t = 0.2000, GN ratio 3.6e-01, discarded updates 0/2 (total 0), 67.69 s per step
+step 50, t = 0.2500, GN ratio 4.2e-01, discarded updates 0/2 (total 0), 61.46 s per step
+step 60, t = 0.3000, GN ratio 4.8e-01, discarded updates 0/2 (total 0), 56.40 s per step
+step 70, t = 0.3500, GN ratio 4.9e-01, discarded updates 0/2 (total 0), 53.16 s per step
+step 80, t = 0.4000, GN ratio 4.8e-01, discarded updates 0/2 (total 0), 52.33 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.082e-05 | 0.0e+00                       | 2.26e-21
+0.05 | 8.684e-03 | 2.7e-05                       | 2.26e-09
+0.10 | 1.142e-02 | 1.0e-04                       | 3.19e-08
+0.15 | 1.969e-02 | 2.3e-04                       | 1.30e-07
+0.20 | 2.887e-02 | 4.2e-04                       | 1.47e-06
+0.25 | 6.619e-02 | 6.4e-04                       | 1.85e-04
+0.30 | 1.899e-01 | 9.0e-04                       | 6.36e-03
+0.35 | 2.278e-01 | 1.2e-03                       | 2.45e-02
+0.40 | 2.737e-01 | 1.7e-03                       | 3.47e-02
+integration: 4206.2 s
+python(24446) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(24454) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(24462) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(24464) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.

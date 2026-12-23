@@ -1,0 +1,16 @@
+H4: heat, 17 packets, box (np.float64(2.754065922853802), np.float64(-2.154065922853802), np.float64(2.154065922853802)), eps 0.0625, N 20, Gamma: 1 L2 + 1 H1 seminorm
+  step 2/20, t = 0.010, GN ratio 1.9e-01, 1.56 s per step
+  step 4/20, t = 0.020, GN ratio 2.7e-01, 0.94 s per step
+  step 6/20, t = 0.030, GN ratio 3.0e-01, 0.72 s per step
+  step 8/20, t = 0.040, GN ratio 2.9e-01, 0.61 s per step
+  step 10/20, t = 0.050, GN ratio 2.7e-01, 0.54 s per step
+  step 12/20, t = 0.060, GN ratio 2.6e-01, 0.50 s per step
+  step 14/20, t = 0.070, GN ratio 2.5e-01, 0.47 s per step
+  step 16/20, t = 0.080, GN ratio 2.6e-01, 0.45 s per step
+  step 18/20, t = 0.090, GN ratio 2.7e-01, 0.43 s per step
+  step 20/20, t = 0.100, GN ratio 2.9e-01, 0.41 s per step
+fit error 1.6e-06; t: 0.00 0.03 0.05 0.08 0.10
+rel. L2 error: 1.638e-06 5.115e-02 6.078e-02 6.577e-02 7.121e-02
+||u||_Gamma:   3.010e-06 1.522e-03 2.876e-03 3.691e-03 4.145e-03
+||u_y||_Gamma: 1.499e-05 3.737e-03 6.151e-03 7.366e-03 7.985e-03
+runtime 8.3 s

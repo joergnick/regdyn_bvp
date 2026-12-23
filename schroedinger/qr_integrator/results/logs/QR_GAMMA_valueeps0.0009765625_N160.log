@@ -1,0 +1,46 @@
+QR step: _qr_p10_cg4_ck8_tail12_gammavalue, results /Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/schroedinger/qr_integrator/results/results_qr_p10_cg4_ck8_tail12_gammavalue_rho0.05_T0.4.jsonl
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+  [qr] step 10: 12800 nodes, 128 cells, 12.3 s per step
+step 10, t = 0.0250, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 12.17 s per step
+  [qr] step 20: 13600 nodes, 136 cells, 13.2 s per step
+step 20, t = 0.0500, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 12.72 s per step
+  [qr] step 30: 17000 nodes, 170 cells, 14.1 s per step
+step 30, t = 0.0750, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 13.19 s per step
+  [qr] step 40: 19200 nodes, 192 cells, 17.1 s per step
+step 40, t = 0.1000, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 14.19 s per step
+  [qr] step 50: 25000 nodes, 250 cells, 21.1 s per step
+step 50, t = 0.1250, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 15.60 s per step
+  [qr] step 60: 25800 nodes, 258 cells, 23.7 s per step
+step 60, t = 0.1500, GN ratio 2.7e-01, discarded updates 0/2 (total 0), 16.97 s per step
+  [qr] step 70: 28400 nodes, 284 cells, 24.9 s per step
+step 70, t = 0.1750, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 18.12 s per step
+  [qr] step 80: 30600 nodes, 306 cells, 27.9 s per step
+step 80, t = 0.2000, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 19.35 s per step
+  [qr] step 90: 37000 nodes, 370 cells, 30.8 s per step
+step 90, t = 0.2250, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 20.64 s per step
+  [qr] step 100: 40600 nodes, 406 cells, 34.2 s per step
+step 100, t = 0.2500, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 22.01 s per step
+  [qr] step 110: 49200 nodes, 492 cells, 39.5 s per step
+step 110, t = 0.2750, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 23.61 s per step
+  [qr] step 120: 61900 nodes, 619 cells, 47.9 s per step
+step 120, t = 0.3000, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 25.65 s per step
+  [qr] step 130: 71700 nodes, 717 cells, 56.3 s per step
+step 130, t = 0.3250, GN ratio 2.7e-01, discarded updates 0/2 (total 0), 28.02 s per step
+  [qr] step 140: 78400 nodes, 784 cells, 63.8 s per step
+step 140, t = 0.3500, GN ratio 2.9e-01, discarded updates 0/2 (total 0), 30.60 s per step
+  [qr] step 150: 93600 nodes, 936 cells, 73.6 s per step
+step 150, t = 0.3750, GN ratio 3.0e-01, discarded updates 0/2 (total 0), 33.48 s per step
+  [qr] step 160: 105800 nodes, 1058 cells, 84.2 s per step
+step 160, t = 0.4000, GN ratio 2.8e-01, discarded updates 0/2 (total 0), 36.67 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 1.384e-03 | 2.7e-05                       | 1.35e-09
+0.10 | 2.528e-03 | 1.0e-04                       | 4.46e-09
+0.15 | 3.253e-03 | 2.3e-04                       | 4.83e-08
+0.20 | 4.962e-03 | 4.2e-04                       | 1.23e-06
+0.25 | 1.476e-02 | 6.4e-04                       | 1.34e-04
+0.30 | 6.081e-02 | 9.0e-04                       | 2.69e-03
+0.35 | 1.495e-01 | 1.2e-03                       | 1.51e-02
+0.40 | 2.667e-01 | 1.7e-03                       | 3.99e-02
+integration: 5846.4 s
+mass outside the error grid: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 3.3e-11 1.4e-08 2.8e-07

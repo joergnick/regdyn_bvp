@@ -1,0 +1,23 @@
+  LM 0: relative L2 error 1.13e+00, eps 5.0e-01, 3 s
+  LM 20: relative L2 error 2.02e-04, eps 2.0e-03, 28 s
+  LM 40: relative L2 error 1.36e-04, eps 4.9e-04, 50 s
+  LM 60: relative L2 error 9.72e-05, eps 4.9e-04, 71 s
+  LM 80: relative L2 error 8.15e-05, eps 4.9e-04, 92 s
+  LM 100: relative L2 error 5.94e-05, eps 4.9e-04, 114 s
+  LM 120: relative L2 error 6.09e-05, 135 s
+  step 48/480, 43 s, GN 14 (1 rejected), defect 4.31e-03
+  step 96/480, 87 s, GN 13 (1 rejected), defect 6.04e-03
+  step 144/480, 129 s, GN 10 (0 rejected), defect 1.14e-02
+  step 192/480, 169 s, GN 10 (0 rejected), defect 1.92e-02
+  step 240/480, 208 s, GN 9 (0 rejected), defect 3.30e-02
+  step 288/480, 247 s, GN 16 (2 rejected), defect 5.54e-02
+  step 336/480, 288 s, GN 14 (2 rejected), defect 8.84e-02
+  step 384/480, 327 s, GN 8 (1 rejected), defect 1.44e-01
+  step 432/480, 370 s, GN 12 (2 rejected), defect 2.05e-01
+  step 480/480, 418 s, GN 14 (3 rejected), defect 2.97e-01
+{"problem": "horseshoe", "depth": 4, "width": 28, "activation": "sin", "scale_x": 2.0, "T": 4.0, "N": 480, "frames": 8, "eps": 0.0001, "fit_iterations": 120, "m": 4}
+  => n = 2719, fit 6.1e-05, error 6.03e-05 1.64e-03 3.55e-03 7.24e-03 1.45e-02 3.18e-02 6.40e-02 1.04e-01 1.66e-01 (projection 1.70e-01), defect max 2.17e+00 mean 9.20e-02, GN 11.0, rejected 425, 418 s
+  LM 0: relative L2 error 1.16e+00, eps 5.0e-01, 3 s
+  LM 20: relative L2 error 5.09e-04, eps 4.9e-04, 41 s
+  LM 40: relative L2 error 2.57e-04, eps 4.9e-04, 90 s
+  LM 60: relative L2 error 2.30e-04, eps 4.9e-04, 134 s

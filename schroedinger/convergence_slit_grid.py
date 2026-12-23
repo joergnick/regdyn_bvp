@@ -312,5 +312,56 @@ def plot(quiet=False):
                  f"cutoff {RCOND:g}, Re alpha >= {RHO:g}", quiet, epss=EPSS)
 
 
+def plot_paper(results=RESULTS, out=None, epss=EPSS, ylim=(3e-2, 40), top=5.0, xlim=None, diverged=True, ms=7):
+    # paper figure (style of schroedinger_2d_box.plots): error at t = T vs tau, one line per eps (legend
+    # eps = 2^{-2k}), greys light (large eps) to black (small eps), open markers; diverged runs (error > DIVERGED or
+    # non-finite) as filled markers at the height top; pdf and png, no title
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"text.usetex": True, "font.family": "serif", "font.size": 22,
+                         "text.latex.preamble": r"\usepackage{amsmath}\usepackage{amssymb}"})
+    out = out or os.path.join(OUT, f"convergence_grid92_T{T:g}{SUFFIX}_tau_paper")
+    runs = {}
+    for line in open(results):
+        r = json.loads(line)
+        runs[(round(r["eps"], 12), r["N"])] = r["error"][-1]  # the last run counts
+    lines = sorted({e for e, _ in runs if any(abs(e - x) < 1e-12 for x in epss)}, reverse=True)
+    markers = ["s", "o", "x", "*", "D", "v", "^", "P"]
+    colors = plt.cm.Greys(np.linspace(0.35, 1.0, len(lines)))
+    fig, ax = plt.subplots(figsize=(9.5, 7.5))
+    taus_all = []
+    for i, eps in enumerate(lines):
+        Ns = sorted(n for e, n in runs if e == eps)
+        tau = np.array([T / n for n in Ns])
+        err = np.array([runs[(eps, n)] for n in Ns], float)
+        ok = np.isfinite(err) & (err <= DIVERGED)
+        k = int(round(-np.log2(eps) / 2))
+        label = rf"$\varepsilon = 2^{{{-2 * k}}}$" if abs(eps - 2.0 ** (-2 * k)) < 1e-12 * eps else rf"$\varepsilon = {eps:g}$"
+        ax.loglog(tau[ok], err[ok], marker=markers[i], color=colors[i], ms=ms, mfc="none", label=label)
+        if diverged:
+            ax.plot(tau[~ok], np.full(int((~ok).sum()), top), markers[i], color=colors[i], ms=7, alpha=0.6)
+        taus_all += list(tau)
+    taus = np.array(sorted(set(taus_all)))
+    ax.loglog(taus, 0.08 * (taus / 0.01) ** 2, "k--", lw=1, label=r"$\mathcal{O}(\tau^2)$")
+    ax.set_xlabel(r"time step $\tau$")
+    ax.set_title("Time convergence plot")
+    ax.set_ylim(*ylim)
+    if xlim is not None:
+        ax.set_xlim(*xlim)
+    ax.xaxis.set_minor_formatter(plt.NullFormatter())  # no labels at the minor ticks (overlap)
+    ax.grid(True, which="major", alpha=0.3)
+    ax.set_ylabel(r"$\|u_N - u(T)\|_{L^2(\Omega)}$")
+    ax.legend(fontsize=19, loc="upper left", ncol=2, columnspacing=0.8, handlelength=1.6)
+    fig.tight_layout()
+    fig.savefig(out + ".pdf", bbox_inches="tight")
+    fig.savefig(out + ".png", dpi=110, bbox_inches="tight")
+    plt.close(fig)
+    print(out + ".pdf")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "paper":
+        plot_paper(*sys.argv[2:3])
+        sys.exit()
     {"run": run_all, "plot": plot}[sys.argv[1]]()

@@ -1,0 +1,36 @@
+fit to the reference at t = 0.25: 36999 points, start error 2.507e-02
+  LM 0: error 2.507e-02, mu 4.0e-03
+  LM 25: error 6.714e-03, mu 6.1e+00
+  LM 50: error 5.431e-03, mu 5.3e+00
+  LM 75: error 5.429e-03, mu 6.7e+02
+  LM 100: error 5.424e-03, mu 7.1e+03
+  LM 125: error 5.424e-03, mu 6.2e+03
+fit to the reference at t = 0.25: error 5.424e-03 (150 LM iterations)
+step 10, t = 0.2625, GN ratio 4.4e-01, discarded 0/2 (total 0), 1.67 s per step
+step 20, t = 0.2750, GN ratio 3.4e-01, discarded 0/2 (total 0), 1.62 s per step
+step 30, t = 0.2875, GN ratio 3.3e-01, discarded 0/2 (total 0), 1.61 s per step
+step 40, t = 0.3000, GN ratio 3.2e-01, discarded 0/2 (total 0), 1.59 s per step
+step 50, t = 0.3125, GN ratio 3.3e-01, discarded 0/2 (total 0), 1.59 s per step
+step 60, t = 0.3250, GN ratio 3.4e-01, discarded 0/2 (total 0), 1.61 s per step
+step 70, t = 0.3375, GN ratio 3.6e-01, discarded 0/2 (total 0), 1.60 s per step
+step 80, t = 0.3500, GN ratio 3.5e-01, discarded 0/2 (total 0), 1.60 s per step
+step 90, t = 0.3625, GN ratio 3.7e-01, discarded 0/2 (total 0), 1.59 s per step
+step 100, t = 0.3750, GN ratio 4.3e-01, discarded 0/2 (total 0), 1.60 s per step
+step 110, t = 0.3875, GN ratio 4.2e-01, discarded 0/2 (total 0), 1.60 s per step
+step 120, t = 0.4000, GN ratio 4.6e-01, discarded 0/2 (total 0), 1.59 s per step
+step 130, t = 0.4125, GN ratio 5.4e-01, discarded 0/2 (total 0), 1.59 s per step
+step 140, t = 0.4250, GN ratio 4.3e-01, discarded 0/2 (total 0), 1.61 s per step
+step 150, t = 0.4375, GN ratio 4.2e-02, discarded 0/2 (total 0), 1.61 s per step
+step 160, t = 0.4500, GN ratio 2.7e-01, discarded 0/2 (total 0), 1.61 s per step
+step 170, t = 0.4625, GN ratio 2.2e-01, discarded 0/2 (total 0), 1.62 s per step
+step 180, t = 0.4750, GN ratio 3.1e-01, discarded 0/2 (total 0), 1.63 s per step
+step 190, t = 0.4875, GN ratio 3.9e-01, discarded 0/2 (total 0), 1.63 s per step
+step 200, t = 0.5000, GN ratio 4.7e-01, discarded 0/2 (total 0), 1.63 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.25 | 5.670e-03 | 6.4e-04                       | 6.50e-04
+0.30 | 5.498e-02 | 9.0e-04                       | 3.88e-03
+0.35 | 8.283e-02 | 1.2e-03                       | 2.28e-02
+0.40 | 9.621e-02 | 1.7e-03                       | 3.85e-02
+0.45 | 1.020e+12 | 2.1e-03                       | 1.98e+15
+0.50 | 3.857e+20 | 2.5e-03                       | 1.19e+13
+integration: 325.6 s

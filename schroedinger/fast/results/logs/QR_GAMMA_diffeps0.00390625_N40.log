@@ -1,0 +1,24 @@
+fast step: _qr_p10_cg4_ck8_tail12_fast, results /Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/schroedinger/fast/results/results_qr_p10_cg4_ck8_tail12_fast_rho0.05_T0.4.jsonl
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+  [fast] step 10: 17000 nodes, 170 cells, 2.54 s per step
+step 10, t = 0.1000, GN ratio 5.9e-01, discarded updates 0/2 (total 0), 2.34 s per step
+  [fast] step 20: 25800 nodes, 258 cells, 2.90 s per step
+step 20, t = 0.2000, GN ratio 7.1e-01, discarded updates 0/2 (total 0), 2.64 s per step
+  [fast] step 30: 45400 nodes, 454 cells, 4.04 s per step
+step 30, t = 0.3000, GN ratio 7.7e-01, discarded updates 0/2 (total 0), 3.12 s per step
+step 37, t = 0.3700, GN ratio nan, discarded updates 2/2 (total 2), 4.80 s per step
+step 38, t = 0.3800, GN ratio nan, discarded updates 2/2 (total 4), 5.40 s per step
+step 39, t = 0.3900, GN ratio nan, discarded updates 2/2 (total 6), 6.09 s per step
+stopped at step 39, t = 0.3900: 3 steps without a finite update
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 3.408e-02 | 2.7e-05                       | 8.18e-10
+0.10 | 7.421e-02 | 1.0e-04                       | 3.59e-08
+0.15 | 1.576e-01 | 2.3e-04                       | 2.57e-07
+0.20 | 2.022e-01 | 4.2e-04                       | 4.80e-07
+0.25 | 2.693e-01 | 6.4e-04                       | 2.63e-04
+0.30 | 8.307e-01 | 9.0e-04                       | 1.27e-02
+0.35 | 2.300e+00 | 1.2e-03                       | 5.51e-01
+0.40 | nan | 1.7e-03                       | nan
+integration: 235.5 s
+mass outside the error grid: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 5.0e-10 nan

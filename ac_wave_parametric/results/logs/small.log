@@ -1,0 +1,22 @@
+  LM 100: relative L2 error 6.42e-04, 66 s
+  step 40/240, 62 s, defect on other nodes 1.05e-02, GN 4.4, rejected 0.0
+  step 80/240, 154 s, defect on other nodes 4.50e-01, GN 4.8, rejected 3.6
+  step 120/240, 245 s, defect on other nodes 6.31e-01, GN 5.0, rejected 4.7
+  step 160/240, 331 s, defect on other nodes 8.33e-01, GN 5.0, rejected 4.6
+  step 200/240, 393 s, defect on other nodes 7.34e-01, GN 5.0, rejected 5.0
+  step 240/240, 2989 s, defect on other nodes 6.87e-01, GN 5.0, rejected 4.8
+{"kind": "fourier", "width": 16, "depth": 3, "activation": "tanh", "eps": 0.0001, "alpha": 1, "N": 240, "graded": true, "n_interior": 4000, "n_boundary": 2000, "refresh": 5, "max_refresh": 5, "gauss_steps": 5, "features": 12, "period": 3.0} fit 6.4e-04, 2989 s | error 0.27 2.07 4.96 18.17 22.41 25.99 | network part 0.18 2.03 4.85 17.97 22.12 25.58 | from the boundary values 0.01 0.07 0.27 0.58 1.06 1.65 | trace at T: L2 2.41e-02, H1/2 1.50e-02, H1 7.83e-02 | defect interior 2.45e+00 boundary 4.30e-01
+  LM 100: relative L2 error 2.37e-04, 151 s
+  step 40/240, 95 s, defect on other nodes 1.04e-02, GN 4.1, rejected 0.0
+  step 80/240, 194 s, defect on other nodes 3.09e-01, GN 4.8, rejected 2.5
+  step 120/240, 271 s, defect on other nodes 6.64e-01, GN 5.0, rejected 4.7
+  step 160/240, 350 s, defect on other nodes 7.58e-01, GN 5.0, rejected 3.9
+  step 200/240, 495 s, defect on other nodes 6.46e-01, GN 5.0, rejected 4.2
+  step 240/240, 602 s, defect on other nodes 8.11e-01, GN 5.0, rejected 4.6
+{"kind": "fourier", "width": 20, "depth": 2, "activation": "tanh", "eps": 0.0001, "alpha": 1, "N": 240, "graded": true, "n_interior": 4000, "n_boundary": 2000, "refresh": 5, "max_refresh": 5, "gauss_steps": 5, "features": 12, "period": 3.0} fit 2.4e-04, 602 s | error 0.27 2.23 4.89 14.06 17.33 21.15 | network part 0.17 2.19 4.81 13.87 17.03 20.76 | from the boundary values 0.01 0.04 0.17 0.31 0.55 1.01 | trace at T: L2 1.40e-02, H1/2 1.50e-02, H1 6.52e-02 | defect interior 2.36e+00 boundary 4.32e-01
+  LM 100: relative L2 error 7.13e-04, 144 s
+  step 40/240, 96 s, defect on other nodes 8.78e-03, GN 5.0, rejected 0.0
+  step 80/240, 200 s, defect on other nodes 2.27e-01, GN 5.0, rejected 2.9
+  step 120/240, 278 s, defect on other nodes 5.24e-01, GN 5.0, rejected 4.7
+  step 160/240, 351 s, defect on other nodes 4.68e-01, GN 5.0, rejected 4.4
+  step 200/240, 443 s, defect on other nodes 3.25e-01, GN 5.0, rejected 4.5

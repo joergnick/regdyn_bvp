@@ -1,0 +1,142 @@
+QR step: _qr_p10_cg4_ck8_tail12_gammavalue, results /Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/schroedinger/qr_integrator/results/results_qr_p10_cg4_ck8_tail12_gammavalue_rho0.05_T0.4.jsonl
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+  [qr] step 10: 9200 nodes, 92 cells, 9.8 s per step
+step 10, t = 0.0063, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 9.76 s per step
+  [qr] step 20: 9200 nodes, 92 cells, 9.7 s per step
+step 20, t = 0.0125, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 9.73 s per step
+  [qr] step 30: 9200 nodes, 92 cells, 9.8 s per step
+step 30, t = 0.0187, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 9.74 s per step
+  [qr] step 40: 9200 nodes, 92 cells, 9.7 s per step
+step 40, t = 0.0250, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 9.73 s per step
+  [qr] step 50: 9200 nodes, 92 cells, 9.7 s per step
+step 50, t = 0.0312, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 9.73 s per step
+  [qr] step 60: 9000 nodes, 90 cells, 9.9 s per step
+step 60, t = 0.0375, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 9.75 s per step
+  [qr] step 70: 9000 nodes, 90 cells, 9.8 s per step
+step 70, t = 0.0438, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 9.75 s per step
+  [qr] step 80: 9000 nodes, 90 cells, 9.6 s per step
+step 80, t = 0.0500, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 9.74 s per step
+  [qr] step 90: 9000 nodes, 90 cells, 10.6 s per step
+step 90, t = 0.0563, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 9.83 s per step
+  [qr] step 100: 9000 nodes, 90 cells, 9.9 s per step
+step 100, t = 0.0625, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 9.83 s per step
+  [qr] step 110: 9000 nodes, 90 cells, 9.9 s per step
+step 110, t = 0.0688, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 9.84 s per step
+  [qr] step 120: 8900 nodes, 89 cells, 10.0 s per step
+step 120, t = 0.0750, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 9.85 s per step
+  [qr] step 130: 8900 nodes, 89 cells, 9.8 s per step
+step 130, t = 0.0813, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 9.84 s per step
+  [qr] step 140: 8900 nodes, 89 cells, 9.8 s per step
+step 140, t = 0.0875, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 9.84 s per step
+  [qr] step 150: 9100 nodes, 91 cells, 9.7 s per step
+step 150, t = 0.0938, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 9.83 s per step
+  [qr] step 160: 9300 nodes, 93 cells, 9.8 s per step
+step 160, t = 0.1000, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 9.83 s per step
+  [qr] step 170: 13400 nodes, 134 cells, 12.5 s per step
+step 170, t = 0.1062, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 9.98 s per step
+  [qr] step 180: 14000 nodes, 140 cells, 13.3 s per step
+step 180, t = 0.1125, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 10.17 s per step
+  [qr] step 190: 14000 nodes, 140 cells, 13.1 s per step
+step 190, t = 0.1188, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 10.32 s per step
+  [qr] step 200: 13800 nodes, 138 cells, 13.4 s per step
+step 200, t = 0.1250, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 10.48 s per step
+  [qr] step 210: 13400 nodes, 134 cells, 13.2 s per step
+step 210, t = 0.1313, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 10.61 s per step
+  [qr] step 220: 13400 nodes, 134 cells, 13.2 s per step
+step 220, t = 0.1375, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 10.73 s per step
+  [qr] step 230: 13400 nodes, 134 cells, 12.9 s per step
+step 230, t = 0.1438, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 10.83 s per step
+  [qr] step 240: 13400 nodes, 134 cells, 13.6 s per step
+step 240, t = 0.1500, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 10.94 s per step
+  [qr] step 250: 13600 nodes, 136 cells, 13.6 s per step
+step 250, t = 0.1562, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 11.05 s per step
+  [qr] step 260: 13600 nodes, 136 cells, 13.1 s per step
+step 260, t = 0.1625, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 11.12 s per step
+  [qr] step 270: 13400 nodes, 134 cells, 13.4 s per step
+step 270, t = 0.1688, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 11.21 s per step
+  [qr] step 280: 13400 nodes, 134 cells, 13.2 s per step
+step 280, t = 0.1750, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 11.28 s per step
+  [qr] step 290: 13400 nodes, 134 cells, 13.2 s per step
+step 290, t = 0.1812, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 11.35 s per step
+  [qr] step 300: 13400 nodes, 134 cells, 13.2 s per step
+step 300, t = 0.1875, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 11.41 s per step
+  [qr] step 310: 13600 nodes, 136 cells, 13.1 s per step
+step 310, t = 0.1938, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 11.47 s per step
+  [qr] step 320: 13600 nodes, 136 cells, 13.2 s per step
+step 320, t = 0.2000, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 11.52 s per step
+  [qr] step 330: 13600 nodes, 136 cells, 13.0 s per step
+step 330, t = 0.2063, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 11.56 s per step
+  [qr] step 340: 13600 nodes, 136 cells, 13.3 s per step
+step 340, t = 0.2125, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 11.62 s per step
+  [qr] step 350: 13600 nodes, 136 cells, 13.1 s per step
+step 350, t = 0.2188, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 11.66 s per step
+  [qr] step 360: 13600 nodes, 136 cells, 13.3 s per step
+step 360, t = 0.2250, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 11.70 s per step
+  [qr] step 370: 13600 nodes, 136 cells, 13.1 s per step
+step 370, t = 0.2313, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 11.74 s per step
+  [qr] step 380: 13600 nodes, 136 cells, 13.7 s per step
+step 380, t = 0.2375, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 11.79 s per step
+  [qr] step 390: 13600 nodes, 136 cells, 13.2 s per step
+step 390, t = 0.2437, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 11.83 s per step
+  [qr] step 400: 13600 nodes, 136 cells, 13.0 s per step
+step 400, t = 0.2500, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 11.86 s per step
+  [qr] step 410: 13600 nodes, 136 cells, 13.3 s per step
+step 410, t = 0.2562, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 11.89 s per step
+  [qr] step 420: 13600 nodes, 136 cells, 13.3 s per step
+step 420, t = 0.2625, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 11.93 s per step
+  [qr] step 430: 13600 nodes, 136 cells, 13.2 s per step
+step 430, t = 0.2687, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 11.96 s per step
+  [qr] step 440: 13600 nodes, 136 cells, 13.1 s per step
+step 440, t = 0.2750, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 11.98 s per step
+  [qr] step 450: 13600 nodes, 136 cells, 13.2 s per step
+step 450, t = 0.2812, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 12.01 s per step
+  [qr] step 460: 13600 nodes, 136 cells, 13.0 s per step
+step 460, t = 0.2875, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 12.03 s per step
+  [qr] step 470: 13600 nodes, 136 cells, 13.4 s per step
+step 470, t = 0.2938, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 12.06 s per step
+  [qr] step 480: 13600 nodes, 136 cells, 13.1 s per step
+step 480, t = 0.3000, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 12.08 s per step
+  [qr] step 490: 13800 nodes, 138 cells, 13.4 s per step
+step 490, t = 0.3063, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 12.11 s per step
+  [qr] step 500: 13400 nodes, 134 cells, 13.2 s per step
+step 500, t = 0.3125, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 12.13 s per step
+  [qr] step 510: 13400 nodes, 134 cells, 13.2 s per step
+step 510, t = 0.3188, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 12.15 s per step
+  [qr] step 520: 13400 nodes, 134 cells, 13.7 s per step
+step 520, t = 0.3250, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 12.18 s per step
+  [qr] step 530: 13600 nodes, 136 cells, 13.2 s per step
+step 530, t = 0.3312, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 12.20 s per step
+  [qr] step 540: 13600 nodes, 136 cells, 13.2 s per step
+step 540, t = 0.3375, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 12.22 s per step
+  [qr] step 550: 13600 nodes, 136 cells, 13.1 s per step
+step 550, t = 0.3438, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 12.24 s per step
+  [qr] step 560: 13600 nodes, 136 cells, 13.1 s per step
+step 560, t = 0.3500, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 12.25 s per step
+  [qr] step 570: 13600 nodes, 136 cells, 13.2 s per step
+step 570, t = 0.3563, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 12.27 s per step
+  [qr] step 580: 13000 nodes, 130 cells, 13.1 s per step
+step 580, t = 0.3625, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 12.28 s per step
+  [qr] step 590: 13000 nodes, 130 cells, 13.0 s per step
+step 590, t = 0.3688, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 12.30 s per step
+  [qr] step 600: 13000 nodes, 130 cells, 13.2 s per step
+step 600, t = 0.3750, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 12.31 s per step
+  [qr] step 610: 13000 nodes, 130 cells, 13.2 s per step
+step 610, t = 0.3813, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 12.33 s per step
+  [qr] step 620: 13000 nodes, 130 cells, 13.3 s per step
+step 620, t = 0.3875, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 12.34 s per step
+  [qr] step 630: 13000 nodes, 130 cells, 13.1 s per step
+step 630, t = 0.3937, GN ratio 2.6e-01, discarded updates 0/2 (total 0), 12.35 s per step
+  [qr] step 640: 13000 nodes, 130 cells, 13.1 s per step
+step 640, t = 0.4000, GN ratio 2.6e-01, discarded updates 0/2 (total 0), 12.37 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 1.999e-01 | 2.7e-05                       | 8.28e-10
+0.10 | 3.677e-01 | 1.0e-04                       | 2.06e-09
+0.15 | 4.771e-01 | 2.3e-04                       | 7.61e-09
+0.20 | 5.646e-01 | 4.2e-04                       | 2.42e-07
+0.25 | 6.385e-01 | 6.4e-04                       | 3.62e-06
+0.30 | 6.986e-01 | 9.0e-04                       | 5.20e-05
+0.35 | 7.460e-01 | 1.2e-03                       | 1.93e-04
+0.40 | 8.099e-01 | 1.7e-03                       | 4.68e-04
+integration: 7912.6 s
+mass outside the error grid: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00

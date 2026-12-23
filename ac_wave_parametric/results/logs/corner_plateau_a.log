@@ -1,0 +1,6 @@
+baseline
+  step 80/240, 197 s, defect on other nodes 1.08e-02, GN 6.5, rejected 0.0
+  step 160/240, 819 s, defect on other nodes 2.36e-01, GN 9.7, rejected 11.3
+  step 240/240, 1535 s, defect on other nodes 3.97e-01, GN 12.2, rejected 14.0
+{"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "T": 0.6, "N": 240, "frames": 3} fit 1.2e-05, 1535 s | error 0.15 1.28 1.37 | network part 0.14 1.28 1.35 | from the boundary values 0.00 0.03 0.08 | trace at T: L2 8.63e-04, H1/2 3.97e-03, H1 2.96e-02 | defect interior 7.21e-01 boundary 3.07e-01
+eps = 1e-5

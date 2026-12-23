@@ -1,0 +1,8 @@
+  step 500, relative error of the training 2.14e-01, 21 s
+  step 2000, relative error of the training 6.01e-02, 103 s
+  step 5000, relative error of the training 4.72e-02, 263 s
+  step 10000, relative error of the training 2.83e-02, 503 s
+  step 15000, relative error of the training 1.16e-02, 720 s
+  step 20000, relative error of the training 5.58e-03, 942 s
+{"n": 16, "width": 384, "steps": 20000, "batch": 1024, "sims": 3000, "muon": "quintic", "rate": 0.02} N 240 training 5.6e-03 | total 0.42 0.58 0.72 0.87 1.02 1.25 | without time step 0.38 0.47 0.44 0.53 0.57 0.67 | best 0.37 0.42 0.37 0.34 0.33 0.42 | 1.1 s, 3.0 iterations | six other pulses, at T: 0.95 1.09 0.67 0.72 0.63 0.66
+{"n": 16, "width": 384, "steps": 20000, "batch": 1024, "sims": 3000, "muon": "quintic", "rate": 0.02} N 960 training 5.6e-03 | total 0.38 0.44 0.43 0.42 0.40 0.56 | without time step 0.38 0.44 0.42 0.41 0.38 0.54 | best 0.37 0.42 0.37 0.34 0.33 0.42 | 5.2 s, 3.0 iterations

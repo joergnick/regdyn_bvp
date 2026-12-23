@@ -1,0 +1,20 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+step 10, t = 0.0500, GN ratio 2.9e-01, discarded updates 0/2 (total 0), 3.63 s per step
+step 20, t = 0.1000, GN ratio 2.9e-01, discarded updates 0/2 (total 0), 3.93 s per step
+step 30, t = 0.1500, GN ratio 2.9e-01, discarded updates 0/2 (total 0), 4.16 s per step
+step 40, t = 0.2000, GN ratio 2.6e-01, discarded updates 0/2 (total 0), 4.34 s per step
+step 50, t = 0.2500, GN ratio 3.6e-01, discarded updates 0/2 (total 0), 4.34 s per step
+step 60, t = 0.3000, GN ratio 4.1e-01, discarded updates 0/2 (total 0), 4.36 s per step
+step 70, t = 0.3500, GN ratio 4.9e-01, discarded updates 0/2 (total 0), 4.42 s per step
+step 80, t = 0.4000, GN ratio 4.3e-01, discarded updates 0/2 (total 0), 4.51 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 7.983e-03 | 2.7e-05                       | 8.41e-09
+0.10 | 1.683e-02 | 1.0e-04                       | 7.20e-08
+0.15 | 2.635e-02 | 2.3e-04                       | 7.23e-08
+0.20 | 3.469e-02 | 4.2e-04                       | 2.89e-06
+0.25 | 5.069e-02 | 6.4e-04                       | 1.21e-04
+0.30 | 9.607e-02 | 9.0e-04                       | 2.55e-03
+0.35 | 1.633e-01 | 1.2e-03                       | 7.51e-03
+0.40 | 2.343e-01 | 1.7e-03                       | 4.70e-02
+integration: 367.0 s

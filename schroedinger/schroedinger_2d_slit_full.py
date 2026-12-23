@@ -2,7 +2,7 @@ import os.path
 import time
 
 from gaussians_2d_full import *
-from schroedinger_1d import FOLDER
+from schroedinger_1d import FOLDER_2D as FOLDER
 from schroedinger_2d_slit import X0, K_MOMENTUM, SIGMA, SLIT, STRIP, fd_reference_cached
 import matplotlib.pyplot as plt
 
@@ -152,11 +152,20 @@ def solve_slit(n_poly=0, grid=7, alpha=1.0, gauss_steps=5, eps=1e-2, damping=0.9
     # ||u||_R2, ||u||_Omega and ||u||_Gamma analytic, the errors on the grid of the reference (over Omega)
     print(f"\n{'t':>5} | {'||u||_R2':>8} | {'||u||_Omega':>11} | {'||u||_Gamma':>11} | {'||u - u_FD||':>12} | "
           f"{'FD: ||u_h - u_2h||':>18}")
+    # metrics per frame (returned, in the format of schroedinger_2d_slit_nn.solve_slit_nn)
+    metrics = {"tag": f"gauss_K{K}_npoly{n_poly}_rho{RHO}_{volume}_N{N}_eps{eps}_GN{gauss_steps}_damp{damping}",
+               "params": int(params.shape[0]), "t": ts, "norm": [], "gamma": [], "error": [], "fd": []}
     for t, p, u, u_fd, u_fd2 in zip(ts, frames_params, u_gauss, frames_fd, frames_fd_coarse):
         f = solution_family(p, n_poly)
+        metrics["fd"].append(float(l2_grid(u_fd[::2, ::2] - u_fd2, 2 * h)))
         if jnp.isnan(p).any():
             print(f"{t:5.2f} | nan")
+            for key in ("norm", "gamma", "error"):
+                metrics[key].append(float("nan"))
             continue
+        metrics["norm"].append(float(jnp.sqrt(norm_sq(f, lambda f_, g_: inner_omega(f_, g_, barrier)))))
+        metrics["gamma"].append(float(jnp.sqrt(norm_sq(f, lambda f_, g_: inner_gamma(f_, g_, barrier)))))
+        metrics["error"].append(float(l2_grid(u - u_fd)))
         print(f"{t:5.2f} | {jnp.sqrt(norm_sq(f)):8.4f} | "
               f"{jnp.sqrt(norm_sq(f, lambda f_, g_: inner_omega(f_, g_, barrier))):11.4f} | "
               f"{jnp.sqrt(norm_sq(f, lambda f_, g_: inner_gamma(f_, g_, barrier))):11.3e} | "
@@ -191,6 +200,7 @@ def solve_slit(n_poly=0, grid=7, alpha=1.0, gauss_steps=5, eps=1e-2, damping=0.9
                                      f"_GN{gauss_steps}_damp{damping}_{init}"
                                      f"{'_exterior' if volume == 'exterior' else ''}.png"), dpi=120, bbox_inches="tight")
     plt.show()
+    return metrics
 
 
 if __name__ == "__main__":

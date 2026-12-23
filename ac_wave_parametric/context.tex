@@ -1,0 +1,2277 @@
+%documentclass[11pt, a4paper, oneside]{article}
+\documentclass{amsart}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[utf8]{inputenc}
+\usepackage[numbers]{natbib}
+\usepackage{soul}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\newcounter{aeq}
+\renewcommand{\theaeq}{A\arabic{aeq}}
+\newcommand{\atag}{\refstepcounter{aeq}\tag{\theaeq}}
+\usepackage{comment}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{interval}
+\usepackage{mathtools}
+\usepackage{pdfpages}
+\usepackage{hyperref}
+\usepackage{color,xcolor}
+%\usepackage{showlabels}
+\definecolor{refblue}{rgb}{0,0,0.75} 
+\definecolor{refblueb}{rgb}{0,0,1} 
+\definecolor{refgreen}{rgb}{0,0.5,0} 
+\definecolor{grey}{rgb}{0.7,0.7,0.7} 
+\hypersetup{ 
+	colorlinks   = true, %Colours links instead of ugly boxes 
+	urlcolor     = refblue, %Colour for external hyperlinks 
+	linkcolor    = refblueb, %Colour of internal links 
+	citecolor   = refblue%Colour of citations 
+}
+
+
+\newcommand{\stkout}[1]{\ifmmode\text{\sout{\ensuremath{#1}}}\else\sout{#1}\fi}
+\newcommand{\odo}{\hspace{10mm}\color{red} \text{ \say{$=\frac{0}{0}$} }\color{black}}
+\newcommand{\idi}{\hspace{10mm}\color{red} \text{ \say{$=\frac{\infty}{\infty}$} }\color{black}}
+\newcommand{\logb}[1]{\log{\left(#1\right)}}
+\newcommand{\sinb}[1]{\sin{\left(#1\right)}}
+\newcommand{\cosb}[1]{\cos{\left(#1\right)}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\CAE}{C_{AE} }
+\newcommand{\CE}{C_{E} }
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\normdomain}[1]{\left\lVert#1\right\rVert_{\Omega}}
+\newcommand{\normboundary}[1]{\left\lVert#1\right\rVert_{\Gamma}}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\ipdomain}[2]{\left\langle#1,#2\right\rangle_{\Omega}}
+\newcommand{\ipboundary}[2]{\left\langle#1,#2\right\rangle_{\Gamma}}
+\newcommand{\Leb}{\mathcal{L}}
+\newcommand{\RomanCaps}[1]
+{\MakeUppercase{\romannumeral #1}}
+\newcommand\restr[2]{{% we make the whole thing an ordinary symbol
+		\left.\kern-\nulldelimiterspace % automatically resize the bar with \right
+		#1 % the function
+		\vphantom{\big|} % pretend it's a little taller at normal size
+		\right|_{#2} % this is the delimiter
+}}
+
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage{changepage}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+% \usepackage{color,soul}
+% \definecolor{urlcolor}{rgb}{0,0,0.9333}
+% \hypersetup{
+	%     colorlinks = true,
+	%     linktoc=all,
+	%     linkcolor=black,
+	%     citecolor=black,
+	%     urlcolor=urlcolor
+	% }
+\numberwithin{equation}{section}
+\counterwithin{figure}{section}
+\newtheorem{assumption}{Assumption}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{example}
+
+\allowdisplaybreaks
+\newcommand{\JN} [1]{{\color{blue} #1}}
+
+\title[Regularized parametric approximation of BVPs]{Regularized dynamical parametric approximation of boundary value problems}
+
+\author{Christophe Luis, Pasquale Nettis and Jörg Nick }
+
+
+\date{}
+
+
+
+\begin{document}
+	
+	\maketitle
+	\markboth
+	{REGULARIZED DYNAMICAL PARAMETRIC APPROXIMATION OF BVPs} % left header (even pages)
+	{CHRISTOPHE LUIS, PASQUALE NETTIS AND JÖRG NICK}  
+	
+	\begin{abstract}
+		%Evolutionary partial differential equations are ubiquitous in the physical sciences and play a key role in many applications. When the phenomena of interest is formulated on a bounded spatial domain, partial differential equations are often accompanied by boundary conditions, which determine the properties of the solution at the boundary of the computational domain. 
+		Dynamical parametric approaches approximate the solutions of evolutionary partial differential equations problems by seeking approximations of a predetermined form $\Phi(\theta(t))$, where the parameters $\theta(t)$ are to be determined by an approximate evolution problem. Typical classes of approximations include Gaussian or Hagedorn wavepackets, tensors and deep neural networks. These approximation sets are very expressive but come across
+		The evolution problems for the parameters $\theta$ are often badly conditioned and need to be regularized.
+		
+		
+		Incorporating boundary conditions, or additional constraints, into variational approximations is generally difficult, since the parametric map $\Phi$ is often non-local, in particular for general geometries.
+		%Recently, such methods have received particularly much attention in the context of deep neural networks. 
+		
+		This paper addresses these difficulties, by exploring and analyzing regularized parametric integrators for boundary value problems, where a boundary condition is actively enforced by the formulation. 
+		Based on earlier work on general evolution problems~\cite{rdpa,rdpaosep}, we propose and analyze a regularized parametric implicit Euler method for the time integration of the parameters. To compute the relevant parameters, at each time step, an ill-conditioned nonlinear optimization problem is solved using a Gauß-Newton iteration. We provide local and global error bounds for the computed solution. Numerical experiments illustrate the results.
+	\end{abstract}
+	%\tableofcontents
+	\section{Introduction}
+	Evolutionary partial differential equations simulate natural phenomena and therefore play a key role in science and engineering. Dynamical parametric approaches derive approximations that have a specific form $u=\Phi(\theta(t))$, where $\Phi$ is a fixed and predetermined parameterization map and $\theta(t)$ are the  parameters whose path is to be approximated by a numerical integrator.  The parametrization map $\Phi$ is typically chosen to be determined by a sum of complex Gaussians (whose parameters are collected in $\theta$) or, more recently, deep neural network architectures (whose weights are collected in $\theta$).  
+	In practice, $\Phi$ is usually irregular, in the sense that there is no clear one-to-one map between the parameters $\theta$ and the function-valued evaluation of the parameter map $\Phi(\theta)$. From another perspective, the Jacobian $\Phi'(\theta)$ generally has arbitrarily small singular values and possibly varying rank.
+	
+	
+	In this paper, we use this parameterization to time integrate an evolution equation $\dot y=f(y)$, which additionally enforces a boundary condition. To simplify the presentation of the approach, we restrict our attention to homogeneous Dirichlet boundary conditions. 
+	
+	Critically, we do not assume that the parametric map $\Phi$ already enforces these boundary conditions, but rather assume that the parametric map itself has not been constructed to fulfill the boundary conditions. Such an approach would exclude e.g. the use of Gaussian or Hagedorn wavepackets and complicate the application of neural networks. 
+	Instead, we propose to modify the Dirac--Frenkel variational principle to include an additional term that automatically enforces the boundary condition, up to a small defect that is controlled a posteriori and depends on the expressivity of the parametric map $\Phi$ in a neighborhood of the numerical solution.
+	
+	
+	
+	% An alternative approach is to construct conforming parametric maps $\Phi$ that fulfill the boundary conditions for an arbitrary set of parameters $\theta$. Then, the proposed integrators and schemes can rely on the methodology proposed in \cite{rdpaosep}. For simple geometries the construction of such parametric maps is a viable alternative. 
+	
+	% We denote the approximation of the true solution $y(t)$ as $u(t)=\Phi(\theta(t))$. As in~\cite{rdpaosep}, we use the Dirac--Frenkel variational principle, widely used in chemistry and physics, as a starting point, which consists of minimizing the defect $\norm{\dot u - f(u)}^2$ on the whole domain. To enforce the boundary condition, we propose two different approaches. The first is to minimize $\norm{\dot u - f(u)}_{\text{Domain}}^2 +\norm{\dot u}_{\text{Boundary}}^2$ instead and set $u_0=0 $ on the boundary. This determines a linear least squares problem for the time derivative of the parameters $\dot \theta$ in terms of the parameters $\theta$. Alternatively, we consider $\norm{\dot u - f(u)}_{\text{Domain}}^2 +\norm{u}_{\text{Boundary}}^2$, which seems to be practically more viable.
+	
+	% We can expect that this problem is ill-posed, as is shown in~\cite{rdpa} for the previously mentioned situation in~\cite{rdpaosep}, and thus we regularize the problem. The next step is to discretize the appearing time derivatives with the implicit Euler method, and then approximately solve the resulting nonlinear least-squares problem using a few Gauß-Newton iterations.
+	
+	We then move on to error analysis, where we again mostly follow the structure of~\cite{rdpaosep}. We first compare the computed Gauß-Newton iterates with modified Newton iterates approximating an implicit Euler step directly applied to the abstract evolution equation. The latter serve as a theoretical reference point. Since their errors are well known, we can derive a global error in terms of step size and maximal defect size occurring in each iteration (available a posteriori). As noted in~\cite{rdpaosep}, smallness of the defect size can be seen as a modeling assumption and comes down to the expressivity of the chosen parametrization, which can usually be increased by adding more parameters.
+	
+	
+	% We also remark that a viable approach for enforcing boundary conditions is to ensure that the parametrization can only map to solutions that fulfill them, such that the additional errors reflect in the potentially larger defect size. However, this is often hard to achieve in practice, e.g. enforcing homogeneous Dirichlet boundary conditions in a neural network is not an easy task.
+	
+	\subsection{Related work.}
+	
+	Numerical approximations based on the Dirac--Frenkel time-dependent variational principle have a long tradition in quantum dynamics, with variational Gaussian wavepackets as the classical example~\cite{LL20}. More recently, the principle has been combined with deep neural networks, in evolutional deep neural networks~\cite{DZ21} and Neural Galerkin schemes~\cite{BPV24}. These have been followed by a number of variants that address the ill-conditioning of the parameter dynamics and the accumulation of errors over time, e.g.\ randomized sparse parameter updates~\cite{BP23}, natural-gradient time stepping~\cite{CMVSL24}, and the regularized formulations of~\cite{rdpa,rdpaosep} on which the present work builds; see the review of Zhang, Chen, Vanden-Eijnden \& Peherstorfer~\cite{ZCVP26} and the references therein. Boundary conditions are mostly avoided in this line of work, and numerical experiments are typically posed on periodic domains or on the whole space. Since the parametric map $\Phi$ is nonlocal in $x$, imposing a boundary condition exactly is a computational challenge. The predominant strategy, which goes back to Lagaris, Likas \& Fotiadis~\cite{LLF98}, is to build the boundary condition into the parametrization, so that every element of the approximation set is admissible. Du \& Zaki~\cite{DZ21} embed the boundary conditions as hard constraints into the network architecture. Kast \& Hesthaven~\cite{KH24} enforce Dirichlet, Neumann and periodic conditions through positional embeddings based on Laplace--Beltrami eigenfunctions of the domain. For general geometries, Sukumar \& Srivastava~\cite{SS22} multiply the network output by approximate distance functions constructed from R-functions. In dynamical low-rank approximation, Musharbash \& Nobile~\cite{MN18} impose Dirichlet conditions strongly by restricting the approximation manifold, and Uschmajew \& Zeiser~\cite{UZ24} incorporate inflow boundary conditions into a variational formulation of the projector-splitting integrator. Such conforming parametrizations, however, exclude e.g.\ Gaussian or Hagedorn wavepackets and become cumbersome on complex domains. The alternative, standard for physics-informed neural networks~\cite{RPK19}, is to penalize the boundary defect in the loss. For sequential-in-time training this has been done in~\cite{ZH25,JL26}, which add a boundary residual to the least-squares problem of each time step and assess the resulting schemes numerically, without an error analysis. For residual minimization of stationary and global-in-time formulations, Müller \& Zeinhofer~\cite{MZ22} and Zeinhofer, Masri \& Mardal~\cite{ZMM24} have shown that an $L^2$ penalty on the boundary values weakens the norm in which the error can be controlled. This observation is in line with our analysis, which measures the boundary term of the modified Dirac--Frenkel principle~\eqref{eq:time-continuous-flow} in a stronger trace norm, here the $H^1(\Gamma)$ norm (cf.\ Assumption~\ref{assumpt:Om-Gam-A}). Finally, Schwerdtner, Schulze, Berman \& Peherstorfer~\cite{SSBP24} enforce conserved quantities in Neural Galerkin schemes through nonlinear embeddings; this is related to the more general constraints $Ly=0$ discussed at the end of Section~\ref{sec-setting}.
+	
+	% The development of numerical approximations based on the Dirac--Frenkel variational principle is an active field of research. Of particular interest has been the development of methods based on neural network architectures, which is known as Neural Galerkin schemes, see e.g. the review by Zhang, Chen, Vanden-Eijnden \& Peherstorfer \cite{ZCVP26} and references therein. Boundary conditions, or other constraints for that matter, are typically avoided in the study of these methods, as the parametric map $\Phi$ is nonlocal in $x$, which makes it a difficult challenge to impose exact boundary conditions challenging. For regular domains, \cite{SS22} introduces a general procedure to construct parametric maps that follow the boundary condition based on distance metrics. 
+	
+	
+	\subsection{Outline}
+	We describe the mathematical setting and some preliminaries in Section~\ref{sec-setting}. The time-continuous setting is studied in Section~\ref{sec:time-continuous}, which gives fully a posteriori error bounds for a parametric flow that incorporates the homogeneous Dirichlet boundary condition. 
+	The subsequent Section~\ref{sec:time-stepping} discretizes this time-continuous formulation in time into a sequence of nonlinear optimization problems, which are regularized. A Gauß-Newton iteration is employed and we prove a key relation with Newton iterates of the nonparametric implicit Euler method. The combination with classical error analysis for these Newton iterates of the nonparametric implicit Euler method gives global error bounds for the proposed scheme. Finally, some implementation details and numerical experiments are described and shown in Section~\ref{sec:numerics}.
+	\section{Mathematical setting and background}\label{sec-setting}
+	\subsection{Evolution problem}
+	We consider the Hilbert space $\mathcal{H}_\Omega= L^2(\Omega)$ for a bounded domain $\Omega \subseteq \R^n$ with Lipschitz boundary $\Gamma = \partial\Omega$. We consider the following abstract Cauchy problem
+	\begin{equation}\label{eq-evol-problem}
+		\dot y=f(y), \quad y(0)=y_0,
+	\end{equation}
+	with
+	\begin{equation*}
+		f(y) = Ay+g(y),
+	\end{equation*}
+	where A is a linear (and possibly unbounded) operator on $\mathcal{H}_\Omega$ with dense domain $D(A)$. Throughout the paper, we assume that the nonlinearity $g$ is Lipschitz continuous.
+	The solution $y$ is further required to fulfill homogeneous Dirichlet boundary conditions, viz.
+	\begin{align*}
+		y = 0 \quad \text{on} \quad \Gamma ,
+	\end{align*}
+	where the equality is to be set in an appropriate trace space and with respect to the Dirichlet trace operator, which is assumed to be a continuous surjective operator into an appropriate trace space $\mathcal{H}_\Gamma$. We note that by using that the initial condition fulfills the boundary condition, we can consider the equivalent temporally derived boundary condition
+	\begin{align*}
+		\dot{y} = 0 \quad \text{on} \quad \Gamma.
+	\end{align*}
+	
+	
+	
+	\subsection{Parametrization}\label{sec-param}
+	%Following the work in~\cite{rdpaosep},
+	We want to approximate the solution of the evolution problem~\eqref{eq-evol-problem} with a nonlinear parametrization:
+	\begin{equation*}
+		y(t) \approx u(t) = \Phi(\theta(t))\quad 0\leq t\leq\bar t,
+	\end{equation*}
+	where $\theta(t)$ are time-dependent parameters in a finite-dimensional space $\mathcal Q$. Moreover, $\Phi$ is assumed to be twice continuously differentiable with bounded derivatives.  
+	% In practice, it is often difficult to construct meaningful conforming parametrizations which fulfill the boundary conditions exactly.
+	The present work is therefore dedicated to derive schemes that work with general parametrizations that generally violate the boundary condition and rather enforce the boundary condition by including it in the Dirac--Frenkel variational principle, which we adapt in the following sense. 
+	
+	
+	
+	The parametrization map $\Phi:Q\rightarrow \mathcal{H}_\Omega$ is understood as taking values in the product Hilbert space $\mathcal{H}_\Omega \times \mathcal{H}_\Gamma$ and parametrises the approximation set
+	$$\mathcal{M} = \{(\Phi(\theta),\Phi(\theta)\vert_\Gamma)\ |\ \theta \in Q\} \subseteq \mathcal{H}_\Omega\times \mathcal{H}_\Gamma .$$ We emphasize that the above approximation is non-conforming, since $\mathcal{M} \not\subset \mathcal{H}_\Omega \times \{ 0 \}.$ The natural scalar product formulated on this space is given by
+	$$\ip{\cdot}{\cdot}_\times = \ipdomain{\cdot}{\cdot}+\ip{\cdot}{\cdot}_{H^1(\Gamma)},$$ We obtain,
+	\begin{equation*}
+		\ip{
+			\begin{pmatrix}
+				\eta \\
+				\eta_\Gamma
+		\end{pmatrix}}{
+			\begin{pmatrix}
+				\dot u\\
+				\dot u\vert_\Gamma
+		\end{pmatrix}}_\times=\ip{
+			\begin{pmatrix}
+				\eta\\
+				\eta_\Gamma
+		\end{pmatrix}}{\begin{pmatrix}
+				f(\Phi(\theta))\\
+				0
+		\end{pmatrix}}_\times,
+		\quad \forall \eta \in T_{(u,u_\Gamma)} \mathcal M,
+	\end{equation*}
+	or, equivalently
+	\begin{equation*}
+		\begin{pmatrix}
+			\dot u\\
+			\dot u\vert_\Gamma
+		\end{pmatrix}=P_u\begin{pmatrix}
+			f(u)\\
+			0
+		\end{pmatrix},
+	\end{equation*}
+	where $P_u : \mathcal{H}_\Omega\times \mathcal{H}_\Gamma \rightarrow T_{(u,u_\Gamma)}\mathcal{M}$ denotes the orthogonal projection into the tangent space with respect to the pairing $\ip{\cdot}{\cdot}_\times$.
+	
+	% \begin{equation*}
+		%     \ip{
+			%     \begin{pmatrix}
+				%         \Phi'(\theta)e_i\\
+				%         \Phi'(\theta)e_i\vert_\Gamma
+				%     \end{pmatrix}}{
+			%     \begin{pmatrix}
+				%         \dot u\\
+				%         \dot u\vert_\Gamma
+				%     \end{pmatrix}}_\times=\ip{
+			%     \begin{pmatrix}
+				%         \Phi'(\theta)e_i\\
+				%         \Phi'(\theta)e_i\vert_\Gamma
+				%     \end{pmatrix}}{\begin{pmatrix}
+				%         f(\Phi(\theta))\\
+				%         0
+				%     \end{pmatrix}}_\times
+		% \end{equation*}
+	%A common approach to evolve the parameters is the Dirac--Frenkel time-dependent variational principle. 
+	% Reformulated as minimization problems, the approximate evolution problem determines the $\dot\theta(t)$ at each time $t\ge 0$ by the linear minimization problem
+	% % of $\dot u(t)$ at $u(t)=\Phi(\theta(t))$. (\cite[Section 2.2]{rdpaosep}) For the purpose of enforcing the boundary condition, we set $u(0) = 0$ on $\Gamma$ and add a term to the optimization problem:
+	% \begin{align}\label{eq-LS-min-time-deriv}
+		%     &\normdomain{\dot u(t)- f(u(t))}^2+\normboundary{\dot u(t)}^2 \rightarrow \text{min},\\ \text{i.e.} \quad &\normdomain{\Phi'(\theta(t))\dot\theta(t)- f(\Phi(\theta(t)))}^2 +\normboundary{\Phi'(\theta(t))\dot\theta(t)}^2\rightarrow \text{min}.\nonumber
+		% \end{align}
+	
+	% This is a linear least squares problem for $\dot \theta$ as a function of $\theta$ and thus defines a first-order ODE for the parameters $\theta$. As explained in Section~\ref{df-connection}, this approach can also be interpreted as a projection on a tangent space of the approximation manifold, which is similar to the classical motivation of the Dirac--Frenkel variational principle (see Section~\ref{df-connection}). 
+	% Alternatively, we can add a different term to the optimization problem:
+	% \begin{align}\label{eq-LS-min-u-proper}
+		%     &\normdomain{\dot u(t)- f(u(t))}^2+\normboundary{u(t)}^2 \rightarrow \text{min}\\ \text{i.e.} \quad &\normdomain{\Phi'(\theta(t))\dot\theta(t)- f(\Phi(\theta(t)))}^2 +\normboundary{\Phi(\theta(t))}^2\rightarrow \text{min}\nonumber
+		% \end{align}
+	% The problem here is that when interpreting this minimization as a least-squares problem to determine $\dot \theta$ as a function of $\theta$, the boundary term is a trivial constant. However, even though it seems to be less viable from a theoretical point of view, we will show appropriate error bounds.
+	
+	At each time $t\ge 0$, this linear least-squares problem is generally ill-conditioned, in particular in the context of unstructured parametrizations as they are studied here. Therefore, we follow \cite{rdpa} and use Tikhonov regularization to regularize the formulation, which leads to:
+	\begin{align}\label{eq-abstract-reg-LS-min-u-deriv}
+		\delta(t)^2:=&\normdomain{\Phi'(\theta(t))\dot \theta(t)- f(\Phi(\theta(t)))}^2 +\normboundary{\Phi'(\theta(t))\dot\theta(t)}^2+\varepsilon^2\norm{\dot\theta}_Q^2 =\text{min}!
+	\end{align}
+	Here, the norms $\normdomain{\cdot}$ and $\normboundary{\cdot }$ correspond to (higher) Sobolev norms in the bulk $\Omega$ and on the boundary $\Gamma$ respectively. Throughout the manuscript, the interior norm $\normdomain{\cdot}$ will be set to the $L^2(\Omega)$ norm. For the boundary norm, however, we will notice that higher-order of Sobolev norms are required for the error analysis.
+	% As shown in~\cite{rdpa}, for no boundary conditions, this problem is well-posed and stable for $u$ up to the defect size $\delta$.
+	
+	
+	% -----------------------------------
+	% \subsubsection{Connection with the Dirac--Frenkel variational principle}\label{df-connection}
+	% The formulation $\mathcal{M} = \{(\Phi(\theta),\Phi(\theta)\vert_\Gamma)\ |\ \theta \in Q\} \subseteq L^2(\Omega)\times H^1(\Gamma)$ in the product Hilbert space $L^2(\Omega)\times H^1(\Gamma)$ with its natural scalar product $\ip{\cdot}{\cdot}_\times = \ipdomain{\cdot}{\cdot}+\ip{\cdot}{\cdot}_{H^1(\Omega)}$. We obtain:
+	% \begin{equation*}
+		%     \ip{
+			%     \begin{pmatrix}
+				%         \Phi'(\theta)e_i\\
+				%         \Phi'(\theta)e_i\vert_\Gamma
+				%     \end{pmatrix}}{
+			%     \begin{pmatrix}
+				%         \dot u\\
+				%         \dot u\vert_\Gamma
+				%     \end{pmatrix}}=\ip{
+			%     \begin{pmatrix}
+				%         \Phi'(\theta)e_i\\
+				%         \Phi'(\theta)e_i\vert_\Gamma
+				%     \end{pmatrix}}{\begin{pmatrix}
+				%         f(\Phi(\theta))\\
+				%         0
+				%     \end{pmatrix}}_\times
+		% \end{equation*}
+	% To motivate the choice of adding the $\norm{\dot u}$ to the optimization problem, we imitate the calculation in the introduction of~\cite{zhang2024sequentialintimetrainingnonlinearparametrizations}, adding the boundary condition terms. We consider the following optimization problem:
+	% \newline
+	% \begin{align*}
+		%     &\normdomain{\dot u(t)- f(u(t))}^2+\normboundary{\dot u(t)}^2 \rightarrow \text{min}\\ \text{i.e.} \quad &\normdomain{\Phi'(\theta(t))\dot\theta(t)- f(\Phi(\theta(t)))}^2 +\normboundary{\Phi'(\theta(t))\dot\theta(t)}^2\rightarrow \text{min}
+		% \end{align*}
+	% Using $\eta\in Q$ as an auxiliary variable for $\dot\theta(t)$ and setting the gradient with respect to $\eta$ to 0 (and omitting t):
+	% \begin{equation*}
+		%     \ipdomain{\Phi'(\theta) e_i}{\Phi'(\theta)\eta-f(\Phi(\theta))}+\ipboundary{\Phi'(\theta )e_i}{\Phi'(\theta)\eta} = 0\quad i=1,\ldots ,N
+		% \end{equation*}
+	% where $\{e_i\}_{i=0}^Q$ is the standard basis of $Q$. We identify the optimal point with $\dot\theta(t)$. Using that $\dot u = \Phi'(\theta)\dot\theta$, we get the following equality:
+	% \begin{equation*}
+		%     \ipdomain{\Phi'(\theta)e_i}{\dot u}+\ipboundary{\Phi'(\theta)e_i}{\dot u} = \ipdomain{\Phi'(\theta)e_i}{f(\Phi(\theta))}
+		% \end{equation*}
+	
+	% Assuming $T_{(u,u\vert_\Gamma)}\mathcal{M}$ is the tangent space to $\mathcal{M}$ at $(u,u\vert_\Gamma)$, we denote $P_u$ the orthogonal projection on that space. Since 
+	% $ \begin{pmatrix}
+		%         \Phi'(\theta)e_i\\
+		%         \Phi'(\theta)e_i\vert_\Gamma
+		%     \end{pmatrix}$ span $T_{(u,u\vert_\Gamma)}\mathcal{M}$, we get:
+	% \begin{equation*}
+		%     \ip{
+			%     \begin{pmatrix}
+				%         \Phi'(\theta)e_i\\
+				%         \Phi'(\theta)e_i\vert_\Gamma
+				%     \end{pmatrix}}{
+			%     \begin{pmatrix}
+				%         \dot u\\
+				%         \dot u\vert_\Gamma
+				%     \end{pmatrix}-P_u\begin{pmatrix}
+				%         f(\Phi(\theta))\\
+				%         0
+				%     \end{pmatrix}}_\times=0
+		% \end{equation*}
+	% and we can conclude $\begin{pmatrix}
+		%         \dot u\\
+		%         \dot u\vert_\Gamma
+		%     \end{pmatrix}-P_u\begin{pmatrix}
+		%         f(\Phi(\theta))\\
+		%         0
+		%     \end{pmatrix}\perp T_{(u,u\vert_\Gamma)}\mathcal{M}$. Furthermore, we note $\begin{pmatrix}
+		%         \dot u\\
+		%         \dot u\vert_\Gamma
+		%     \end{pmatrix} \in T_{(u,u\vert_\Gamma)}\mathcal{M}$, since $\dot u = \Phi'(\theta)\dot\theta$, so we obtain:
+	% \begin{equation*}
+		%     \begin{pmatrix}
+			%         \dot u\\
+			%         \dot u\vert_\Gamma
+			%     \end{pmatrix}=P_u\begin{pmatrix}
+			%         f(u)\\
+			%         0
+			%     \end{pmatrix}
+		% \end{equation*}
+	% This observation corresponds to the usual geometric picture of the Dirac--Frenkel variational principle. Since $f(u)$ intuitively gives the direction of the trajectory along which an exact solution would continue to evolve, projecting this vector on the tangent space of the approximation manifold essentially gives "the best direction available" while still staying in the approximation manifold. The above calculation shows that adding the term $\norm{\dot u}_{H^1(\Gamma)}$ leaves this intuition completely intact and suggests that we made a reasonable choice.
+	% --------------------------------
+	
+	\subsection{Examples of evolutionary boundary value problems covered}\label{sec:examples}
+	The general setting of the abstract evolution problem of Section~\ref{sec-setting} is well established in the literature of contractive semigroups. Occasionally it will be useful for the presentation to illustrate the abstract setting by concrete examples. Here, we therefore introduce some examples of interest.
+	
+	\ \\ \indent \emph{(i) The heat equation with homogeneous Dirichlet boundary conditions.} Consider the prototype of a parabolic problem, the heat equation, with a homogeneous boundary condition, which overall has the strong form
+	\begin{alignat*}{2}
+		\dot y -\Delta y &= g(y) \quad &&\text{in} \quad \Omega,\\
+		y &=0\quad &&\text{on} \quad \Gamma.
+	\end{alignat*}
+	\indent \emph{(ii) The Schrödinger equation with homogeneous Dirichlet boundary conditions.}
+	As a second evolution problem of interest, we consider the Schrödinger equation, with the Laplacian as the Hamiltonian, namely we seek $y(t)\in \mathcal H_\Omega$ for $t>0$, such that
+	\begin{alignat*}{2}
+		i \dot{y} &= \Delta y + V(y)y \quad &&\text{in} \quad \Omega,\\
+		y &=0\quad &&\text{on} \quad \Gamma.
+	\end{alignat*}
+	% $\psi$
+	% \begin{align*}
+		% i \dot{\psi} = \Delta \psi + V(\psi)\psi.
+		% \end{align*}
+	Here, the operator $V(\psi)$ is a nonlinear potential, which is assumed to be sufficiently regular and real-valued, which ensures that the solution conserves the $L^2(\Omega)$ norm.
+	Imposing homogeneous Dirichlet boundary conditions here can be understood as confining particles by an infinite potential at the boundary of a domain. 
+	\ \\ \indent \emph{(iii) The acoustic wave equation with homogeneous Dirichlet boundary conditions.} Finally, we consider the most basic form of a wave propagation problems, which are described by the general first-order system
+	\begin{align*}
+		\partial p +\nabla \cdot v &= g_1(p,v),\\
+		\partial v +\nabla p &= g_2(p,v).
+	\end{align*}
+	We remark that the Dirichlet trace operator of the solution $y=(p,v)$ of this system is only to be understood on the pressure $p$, thus we complete the system with the Dirichlet boundary condition
+	\begin{align*}
+		p = 0  \quad \quad \text{or}\quad\quad 
+		\dot p = 0 \quad \text{on} \quad \Gamma.
+	\end{align*}
+	\begin{remark}[Practical relevance of the presented approach]
+		The problems of interest for parametric integrators are high-dimensional evolution problems, such as the many-body Schrödinger equation.
+		For low-dimensional partial differential equations (e.g. $d=2,3$), grid-based methods like finite element methods, or finite difference methods, are generally expected to outperform parametric approaches as they are studied here. We nevertheless mention the acoustic wave equation as the prototypical hyperbolic evolution problem.
+	\end{remark}
+	%In the following work, we keep the presentation to the case $k=1$, but mention the relevant changes for $k>1$. 
+	
+	
+	
+	% \subsection{Setting, traces and spaces}\label{sec:prelims}
+	\subsection{Spaces, the nonlinearity $g$, the operator $A$ and the operator $A_0$}
+	We introduce some background notation, loosely based on \cite{N04}. Both on the bulk $\Omega$ and on the boundary $\Gamma$, we require Hilbert spaces. For that, we consider the spaces $\mathcal H_\Omega$ on the bulk, which in all examples of this manuscript is set to $L^2(\Omega)$ (or $L^2(\Omega)^{d+1}$ in the case of the acoustic wave equation), and $\mathcal H_\Gamma$ on the boundary, a trace space set to $H^1(\Gamma)$ in all examples of this manuscript.
+	
+	The dissipative operator $A$ corresponds to a general differential operator $$A\colon D(A)\rightarrow \mathcal H_\Omega,$$ with the dense subset $D(A) \subset \mathcal H_\Omega$ also being referred to as the \emph{domain} of the operator $A$. On that domain, we install the trace operator $$\gamma \,\colon\, D(A)\rightarrow \mathcal H_\Gamma, $$
+	where $H_\Gamma$ is set to $H^1(\Gamma)$ for all concrete evolution problems that appear in this  manuscript. 
+	By $(A_0, D(A_0))$ we denote the restriction of the operator $A$ and its domain, which enforce homogeneous boundary conditions, by setting 
+	\begin{align}\label{def:A_0}
+		D(A_0)=\left\{\varphi \in D(A) \, |\, \gamma \varphi =0 \right\},
+		\quad A_0f = Af \quad \text{for} \quad f \in D(A_0).
+	\end{align}
+	We assume that $$D(A_0)\subset D(A)\subset \mathcal{H}_\Omega. $$ 
+	%where we set $\mathcal H_\Omega$ to $L^2(\Omega)$ throughout the paper. 
+	% We note that this definition implicitly assume that the trace operator can be formulated on $D(A)$, which we further assume throughout the manuscript.
+	The operator $A_0$ is assumed to be dissipative
+	\begin{equation}\label{eq-A-dissipative}
+		\text{Re}\ipdomain{x}{A_0x}\leq 0\quad \forall x\in D(A_0).
+	\end{equation} 
+	Additionally, we require that $A_0$ fulfills the range condition, which is equivalent to assuming that for all $\lambda>0$, we have that
+	\begin{equation}\label{eq:range-condition}
+		\lambda I -A_0 \colon D(A_0) \rightarrow \mathcal H_\Omega \quad \text{is surjective}.
+	\end{equation}
+	Under this assumption, the operator is maximally dissipative and generates a contractive semigroup, which makes the initial-value problem~\eqref{eq-evol-problem} well-posed. 
+	% Throughout the paper, we operate in a Sobolev setting, in the sense that we assume there exists a $k\ge 0$ such that  that $A$ is bounded by
+	% \begin{equation*}
+		%     \normdomain{Au} \leq C_A\norm{u}_{H^k(\Omega)}
+		%     \quad \text{for all}\quad  u \in H^k(\Omega)
+		% \end{equation*}
+	% for some $C_A\geq 0$. 
+	%If $k>1$, we additionally assume that $\Omega$ is a $C^{k}$ domain. 
+	
+	By~\cite[Prop \RomanCaps{2}.3.23]{alma990038567030205503},~\eqref{eq-A-dissipative}--\eqref{eq:range-condition} imply, for every $h>0$, the invertibility of $I-hA_0$ and the bound
+	\begin{align}\label{bound-inv-I-hA}
+		\|(I-hA_0)^{-1}\|_{\mathcal H_\Omega \leftarrow \mathcal H_\Omega } \le 1.
+	\end{align}
+	% is solvable for $h>0$ in $D_0(A)$, and by the dissipativity of $A$ that solution is unique and bounded via
+	% \begin{align} \label{eq:norm-disspativity}\normdomain{\varphi}\leq\normdomain{\xi}\quad\quad \forall u \in  D_0(A) .
+		% \end{align}
+	
+	The setting is completed by an extension operator $E\,\colon\, \mathcal H_\Gamma\rightarrow \mathcal H_\Omega$,
+	which is a right inverse of the trace operator, i.e.
+	\begin{align*}
+		\gamma (E(\varphi))= \varphi \quad\text{for all}\quad \varphi \in \mathcal H_\Gamma .
+	\end{align*}
+	For the error analysis in the subsequent sections, we make the following abstract assumption.
+	
+	\begin{assumption}\label{assumpt:Om-Gam-A}
+		Throughout the paper, we assume that the norm $\normdomain{\cdot}$ in the domain is the $\mathcal H_\Omega = L^2(\Omega)$ norm (or its counterpart for vector-valued functions). For the boundary norm, we choose a Sobolev norm $\normboundary{\cdot}$ associated to the Sobolev space $\mathcal H_\Omega= H^k(\Gamma)$, which for all examples in the manuscript is set to $k=1$. Generally, we assume the existence of an continuous extension operator operator $  E\, \colon \, \mathcal H_\Gamma \rightarrow \mathcal H_\Omega$, such that
+		\begin{align*}
+			A\circ E \,\colon \, \mathcal H_\Gamma \rightarrow \mathcal H_\Omega,
+		\end{align*}
+		% \begin{align*}
+			% A\circ E \,\colon \, \mathcal H_\Gamma \rightarrow \mathcal H_\Omega,
+			% \end{align*}
+		% \begin{align*}
+			%     A\circ E \colon H^\ell(\Gamma)\rightarrow L^2(\Omega),
+			% \end{align*}
+		is continuous. A slightly less restrictive assumption is sufficient for the error analysis in this manuscript: we assume that there exists constants $\CE$ and $\CAE$ only depending on the geometry of $\Omega$, such that 
+		\begin{align*}
+				\normdomain{ E \varphi} \le \CE \normboundary{\varphi},	\quad \text{and} \quad
+					\normdomain{A( E \varphi)}  \le \CAE\normboundary{\varphi} 		
+		\end{align*}
+			for all $\varphi \in C^\ell (\Gamma)\subset \mathcal H_\Gamma $   , as well as 
+		\begin{align*}
+						\normdomain{ E\gamma \varphi} \le \CE \normdomain{\varphi}	
+					\\	\normdomain{A( E \varphi)}  \le \CAE\normboundary{\varphi} 			\quad \text{and} \quad
+			\normdomain{A E \gamma \varphi}  \le \CAE\normboundary{\varphi},
+		\end{align*}
+for $\varphi \in C^\ell (\Omega)\subset \mathcal H_\Omega$ respectively. Here, $C^\ell (\Gamma)$ is a dense subset of $H_\Gamma$, and $\ell$ is required to be small enough such that $\Phi(\theta)|_\Gamma, \Phi'(\theta)[\dot\theta]|_\Gamma \in C^\ell (\Gamma)$, for arbitrary $\theta,\dot\theta\in\mathcal Q$. Concrete choices for %$E\colon H^k(\Gamma) \rightarrow H^{k+1/2}(\Omega)$ is
+		$E$ for the example problems of interest are found in Remark~\ref{rem:examples-semigroup}.
+	\end{assumption}
+	\begin{remark}[More general functionals]Throughout the manuscript, our targets are boundary value problems, whose solutions fulfill a boundary condition of interest. The present abstract theory applies to a more general setting, where the solution of an evolution problem remains in the kernel of a functional, i.e.  $$ L y =0 \quad \text{for some}\quad L\, \colon \, \mathcal H_\Omega \rightarrow X .$$ As long as there exists a right inverse, the theory of the following section applies directly. Other formulations of interest include e.g. other boundary value problems, such as Neumann boundary conditions, or functional that consider partial measurements of the solution. This might be an interesting avenue for future research, but is beyond the scope of this manuscript.
+	\end{remark}
+	% \begin{remark}
+		%     In order to fulfill Assumption~\ref{assumpt:Om-Gam-A}, the trace space and the function space on the interior have to be chosen for the evolution problems (i)--(iii) in Section~\ref{sec:examples}. 
+		
+		% Let the surface $\Gamma$ be at least $C^1$, and consider the example problems (i)--(iii) with Dirichlet boundary conditions, as described in Section~\ref{sec:examples}. In all of those examples, there exist spaces and extension operators $E$, such that Assumption~\ref{assumpt:Om-Gam-A} holds. Moreover, the corresponding constraint operators $A_0$ are dissipative and fulfill the range condition \eqref{eq:range-condition}. The spaces and extension operators are as follows.
+		
+		% \begin{itemize}
+			%     \item[(i)] For the heat equation, we choose $\left \| \cdot \right\|_\Gamma = \left \| \cdot \right\|_{H^1(\Gamma)}$. As the extension operator $E:\mathcal H_\Gamma \rightarrow \mathcal H_\Omega (=H^1(\Gamma)\rightarrow L^2(\Omega)),$ we choose the solution operator of the Poisson problem with Dirichlet data, such that 
+			% \begin{align*}
+				% \Delta E(\varphi) &= 0 \quad \text{on} \quad \Omega.
+				% \end{align*}
+			% Since we assume sufficient boundary regularity throughout, this is fulfilled strongly and in $H^2(\Omega)$ for $\varphi \in H^{3/2}(\Gamma)$.
+			%    \item[(ii)] For the Schrödinger equation we use the exact same functional analytic setting and extension operator as for the heat equation.
+			%    \item[(iii)] Here, the trace projects the full solution $(p,v)$ on the Dirichlet trace of the acoustic pressure $p$. Here, we measure the Dirichlet trace again in the $H^1(\Gamma)$. We define the extension operator componentwise via the operator defined in Lemma~\ref{lem:extension-smooth-boundary}.
+			% \end{itemize}
+		% \end{remark}
+	\begin{remark}[Semigroup setting for the examples]\label{rem:examples-semigroup}
+		Let $\Gamma$ be at least $C^1$ and consider the example problems (i)--(iii) of Section~\ref{sec:examples}.
+		In each case we specify the space $\mathcal H_\Omega$, the operator $(A,D(A))$, the trace operator $\gamma$,
+		the constrained operator $(A_0,D(A_0))$ from~\eqref{def:A_0}, and the extension operator $E$.
+		Throughout, $\mathcal H_\Gamma = H^1(\Gamma)$ with $\normboundary{\cdot} = \|\cdot\|_{H^1(\Gamma)}$.
+		In all examples, $\gamma$ is the Dirichlet trace. On $D(A)$ it takes values in
+		$H^{1/2}(\Gamma)\supset\mathcal H_\Gamma$, and $D(A_0)=\ker\gamma$.
+		
+		\emph{Semigroup property.} In each example we show that $A_0$ is densely defined and
+		dissipative~\eqref{eq-A-dissipative}, and that $\lambda - A_0$ is surjective for $\lambda>0$, i.e.\ the
+		range condition~\eqref{eq:range-condition} holds. By
+		\cite[Prop.~II.3.14]{alma990038567030205503}, $A_0$ is then closed and
+		$\|(\lambda-A_0)^{-1}\|\le 1/\lambda$, which gives~\eqref{bound-inv-I-hA}. By the Lumer--Phillips
+		theorem \cite[Thm.~II.3.15]{alma990038567030205503}, $A_0$ generates a strongly continuous contraction
+		semigroup.
+		
+		\begin{itemize}
+			\item[(i)] \emph{Heat equation.} Let $\mathcal H_\Omega = L^2(\Omega)$, $A=\Delta$ and
+			\[
+			D(A) = \{u\in H^1(\Omega) : \Delta u\in L^2(\Omega)\}.
+			\]
+			Then $D(A_0)=\{u\in H^1_0(\Omega):\Delta u\in L^2(\Omega)\}$, and $A_0=\Delta_D$ is the Dirichlet
+			Laplacian. For $u,w\in D(A_0)$, Green's formula then gives the dissipativity condition via
+			\[
+			(A_0u,  u)_\Omega = -\|\nabla u\|_{L^2(\Omega)}^2\le 0.
+			\]
+			
+			The range condition follows from the Lax--Milgram lemma applied to the symmetric and coercive operator $\lambda -A_0$ for positive $\lambda$.
+		%	For the range condition, let $\lambda>0$ and $f\in L^2(\Omega)$. By the Lax--Milgram lemma there is
+			%$u\in H^1_0(\Omega)$ with
+			%\[
+			%  \lambda(u,w)_\Omega + (\nabla u,\nabla w)_\Omega = (f,w)_\Omega \qquad \text{for all } w\in H^1_0(\Omega).
+			%\]
+			%%Then $\Delta u = \lambda u - f\in L^2(\Omega)$ in the sense of distributions. 
+			%Hence $u\in D(A_0)$ and
+			%$(\lambda - A_0)u = f$.
+			
+			An extension operator that fulfills Assumption~\ref{assumpt:Om-Gam-A} is the harmonic extension: we set $E\varphi := u\in H^1(\Omega)$ to the solution of the boundary value problem
+			\[
+			\Delta u = 0 \quad\text{in } \Omega, \qquad \gamma u = \varphi \quad\text{on } \Gamma .
+			\]
+			Since $H^1(\Gamma)\hookrightarrow H^{1/2}(\Gamma)$ and the harmonic extension is bounded from
+			$H^{1/2}(\Gamma)$ to $H^1(\Omega)$, we obtain $E\varphi\in D(A)$, $\gamma E\varphi = \varphi$,
+			\[
+			\normdomain{E\varphi}\le C_E\,\normboundary{\varphi}
+			\qquad\text{and}\qquad
+			A E\varphi = 0 .
+			\]
+			Thus Assumption~\ref{assumpt:Om-Gam-A} holds with $C_{AE}=0$.
+			
+			\item[(ii)] \emph{Schrödinger equation.} We write the equation as $\dot y = -i\Delta y - iV(y)y$, i.e.\
+			\[
+			A = -i\Delta, \qquad g(y) = -iV(y)y ,
+			\]
+			with the same space $\mathcal H_\Omega=L^2(\Omega)$, domain $D(A)$, trace $\gamma$ and extension operator
+			$E$ as in (i). Then $A_0=-i\Delta_D$ and as before Assumption~\ref{assumpt:Om-Gam-A} holds with $\CAE=0$.
+			%$AE\varphi = -i\Delta E\varphi = 0$.
+			
+			By Green's formula, $\Delta_D$ is symmetric and $I-\Delta_D$ is surjective. This implies that $\Delta_D$ is
+			self-adjoint. Indeed, let $w\in D(\Delta_D^*)$ and choose $u\in D(\Delta_D)$ with
+			$(I-\Delta_D)u = (I-\Delta_D^*)w$. Then, for all $z\in D(\Delta_D)$,
+			\[
+			\big((I-\Delta_D)z,w\big) = \big(z,(I-\Delta_D)u\big) = \big((I-\Delta_D)z,u\big).
+			\]
+			Since the range of $I-\Delta_D$ is all of $L^2(\Omega)$, it follows that $w=u\in D(\Delta_D)$.
+			
+			Consequently $A_0^* = i\Delta_D = -A_0$, i.e.\ $A_0$ is skew-adjoint. By Stone's theorem
+			\cite[Thm.~II.3.24]{alma990038567030205503}, $A_0$ generates a unitary group. In particular,
+			$\operatorname{Re}(A_0u,u)_\Omega = 0$, and $\lambda-A_0$ is bijective for all $\lambda\in\R\setminus\{0\}$
+			\cite[Cor.~II.3.7]{alma990038567030205503}.
+			
+			\item[(iii)] \emph{Acoustic wave equation.} Let $\mathcal H_\Omega = L^2(\Omega)\times L^2(\Omega)^d$ and
+			\[
+			A\begin{pmatrix}p\\ v\end{pmatrix} = \begin{pmatrix}-\nabla\cdot v\\ -\nabla p\end{pmatrix},
+			\  \
+			D(A) = H^1(\Omega)\times H(\operatorname{div},\Omega),
+			\  \
+			\gamma(p,v) = p|_\Gamma ,
+			\]
+			i.e.\ the trace acts only on the pressure. We set
+			$D(A_0) = H^1_0(\Omega)\times H(\operatorname{div},\Omega)$.
+			
+			\emph{Dissipativity.} For $p\in H^1_0(\Omega)$ and $v\in H(\operatorname{div},\Omega)$, Green's formula
+			%$(\nabla\cdot v\,|\,p) = -(v\,|\,\nabla p)$ 
+		shows that $A_0$ is dissipative, namely 
+			$$\operatorname{Re}(A_0x,x)_\Omega=0 \quad\text{for} \quad x\in D(A_0).$$ 
+			
+			\emph{Range condition.} Let $\lambda\in\R\setminus\{0\}$ and $(f,g)\in\mathcal H_\Omega$. By the
+			Lax--Milgram lemma there is $p\in H^1_0(\Omega)$ with
+			\[
+			\lambda^2(p,\,q)_\Omega + (\nabla p,\nabla q)_\Omega = \lambda(f,q)_\Omega + (g,\nabla q)_\Omega
+			\qquad\text{for all } q\in H^1_0(\Omega).
+			\]
+			Set $v:=\lambda^{-1}(g-\nabla p)$. Testing with $q\in C_c^\infty(\Omega)$ shows
+			$\nabla\cdot v = f-\lambda p\in L^2(\Omega)$. Hence $(p,v)\in D(A_0)$ and $(\lambda-A_0)(p,v)=(f,g)$.
+			
+%			Together with $|\lambda|\,\|x\|\le\|(\lambda-A_0)x\|$, which follows from
+%			$\operatorname{Re}(A_0x,x)_\Omega=0$, we obtain %$\lambda\in\rho(A_0)$ and
+%			$\|\lambda(\lambda-A_0)^{-1}\|\le 1$ for all $\lambda\in\R\setminus\{0\}$. By
+%			\cite[Cor.~II.3.7]{alma990038567030205503}, $A_0$ generates a strongly continuous group of isometries.
+			
+			\emph{Extension operator.} We define the extension operator componentwise by
+			\[
+			E\varphi := (\widetilde E\varphi,\,0),
+			\]
+			where $\widetilde E \colon H^{1/2}(\Gamma)\rightarrow H^1(\Omega)$ is the extension operator of \cite[Theorem \RomanCaps{1},8.8]{pde_wloka}. Then
+			$E\varphi\in D(A)$, $\gamma E\varphi=\varphi$ and $AE\varphi = (0,\,-\nabla\widetilde E\varphi)$, so that
+			\[
+			\normdomain{E\varphi} + \normdomain{AE\varphi}
+			\le 2\,\|\widetilde E\varphi\|_{H^1(\Omega)}
+			\le C\,\normboundary{\varphi}.
+			\]
+			In contrast to (i) and (ii), $E$ cannot map into $\ker A$: $A(p,v)=0$ forces $\nabla p = 0$, so $p$
+			would be constant. Note also that exactly one scalar boundary condition is admissible here.
+			Additionally prescribing $v\cdot n=0$ on $\Gamma$ would turn the elliptic problem for $p$ above into an
+			overdetermined problem with both Dirichlet and Neumann data, and the range
+			condition~\eqref{eq:range-condition} would fail.
+		\end{itemize}
+	\end{remark}
+	\section{Time-continuous regularized dynamical approximations for boundary value problems}\label{sec:time-continuous} We are now in the position to approximate solutions of our abstract setting, starting from time-continuous formulations.
+	Consider the regularized Dirac--Frenkel variational principle, which determines $u(t)=\Phi(\theta)\in\mathcal H_\Omega $ by its derivative $u'(t)=\Phi'(\theta)[\dot\theta]$, which is characterized via the minimization problem
+	% \begin{align}\label{eq-LS-min-time-deriv}
+		%     &\normdomain{\dot u(t)- f(u(t))}^2+\normboundary{\dot u(t)}^2 \rightarrow \text{min}\\ \text{i.e.} \quad &\normdomain{\Phi'(\theta(t))\dot\theta(t)- f(\Phi(\theta(t)))}^2 +\normboundary{\Phi'(\theta(t))\dot\theta(t)}^2\rightarrow \text{min}\nonumber
+		% \end{align}
+	\begin{align}\label{eq:time-continuous-flow}
+		\delta(t)^2:=&\normdomain{\dot u(t)- f(u(t))}^2+\normboundary{\dot u(t)}^2
+		+\varepsilon^2\|\dot\theta\|_Q^2,
+	\end{align}
+	for some regularization parameter $\varepsilon >0$.
+	
+	\subsection{Bounds for the time-continuous formulation}
+	%Consider the regularized flow with $g=0$, i.e. the parametric approximation 
+	%\begin{align}\label{eq:time-cont-regularized}
+	%\delta(t)^2:=&\normdomain{\dot u(t)- f(u(t))}^2+\normboundary{\dot u(t)}^2+\varepsilon^2\|\dot\theta\|_Q^2.
+	%\end{align}
+	The solution of the regularized parametric flow \eqref{eq:time-continuous-flow} enforces the homogeneous Dirichlet boundary condition up to projection errors in the following sense.
+	\begin{lemma}\label{lem:cont-boundary-defect}
+		The approximation $u$ of the regularized parametric flow remains small at the boundary, in the sense that we have 
+		\begin{align*}
+			% \dfrac{\mathrm d}{\mathrm dt}\normboundary{ u(t)} \le \delta (t) \quad \text{and}\quad 
+			\normboundary{ u(t)}
+			\le
+			\normboundary{ u_0}+\int_0^t \delta(s) \mathrm d s .
+		\end{align*}
+	\end{lemma}
+	\begin{proof}
+		The statement is the direct consequence of the product rule and the Cauchy--Schwarz inequality applied to the bilinear form induced by the Sobolev norm $\|\cdot\|_\Gamma$, which imply
+		\begin{align*}
+			\normboundary{ u}\dfrac{\mathrm d}{\mathrm dt}\normboundary{ u}
+			=
+			\dfrac1{2}\dfrac{\mathrm d}{\mathrm dt}\normboundary{ u}^2
+			&=\left \langle u , \dot{u} \right\rangle_{\Gamma}
+			\le 
+			\normboundary{ u}\delta.
+		\end{align*}
+		Dividing through the first factor on both sides and, in the case of the second estimate, integrating both sides gives the result.
+	\end{proof}
+	Based on this, we obtain the following time-continuous a posteriori error bound.
+	\begin{proposition}
+		Under Assumption~\ref{assumpt:Om-Gam-A}, we obtain for the regularized dynamical approximation~\eqref{eq:time-continuous-flow}, for all $t>0$, the estimate
+		\begin{equation}
+			\normdomain{ P_\Gamma(u)-y} \le (c_1+tc_2)	e^{L_g t}  \bigg( \normdomain{ u_0-y_0}+ \normboundary{u_0}
+			+ \int_0^t  \delta(s) \,\mathrm d s \bigg)  ,
+		\end{equation}
+		where $c_1 = 1+2\CE$ and $c_2= \CAE+L_g\CE$.
+		% \begin{align*}
+			% 	\normdomain{ u (t)-y(t)} 
+			% 	\le e^{L_g t} \left(	\normdomain{ u_0-y_0}+ 2   \CE \normboundary{u_0} +  (1+\CE+t L_g\CE)\int_0^t  \delta(s) \,\mathrm d s \right).
+			% \end{align*}
+		%\begin{align*}
+		%\normdomain{ u (t)-y(t)}\le C \sup_{0\le s\le t} \delta(s).
+		%\end{align*}
+		The constant $\CE$ is the assumed bound on the extension operator of Assumption~\ref{assumpt:Om-Gam-A}.
+	\end{proposition}
+	\begin{proof}
+		The extension operator $E$ determines a projection operator $P_\Gamma$ that maps into the set of functions with admissible boundary values, namely 
+		\begin{align*}
+			P_\Gamma = I-E\gamma \, \colon \, D(A)\rightarrow D(A_0),
+		\end{align*}
+		%In the following, we denote the projected numerical approximation by $\widetilde u$, namely we set
+		%\[ 
+		%%\widetilde u = 
+		%P_\Gamma(u)=u-E\circ \gamma u.,\]
+		Applied to the approximation $u$, the defect of this projection is bounded by combining Lemma~\ref{lem:cont-boundary-defect} with the assumed bound on the extension operator in Assumption~\ref{assumpt:Om-Gam-A} via
+		\begin{align}
+			&\|u-P_\Gamma(u)\|_{\Omega}\le \CE \|  u\|_\Gamma  \le \CE\left(\normboundary{ u_0}+\int_0^t \delta(s) \mathrm d s \right), \label{diff-u-Pu}
+			\\&
+			%\le C \delta^2 \quad \text{and}\quad
+			\|\dot{u}-P_\Gamma(\dot{u})\|^2_{\Omega} \le \CE \| \dot u\|_\Gamma \le \CE \delta. \nonumber
+		\end{align}
+		We therefore obtain an estimate on the residual of $P_\Gamma( u)$, when inserted into the exact initial value problem \eqref{eq-evol-problem}, namely  $d = P_\Gamma(\dot u)- f(P_\Gamma(u))$  is bounded via
+		\begin{align*}
+			\normdomain{d}&=\normdomain{ P_\Gamma(\dot u)- f(P_\Gamma(u))}
+			\leq \normdomain{ P_\Gamma(\dot u)-\dot u}+
+			\normdomain{\dot u- f(u)}+\normdomain{f(u)-f(P_\Gamma(u))}
+			\\ & \le 
+			(\CE+1 )\delta + (\CAE+L_g\CE) \left(\normboundary{ u_0}+\int_0^t \delta(s) \mathrm d s \right).
+			%\le C \delta.
+		\end{align*}
+		%\begin{align*}
+		%\normdomain{d}=\normdomain{ P_\Gamma(\dot u)- f(P_\Gamma(u))}&\leq
+		%\normdomain{\dot u- f(u)}+\normdomain{ P_\Gamma(\dot u)-\dot u}+\normdomain{f(P_\Gamma(u))-f(u)}
+		%\\& \le 
+		%(1+(1+L_g)C_E+C_AE)\delta \le C \delta.
+		%\end{align*}
+		The error $P_\Gamma(u)-y$ is therefore bounded by the standard a-posteriori estimate of the initial value problem \eqref{eq-evol-problem} (formulated e.g. in \cite[Proposition~3.1]{rdpa}), which gives
+		%, namely
+		\begin{align}
+			\begin{aligned}
+				\normdomain{ P_\Gamma(u)-y} &\le 	e^{L_g t} \bigg( \normdomain{ u_0-y_0}+ (1+\CE+t (\CAE+L_g\CE))\normboundary{u_0}
+				\\&+  (1+\CE+t (\CAE+L_g\CE))\int_0^t  \delta(s) \,\mathrm d s \bigg)    .
+			\end{aligned}
+		\end{align}
+		Combining the result with \eqref{diff-u-Pu} gives the stated result.
+		%\begin{align*}
+		%&\normdomain{ P_\Gamma(u)-y}\dfrac{\mathrm d}{\mathrm dt}\normdomain{ P_\Gamma(u)-y}
+		%=
+		%\dfrac1{2}\dfrac{\mathrm d}{\mathrm dt}\normdomain{ P_\Gamma(u)-y}^2
+		%=
+		%\left \langle P_\Gamma(u)-y , P_\Gamma(\dot{u})-\dot{y} \right\rangle_{\Omega}
+		%\\&=
+		%\left \langle P_\Gamma(u) -y, f(P_\Gamma(u)) +d -f(y)\right\rangle_{\Omega}
+		% \le 
+		%C \normdomain{ P_\Gamma(u)-y}\delta .
+		%%\\ & \le  \normdomain{ u_0-y}(\ell\normdomain{ P_\Gamma(u)-y}+C\delta).
+		%\end{align*}
+		The statement is now given by Gronwall's Lemma.
+	\end{proof}
+	
+	
+	
+	\section{Regularized time integrators for parametric flows}\label{sec:time-stepping}
+	
+	
+	\subsection{Parametric implicit Euler method}
+	We use the implicit Euler method with step size $h>0$ to discretize time, which takes the form
+	\begin{equation}\label{eq-abstract-euler}
+		\frac{y_{n+1}-y_n}{h} = f(y_{n+1})
+	\end{equation}
+	where $y_n \in D(A_0)$ is an approximation of $y(t_n)$ with $t_n=nh\leq\bar t$. As described in~\cite[Section 3.1]{rdpaosep}, this is an abstract method in the infinite-dimensional space $D(A_0)$, which we will need to parametrize with a finite-dimensional space. However, known theoretical bounds for this abstract method will be useful as a reference point.
+	To determine a parametric approximation $u_{n+1} = \Phi(\theta_{n+1})$ of $y_{n+1}$, we assume a smallness of the following nonlinear defect 
+	\begin{equation}\label{eq-discrete-LS}
+		\norm{\frac{u_{n+1}-u_n}{h}-f(u_{n+1})}^2_{\Omega} + \norm{\frac{u_{n+1}-u_n}{h}}^2_{\Gamma}
+		%+\varepsilon^2\norm{\frac{\theta_{n+1}-\theta_n}{h}}_Q^2
+		=\widehat{\delta}_n^2\rightarrow \text{min.}
+	\end{equation}
+	% In our investigations, this scheme was the most reliable both for the practical experiments, as well as for the theoretical error analysis. 
+	In this section we make no assumptions on how the nonlinear defect $\widehat{\delta}_n$ was reduced, but it could have been reduced e.g. via an optimization scheme applied to a regularized version of the left-hand side of the above expression. In fact, the subsequent section studies specifically the iterates of such a scheme, based on a regularized Gau\ss--Newton method. Here, we aim to give an analysis that is agnostic to the construction of the approximation itself and decomposes the error of the scheme into projection errors $\widehat{\delta}_n$ and errors from the time stepping scheme itself. The following result extends known error bounds (a e.g. \cite[Proposition~4.2]{ZCVP26}) to boundary value problems.
+	
+	
+	\begin{remark}
+		A seemingly natural alternative integrator that neglects the requirement of Assumption~\ref{assumpt:Om-Gam-A}, and simply uses the $L^2$-norm on the boundary is given by
+		\begin{equation}\atag \label{var:A3}
+			\norm{\frac{u_{n+1}-u_n}{h}-f(u_{n+1})}^2_{\Omega} + \norm{\frac{u_{n+1}}{h}}^2_{L^2(\Gamma)}+\varepsilon^2\norm{\frac{\theta_{n+1}-\theta_n}{h}}_Q^2\rightarrow \text{min.}
+		\end{equation}
+		This variant, based on the weak $L^2(\Gamma)$ trace norm is enticing from a computational perspective, as it avoids the expensive computation of surface boundary operators. The error bounds of Theorem~\ref{thm:global-error-bound} cannot be carried over to this variant, as the trace space does not fit into a framework along the lines of Assumption~\ref{assumpt:Om-Gam-A}.  Nevertheless, in many situations it might be a viable alternative approach that avoids the necessity of evaluating the $H^1(\Gamma)$, since the parametric map $\Phi$ itself enforces spatial regularity of the numerical solution. A detailed analysis of such techniques is left for future research.
+		
+		%, instead we choose here to study the approach computationally. 
+		
+		% Figure~\ref{fig:convergence-variant-L2} reports the time convergence of this variant in the $L^2(\Omega)$-error for various choices of $\epsilon$ and observes for a very similar convergence behavior to the approach based on the $H^1(\Gamma)$ trace norm. For small values of $\varepsilon$ and $h$, the error stagnates and even increases stronger than its $H^1(\Gamma)$ based counterparts. We conclude that weakening the trace norm to avoid the assembly of boundary differential operators is likely to work well for low error tolerances, but should be approached carefully.
+	\end{remark}
+	\subsection{Error analysis of the parametric Euler method for BVPs}
+	For the abstract approximation \eqref{eq-discrete-LS}, we have the following error bound that is formulated in terms of the nonlinear defects. In fact, an error analysis can be conducted even when the defect is measured in a slightly weaker norm. Let 	$u_n=\Phi(\theta_n)$ be a sequence of estimates, such that
+	\begin{equation}\label{eq-discrete-LS-weaker}
+		\norm{(I-hA_0)^{-1}\left(\frac{u_{n+1}-u_n}{h}-f(u_{n+1}) \right)}^2_{\Omega} + \norm{\frac{u_{n+1}-u_n}{h}}^2_{\Gamma}
+		%+\varepsilon^2\norm{\frac{\theta_{n+1}-\theta_n}{h}}_Q^2
+		=\widehat{\delta}_n^2\rightarrow \text{min.}
+	\end{equation}
+	We remark that if a sequence $u_n$ fulfills \eqref{eq-discrete-LS}, then it also fulfills \eqref{eq-discrete-LS-weaker} with the same (or generally smaller) defects $\widehat \delta_n$, since $(I-h A_0)^{-1}$ is a contraction.
+	%	\begin{proposition}\label{prop:nonlinear-def-error-bound}
+		%		For $u_0$ fulfilling the boundary condition, i.e. $\gamma u_0 = 0$, we obtain
+		%		\begin{equation}
+			%			\| u_n-y_n\|_\Omega \le M\max_{j=0}^{n}\widehat \delta_j,
+			%		\end{equation}
+		%		with the constant 
+		%		\begin{align*}
+			%			M= 2 + (C_{AE}+C_E L_g) t_{n+1} .
+			%		\end{align*}
+		%	\end{proposition}
+	%	\begin{proof}
+		%		\emph{(i) The boundary condition.} First, we observe that the approximation does fulfill the boundary conditions up to projection defects, since
+		%		\begin{align}\label{eq:boundary-error-variant}
+			%			\|u_{n+1}\|_\Gamma \le \|u_{n}\|_\Gamma+h\widehat{\delta}_{n+1}\le h(\widehat{\delta}_0+\dots+\widehat{\delta}_{n})\le t_{n+1} \sup_{j=0}^{n}\widehat \delta_j.
+			%		\end{align}
+		%		
+		%		\emph{(ii) Error equations.}
+		%		We define 
+		%		\begin{equation*}
+			%			\widehat{d}^{n+1}_\Omega\coloneq \frac{u_{n+1}-u_n}{h}-f(u_{n+1}) 
+			%			\quad \text{and}\quad 
+			%			\widehat{d}^{n+1}_\Gamma\coloneq \frac{\gamma u_{n+1}-\gamma u_n}{h},
+			%		\end{equation*}
+		%		for which we have by construction 
+		%		\begin{align*}
+			%			\|\widehat{d}^
+			%			{n}_\Omega \|_\Omega \leq \widehat{\delta}_n \quad \text{and}\quad \|\widehat{d}^{n}_\Gamma \|_\Gamma \leq \widehat{\delta}_n .
+			%		\end{align*}
+		%		Rearranging for $u_{n+1}$ and setting $g$ to zero  yields 
+		%		\begin{align*}
+			%			(I-hA) u_{n+1} = h \widehat{d}^n_\Omega + h g(u_{n+1}) 
+			%			+{u_n}.
+			%		\end{align*}
+		%		In order to formulate the equation on $D(A_0)$, we subtract with the extension of the boundary values of $u_{n+1}$ on all sides and obtain 
+		%		\begin{align*}
+			%			&(I-hA_0)(u_{n+1}-E\gamma u_{n+1})
+			%			\\ &=h \widehat{d}^{n+1}_\Omega +h g(u_{n+1})
+			%			+ (u_n-E\gamma u_n) -(I-hA)(E\gamma u_{n+1}) +E\gamma u_n
+			%			\\&=
+			%			h (\widehat{d}^{n+1}_\Omega -E\widehat{d}^{n+1}_\Gamma)+h g(u_{n+1})
+			%			+ (u_n-E\gamma u_n) +hAE\gamma u_{n+1},
+			%		\end{align*}
+		%		which we compare with the implicit Euler approximation
+		%		\begin{align*}
+			%			(I-hA_0) y_{n+1} = hg(y_{n+1})+y_n .
+			%		\end{align*}
+		%		We therefore obtain, for the corrected errors $\widetilde e_n = u_n- E(\gamma u_n) - y_n$, the error equation
+		%		\begin{equation}\label{eq:error-equation}
+			%			(I-hA_0)\widetilde e_{n+1}
+			%			=
+			%			h (\widehat{d}^k_\Omega -E\widehat{d}^k_\Gamma)
+			%			+ h(g(u_{n+1})-g(y_{n+1}))+\widetilde e_{n} +hAE\gamma u_{n+1}.
+			%		\end{equation}
+		%		\emph{(iii) Applying estimates.}
+		%		Finally, we invert the operator $I-hA$ on the error equation and estimate the terms on the right-hand side. Applying the boundedness \eqref{bound-inv-I-hA} gives 
+		%		\begin{align*}
+			%			\| \widetilde e_{n+1}\|_\Omega
+			%			&\le 
+			%			h \big \| \widehat{d}^{n+1}_\Omega -E\widehat{d}^k_\Gamma \big\|_\Omega
+			%			+h \|g(u_{n+1})-g(y_{n+1})\|_\Omega
+			%			+  \|\widetilde e_{n}\|_\Omega +h \|AE\gamma u_{n+1}\|_\Omega
+			%			\\&\le 
+			%			h (2 \widehat\delta_{n} + (C_{AE}+C_E L_g) h  (\widehat \delta_0+\dots+\widehat \delta_n) )
+			%			+hL_g\| \widehat{e}_{n+1}\|_\Omega +  \|\widetilde e_{n}\|_\Omega 
+			%			\\&\le 
+			%			h (2 + (C_{AE}+C_E L_g) t_{n+1} )\sup_{j=0}^{n}\widehat \delta_j
+			%			+  \|\widetilde e_{n}\|_\Omega 
+			%			. 
+			%		\end{align*}
+		%		Applying an inductive argument therefore gives
+		%		\begin{align*}
+			%			\| \widetilde e_{n+1}\|_\Omega
+			%			\le t_{n+1} (2 + (C_{AE}+C_E L_g) t_{n+1} )\sup_{j=0}^{n}\widehat \delta_j.
+			%		\end{align*}
+		%		The stated result follows by estimating the correction term of $\widetilde e_n$ with the bound on the boundary values of the approximation.
+		%		
+		%	\end{proof}
+	%\begin{remark}
+	%	Taking the norm of \eqref{eq:error-equation} and applying the error bounds of Proposition~\ref{prop:nonlinear-def-error-bound} on the right-hand side shows a slightly stronger error estimate, namely we have 
+	%	\begin{equation}\label{eq:stronger-error-bound}
+		%		\| (I-hA)(u_n-y_n)\|_\Omega \le M\max_{j=0}^{n}\widehat \delta_j.
+		%	\end{equation}
+	%\end{remark}
+	
+	\begin{proposition}\label{prop:nonlinear-def-error-bound-2}
+		For $u_0=y_0$ fulfilling the boundary condition, i.e. $\gamma u_0 = 0$, we obtain, under the step size restriction $hL_g\le\tfrac{1}{2}$, we obtain
+		\begin{equation}
+			\| u_n-y_n\|_\Omega \le M\max_{j=0}^{n}\widehat \delta_j,
+		\end{equation}
+		with the constant 
+		\begin{align*}
+			M= (1+\CE + (C_{AE}+ C_E (L_g+1))t_{n+1} )t_{n+1}e^{2L_g t_{n+1}} .
+		\end{align*}
+	\end{proposition}
+	\begin{proof}
+		\emph{(i) The boundary condition.} First, we observe that the approximation does fulfill the boundary conditions up to projection defects, since
+		\begin{align}\label{eq:boundary-error-variant}
+			\|u_{n+1}\|_\Gamma \le \|u_{n}\|_\Gamma+h\widehat{\delta}_{n+1}\le h(\widehat{\delta}_0+\dots+\widehat{\delta}_{n})\le t_{n+1} \max_{j=0}^{n}\widehat \delta_j.
+		\end{align}
+		
+		\emph{(ii) Error equations.}
+		We define 
+		\begin{equation*}
+			\widehat{d}^{n+1}_\Omega\coloneq 	(I-hA_0)^{-1} \left(\frac{u_{n+1}-u_n}{h}-f(u_{n+1}) \right)
+			\quad \text{and}\quad 
+			\widehat{d}^{n+1}_\Gamma\coloneq \frac{\gamma u_{n+1}-\gamma u_n}{h},
+		\end{equation*}
+		for which we have by construction 
+		\begin{align*}
+			\|\widehat{d}^
+			{n}_\Omega \|_\Omega \leq \widehat{\delta}_n \quad \text{and}\quad \|\widehat{d}^{n}_\Gamma \|_\Gamma \leq \widehat{\delta}_n .
+		\end{align*}
+		Rearranging for $u_{n+1}$ and setting $g$ to zero  yields 
+		\begin{align*}
+			(I-hA_0)^{-1}(I-hA) u_{n+1} = h \widehat{d}^n_\Omega + h 	(I-hA_0)^{-1}g(u_{n+1}) 
+			+	(I-hA_0)^{-1}{u_n}.
+		\end{align*}
+		In order to formulate the equation on $D(A_0)$, we subtract with the extension of the boundary values of $u_{n+1}$ on all sides and obtain 
+		\begin{align*}
+			&	(I-hA_0)^{-1}(I-hA_0)(u_{n+1}-E\gamma u_{n+1})
+			\\ &=
+			h \widehat{d}^{n+1}_\Omega +	(I-hA_0)^{-1} \left(hg(u_{n+1})
+			+ (u_n-E\gamma u_n) +(I-hA)(E\gamma u_{n+1}) +E\gamma u_n\right)
+			\\&=
+			h \widehat{d}^{n+1}_\Omega + (I-hA_0)^{-1} \left(h g(u_{n+1})+ (u_n-E\gamma u_n)-hE\widehat{d}^{n+1}_\Gamma
+			+hAE\gamma u_{n+1}\right),
+		\end{align*}
+		which we compare with the implicit Euler approximation, rewritten to
+		\begin{align*}
+			y_{n+1} =	(I-hA_0)^{-1} (hg(y_{n+1})+y_n).
+		\end{align*}
+		Subtracting the implicit Euler approximation from the parametric approximation above, yields for the corrected errors $\widetilde e_{n+1} = u_{n+1}- E(\gamma u_{n+1}) - y_{n+1}$ the error equation
+		\begin{equation}\label{eq:error-equation}
+			\widetilde e_{n+1}
+			=
+			h \widehat{d}^k_\Omega +
+			(I-hA_0)^{-1}\left(	 h(g(u_{n+1})-g(y_{n+1}))+\widetilde e_{n} -E\widehat{d}^k_\Gamma +hAE\gamma u_{n+1} \right).
+		\end{equation}
+		\emph{(iii) Applying estimates.}
+		Finally, we take the norm $\|\cdot\|_\Omega$ on both sides, apply the triangle inequality on the right-hand side and estimate the summands. Applying the bound \eqref{bound-inv-I-hA} gives 
+		\begin{align*}
+			&\| \widetilde e_{n+1}\|_\Omega
+			\\&\le 
+			h \big \| \widehat{d}^{n+1}_\Omega  \big\|_\Omega
+			+h \|g(u_{n+1})-g(y_{n+1})\|_\Omega
+			+  \|\widetilde e_{n}\|_\Omega +h \big \| E\widehat{d}^k_\Gamma \big\|_\Omega+h \|AE\gamma u_{n+1}\|_\Omega
+			\\&\le 
+			h ((1+\CE)\widehat\delta_{n} + (C_{AE}+C_E L_g) h  (\widehat \delta_0+\dots+\widehat \delta_n) )
+			+hL_g\| u_{n+1}-y_{n+1}\|_\Omega +  \|\widetilde e_{n}\|_\Omega 
+			\\&\le 
+			h (1+\CE + (C_{AE}+ C_E ) t_{n+1} )\max_{j=0}^{n}\widehat \delta_j
+			+hL_g\|\widetilde e_{n+1}\|_\Omega + hL_g\CE \|u_{n+1} \|_\Gamma+  \|\widetilde e_{n}\|_\Omega 
+			. 
+		\end{align*}
+		Overall, we obtain 
+		\begin{align*}
+			&(1-hL_g)\| \widetilde e_{n+1}\|_\Omega
+			\le 
+			h (1+\CE + (C_{AE}+ L_g\CE) t_{n+1} )\max_{j=0}^{n}\widehat \delta_j
+			+  \|\widetilde e_{n}\|_\Omega 
+			. 
+		\end{align*}
+		Applying an inductive argument therefore gives the stated
+		\begin{align*}
+			\| \widetilde e_{n+1}\|_\Omega
+			\le e^{2L_g t_{n+1}} t_{n+1} (1+\CE+ (C_{AE}+C_E L_g) t_{n+1} )\max_{j=0}^{n}\widehat \delta_j.
+		\end{align*}
+		The stated result follows by estimating the correction term of $\widetilde e_n$ with the bound on the boundary values of the approximation.
+		
+	\end{proof}
+	
+	
+	% In Section~\ref{sec-gn-iter}, we formulate how this problem is approached with a Gauß-Newton iteration method and show that the latter is well behaved for $\lambda=0$.
+	% \begin{remark}[Other variants]
+		% We remark that the direct discretization of the continuous regularized parametric flow \eqref{eq:time-continuous-flow} leads to 
+		
+		% \begin{equation}\label{eq-discrete-LS-lambda-1}
+			%     \norm{\frac{u_{n+1}-u_n}{h}-f(u_{n+1})}^2_{\Omega} + \norm{\frac{u_{n+1}}{h}}^2_{\Gamma}+\varepsilon^2\norm{\frac{\theta_{n+1}-\theta_n}{h}}_Q^2= \delta_n^2  
+			% \end{equation}
+		% \end{remark}
+	
+	% ---------------
+	
+	\section{Gau\ss--Newton iteration for the parametric implicit Euler method}\label{sec-gn-iter}
+	%  A standard technique to approximate the implicit Euler approximation~\eqref{eq-abstract-euler} for $y_{n+1}\in D(A_0)$,  is the modified Newton method: \hl{Set} $y_{n+1}^0=u_n$ and for $k=0,1,\ldots ,K$
+	% \begin{align}\label{eq-mod-newt-method-def}
+		%     &y_{n+1}^{k+1} = y_{n+1}^{k} + \Delta y_{n+1}^k \nonumber\\
+		%     \text{with }\quad &(I-hJ_n)\Delta y_{n+1}^k = -(y_{n+1}^k-y_n-hf(y_{n+1}^k)),
+		% \end{align}
+	% where we take $J_n = A_0$ as approximation of the Jacobian $f'(y_n)$. Here, we carry over this iteration into the parametric setting, in order to derive a fully computable integrator.
+	
+	We follow the methodology of~\cite[Section 4]{rdpaosep} and linearize~\eqref{eq-abstract-reg-LS-min-u-deriv} using a regularized Gauß-Newton iteration. For ease of notation, we set $n=0$. We aim to compute the parameters $\theta_1$ of $u_1 = \Phi(\theta_1)$ from
+	\begin{equation*}
+		\theta_{k+1} = \theta_1^k+\Delta\theta_1^k\quad k=0,1,\ldots ,K,
+	\end{equation*}
+	starting from $\theta_1^0 = \theta_0$. $\Delta\theta_1^k$ is found by solving the following linear least squares problem:
+	\begin{align*}
+		(\delta^k)^2 := &\norm{(I-hJ_0)\Phi'(\theta_0)\Delta\theta_1^k/h + r_1^k}_{\Omega}^2 + \norm{\Phi'(\theta_0)\Delta\theta_1^k/h+r_2^k}_{\Gamma}^2 \\ &+ \varepsilon^2\norm{\Delta\theta_1^k/h + \sigma^k}_Q \rightarrow \text{min}
+	\end{align*}
+	with $hr_1^k = u_1^k-u_0-hf(u_1^k)$, $hr_2^k = u_1^k-u_0$ and $\sigma^k=(\theta_1^k-\theta_0)/h$. $J_0$ is an approximation of $f'(u_1^k)$ which we choose as $J_0=A$ in our semilinear setting. As in~\cite{rdpaosep} we use the following modified regularization:
+	\begin{align}\label{eq-gn-iteration}
+		\begin{aligned}
+			(\delta^k)^2 :=& \norm{(I-hJ_0)\Phi'(\theta_0)\Delta\theta_1^k/h + r_1^k}_{\Omega}^2 + \norm{\Phi'(\theta_0)\Delta\theta_1^k/h+r_2^k}_{\Gamma}^2 \\&+ \frac{1}{2}\varepsilon^2\norm{\Delta\theta_1^k/h + \sigma^k}^2_Q +\varepsilon^2\norm{\Delta\theta_1^k/h}^2_Q\rightarrow \text{min} .
+		\end{aligned}
+	\end{align}
+	
+	
+	% \begin{figure}[h!]
+		% \includegraphics[width=0.8\linewidth]{new figures/convergence_lambda1.0_alpha1.0_L_simpson_10_std.png}
+		% \end{figure}
+	% This variant relaxes the enforcement of the boundary condition, since we have for 
+	% \begin{align}\label{eq:boundary-error-variant}
+		% \|u_n\|_\Gamma \le \|u_{n-1}\|+h\delta_{n-1}\le h(\delta_0+\dots+\delta_{n-1})=hn \max_{j=0}^n\delta_j.
+		% \end{align}
+	
+	
+	
+	\subsection{Proof of iteration error bound}
+	We structurally follow the proof of of \cite[Theorem~4.1]{rdpaosep}.
+	We now compare the Gauß-Newton iterates $u_1^{k+1}$ with the Newton iterates $y_1^{k+1}$ of the abstract implicit Euler method for the same starting value $y_1^0=y_0=u_0=u_1^0$.  We begin with a technical lemma that gives a bound for the linearity defect of the parameterization. This is the same as the first part of the proof of~\cite[Theorem 4.1]{rdpaosep}.
+	\begin{lemma}[Local curvature estimates.]\label{lemma-lin-defect-param}
+		For the parametrization map $\Phi$ described in Section~\ref{sec-param}, we define the quantity:
+		\begin{equation*}
+			w^k:= \frac{\Phi(\theta_1^{k+1})-\Phi(\theta_1^k)}{h}-\Phi'(\theta_0)\frac{\Delta\theta_1^k}{h}
+		\end{equation*}
+		where $u_1^k = \Phi(\theta_1^k)$ are the iterates yielded by the regularized Gauß-Newton iteration~\eqref{eq-gn-iteration}. Under the stepsize restriction
+		\begin{equation*}
+			h\delta^k \leq c\varepsilon^2 \quad \text{for all } k,
+		\end{equation*}
+		we have the estimates
+		\begin{equation} \label{eq-domain-lin-defect}
+			\norm{hw^k}_{\Omega}\leq \beta ch\delta^k,\quad 
+			%\norm{hAw^k}_{\Omega}\leq \beta ch\delta^k \quad 
+			\text{and}\quad \norm{hw^k}_{\Gamma} \leq \beta ch\delta^k.
+		\end{equation}
+		The constant $\beta$ is a bound on the second derivative of $\Phi$% and $A\Phi$ a 
+		, understood as a map from $Q\to \mathcal H_\Omega$ and as a map from $Q\to \mathcal{H}_\Gamma$ respectively.
+	\end{lemma}
+	\begin{proof}
+		We prove the first bound. The proof for the second one is analogous. First, we rewrite:
+		\begin{align*}
+			w^k&=\frac{\Phi(\theta_1^{k+1})-\Phi(\theta_1^k)}{h}-\Phi'(\theta_0)\frac{\Delta\theta_1^k}{h}\\
+			&= \left( \frac{\Phi(\theta_1^{k+1})-\Phi(\theta_1^k)}{h}-\Phi'(\theta_1^{k+1})\frac{\Delta\theta_1^k}{h}\right)+\left(\Phi'(\theta_1^{k+1}) -\Phi'(\theta_0)\right)\frac{\Delta\theta_1^k}{h}
+		\end{align*}
+		Then we estimate:
+		\begin{align*}
+			\norm{hw^k}_{\Omega} 
+			&\leq \frac{1}{2}\beta\norm{\Delta\theta_1^k}^2_Q+\beta\norm{\theta_1^{k+1}-\theta_0}_Q\norm{\Delta\theta_1^k}_Q\\
+			&\leq \beta\left(\norm{\Delta\theta_1^k}^2_Q+\frac{1}{2}\norm{\theta_1^{k+1}-\theta_0}_Q^2\right)\leq \beta ch\delta^k
+		\end{align*}
+		which is~\eqref{eq-domain-lin-defect}. The same argument gives the other  estimate.
+	\end{proof}
+	Now we are ready to show a bound that controls our approximate solution $u_1^{k+1}$ on the boundary.
+	%\begin{proposition}[Local nonlinear defect bounds]\label{Proposition-local-defect}
+	% In the setting of Section~\ref{sec-setting}, the regularized Gauß-Newton iteration~\eqref{eq-gn-iteration} yields iterates $u_n^k = \Phi(\theta_1^k)$ which, under the step size restriction
+	%\begin{equation*}
+	%h\delta_n^k \leq c\varepsilon^2 \quad \text{for all } k  \text{ and } n  ,
+	%\end{equation*}
+	%deviate from the homogeneous Dirichlet boundary conditions by at most
+	%\begin{equation} \label{eq-boundary-it-error}
+	%\norm{u_n^{k}-u_0}_{\Gamma} \leq Ch\delta_0^k.
+	%\end{equation}
+	% The constant is of the form  $ C=1+ \beta c$, with the same $c$ and $\beta$ as in Lemma~\ref{lemma-lin-defect-param}. The nonlinear residuum of the volume term is further bounded via
+	%\begin{align*}
+	%    \left\|  u_{1}^{k+1} -u_0 -h f(u^{k+1}_{1})\right\|_\Omega 
+	%    &\le Ch(\delta^k+\rho\delta^{k-1}+\ldots+\rho^k\delta^0 ) +  C\rho^k\|u_0\|_\Omega,
+	%\end{align*}
+	%with $\rho=hL_g$.
+	%
+	%\end{proposition}
+	%\begin{proof}
+	%Throughout the proof, we ignore the temporal index of the defect, i.e. we write $\delta^k=\delta_0^k$.
+	%
+	%\emph{(i) Boundary defect.} The difference quotient of the $k+1$-st Gau\ss--Newton iterate is bounded by applying the bound on the curvature defects of Lemma~\ref{lemma-lin-defect-param}
+	%\begin{align*}
+	%\left\|u^{k+1}_1-u_0 \right\|_\Gamma &\le
+	%\bigg\|u^{k}_1+\Phi'(\theta_0)\Delta \theta_1^k-u_0 \bigg\|_\Gamma 
+	%+h \big \| w^k\big\|_\Gamma 
+	%\le (1+ \beta c)h \delta_0^k.
+	%\end{align*}
+	%
+	%
+	%
+	%
+	%\emph{(ii) An estimate on Gau\ss--Newton increments.} In the bulk, we obtain with the same argument structure based on curvature bounds
+	%% \begin{align*}
+		%%     &\left\|  u_{1}^{k+1} -u_0 -h f(u^{k+1}_{1})\right\|_\Omega 
+		%%     =\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+		%%     \\&\le \left\| (I-hA)(u_{1}^{k}+ \Phi'(\theta_0)\Delta \theta_{1}^k)-u_0 -hg(u_1^{k})\right\|_\Omega 
+		%%     \\& + h\|w^k\|_\Omega +h^2 \|A w^k\|_\Omega + h \| g(u_{1}^{k+1})-g(u_{1}^{k})\|_\Omega
+		%%     \\&\le Ch\delta^k+h \| g(u_{1}^{k+1})-g(u_{1}^{k})\|_\Omega.
+		%% \end{align*}
+	%\begin{align}\label{eq:boundary-defect-1}
+	%\begin{aligned}
+	%   & \left\|  (I-hA)u_{1}^{k+1} -u_0 -hg(u^k_1)\right\|_\Omega 
+	%    %=\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+	%   \\ &\le \left\| (I-hA)(u_{1}^{k}+ \Phi'(\theta_0)\Delta \theta_{1}^k)-u_0 -hg(u_1^{k})\right\|_\Omega 
+	%     + h\|w^k\|_\Omega +h^2 \|A w^k\|_\Omega 
+	%   \le Ch\delta^k.
+	%   \end{aligned}
+%\end{align}
+%Analogous to before, we define 
+%$\widetilde{u}^k_n=u^k_n-E(\gamma(u^k_n))$, for the corrected approximation. We rewrite
+%\begin{align*}
+%	h	\widehat d^{k+1,n}_\Omega= (I-hA)u_{1}^{k+1} -u_0 -hg(u^k_1)
+%		 &=  (I-hA_0)\widetilde{u}_{1}^{k+1} + (I-hA)E\gamma u_{1}^{k+1}-u_0 -hg(u^k_1).
+%\end{align*}
+%Subtracting the equation for $u^k_1$ therefore yields
+%\begin{align*}
+%h	\widehat d^{k+1,n}_\Omega-h	\widehat d^{k+1,n}_\Omega
+%=  (I-hA_0)(\widetilde{u}_{1}^{k+1}-\widetilde{u}_{1}^{k+1} ) + (I-hA)E(\gamma u_{1}^{k+1}-\gamma u_{1}^{k} ) -hg(u^k_1)+hg(u^{k-1}_1).
+%\end{align*}
+%Avoiding the $A$-curvature bound would need an argument of the type
+%\begin{align*}
+% \|(I-hA_0)^{-1}hA w^k\|_\Omega 
+% &\le   \|I-hA_0)^{-1}hA_0 P_\Gamma (w^k) \|_\Omega +  \|(I-hA_0)^{-1}hA E w^k \|_\Omega 
+% \\&\le   \|P_\Gamma (w^k) \|_\Omega + h \CAE \|w^k \|_\Gamma \le  \| w^k \|_\Omega+\| w^k \|_\Gamma + h \CAE \|w^k \|_\Gamma
+%\end{align*}
+%Analogous to before, we define 
+%$\widetilde{u}^k_n=u^k_n-E(\gamma(u^k_n))$, for the corrected approximation.
+%Subtracting two subsequent iterates, applying \eqref{eq:boundary-defect-1} twice on the resulting term and finally rewriting in terms of the corrected approximation gives
+%\begin{align*}
+%&Ch(\delta^{k-1}+\delta^k) \ge   \left\|  (I-hA)(u_{1}^{k+1}-u_{1}^{k})  -h(g(u^k_1)-g(u^{k-1}_1))\right\|_\Omega 
+%\\
+% &\ge  \left\|  (I-hA_0)(\widetilde u_{1}^{k+1}-\widetilde u_{1}^{k})\right\|_\Omega 
+% -h L_g \left\|\widetilde{u}^k_1-\widetilde{u}^{k-1}_1\right\|_\Omega
+% \\&
+% -\left\| (I-hA)E(\gamma(u_{1}^{k+1}-u_{1}^{k}))\right\|_\Omega -h L_g\left\|E(\gamma(u^k_1-u^{{k-1}_1})) \right\|_\Omega.
+%\end{align*}
+%The terms in the final line can all be controlled by trace norms of the increment, which are bounded productively inserting the previous timestep via
+%\begin{align*}
+% \left\| u_{1}^{k+1}-u_{1}^{k} \right\|_\Gamma \le  \left\| u_{1}^{k+1}-u_0 \right\|_\Gamma+ \left\| u_{1}^{k}-u_0 \right\|_\Gamma
+% \le h(\delta^k+\delta^{k-1}).
+%\end{align*}
+%By finally using the bound $\|(I-hA_0)^{-1}\|_{\mathcal{H}_0\leftarrow \mathcal{H}_0} \le 1$ and the Lipschitz continuity of $g$, we obtain a contraction estimate for the corrected iterates $\widetilde u_{1}^{k}$, namely
+%\begin{align}\label{rec:increment}
+%\begin{aligned}
+%    \left\|  \widetilde u_{1}^{k+1}-\widetilde u_{1}^{k}\right\|_\Omega  
+%   & \le    \left\|  (I-hA_0)(\widetilde u_{1}^{k+1}-\widetilde u_{1}^{k})\right\|_\Omega  
+%   \\& \le Ch(\delta_0^{k-1}+\delta_0^k)+ h L_g\left\|\widetilde{u}^k_1-\widetilde{u}^{k-1}_1\right\|_\Omega  .
+%   \end{aligned}
+%  %  \\& \le Ch(\delta_0^{k-1}+\delta_0^k)+ h \left\|(g(\widetilde{u}^k_1)-g(\widetilde{u}^{k-1}_1)\right\|_\Omega
+%\end{align}
+%Applying this estimate inductively gives a bound on the increments. For the first iterate, we obtain 
+%\begin{align*}
+%\begin{aligned}
+%  Ch\delta^0 &\ge \left\|  (I-hA)u_{1}^{1} -u_0 -hg(u^1_1)\right\|_\Omega 
+%\\ &\ge
+%\left\|  (I-hA)(u_{1}^{1} -u_0)-hA u_0 -hg(u^1_1)\right\|_\Omega 
+%\\ &\ge
+%\left\|  (I-hA_0)(\widetilde{u}_{1}^{1} -\widetilde{u}_0)-hA_0\widetilde{ u}_0 -hg(u_0)\right\|_\Omega
+%-C h \delta^0 .
+%   \end{aligned}
+%\end{align*} 
+%We therefore obtain, by using that 
+%\begin{equation}
+%    \|(I-hA_0)^{-1}hA_0\|_{\mathcal H_0 \leftarrow \mathcal H_0} \le \max_{\Re z\le 0} \left | \dfrac{z}{1-z}\right|=1,
+%\end{equation}
+%the estimate
+%\begin{align*}
+%\left\|  u_{1}^{1} -u_0\right\|_\Omega
+%\le \left\| u_0\right\|_\Omega +h C\left( \|u_0\|_\Gamma+ \left\|g(u_0)\right\|_\Omega +\delta^0\right)\le C(\|u_0\|_\Omega+h\delta_0+h\|g(u_0)\|_\Omega).
+%\end{align*}
+%% We note that the second summand on the right-hand side above is negligible for small $h$ and the last inequality holds therefore for sufficiently small $h$.
+%Finally, we apply the recursive argument to \eqref{rec:increment}, which gives 
+%\begin{align*}
+%      & \left\|   u_{1}^{k+1}- u_{1}^{k}\right\|_\Omega  
+%       \le \left\|  \widetilde u_{1}^{k+1}-\widetilde u_{1}^{k}\right\|_\Omega +   C_E \left\|   u_{1}^{k+1}-u_0\right\|_\Gamma   +C_E\left\| u_{1}^{k}-u_0\right\|_\Gamma 
+%         \\&
+%   \le Ch(\delta_0^{k-1}+\delta_0^k)+  C (\rho\delta^{k-2}+\ldots+\rho^{k}(\delta^{0}+C\|u_0\|_\Omega) ,
+%  %  \\& \le Ch(\delta_0^{k-1}+\delta_0^k)+ h \left\|(g(\widetilde{u}^k_1)-g(\widetilde{u}^{k-1}_1)\right\|_\Omega
+%\end{align*}
+%with $\rho=hL_g$. 
+%
+%\emph{(iii) Defect estimate.} We correct the nonlinear term in \eqref{eq:boundary-defect-1} to obtain
+%\begin{align}\label{eq:boundary-defect-2}
+%\begin{aligned}
+%    \left\|  u_{1}^{k+1} -u_0 -hf(u^{k+1}_1)\right\|_\Omega 
+%    %=\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+%   &\le Ch\delta^k+ hL_g \left\| u^{k+1}_1-u^k_1\right\|_\Omega
+%   \\&\le  Ch\delta^k +\rho\delta^{k-1}+\ldots+\rho^{k}(\delta^0+\|u_0\|_\Gamma)
+%   .
+%   \end{aligned}
+%\end{align}
+%
+%\end{proof}
+
+
+\begin{proposition}[Local nonlinear defect bounds]\label{Proposition-local-defect}
+In the setting of Section~\ref{sec-setting}, the regularized Gauß-Newton iteration~\eqref{eq-gn-iteration} yields iterates $u_n^k = \Phi(\theta_1^k)$ which, under the step size restriction
+\begin{equation*}
+h\delta_n^k \leq c\varepsilon^2 \quad \text{for all } k  \text{ and } n  ,
+\end{equation*}
+deviate from the homogeneous Dirichlet boundary conditions by at most
+\begin{equation} \label{eq-boundary-it-error}
+\norm{u_n^{k}-u_0}_{\Gamma} \leq Ch\delta_0^k.
+\end{equation}
+The constant is of the form  $ C=1+ \beta c$, with the same $c$ and $\beta$ as in Lemma~\ref{lemma-lin-defect-param}. The nonlinear residuum of the volume term is further bounded via
+\begin{align*}
+&	\left\| (I-h A_0)^{-1} \left(u_{1}^{k+1} -u_0 -h f(u^{k+1}_{1}) \right)\right\|_\Omega 
+\\	&\le  M(h\delta^k + \rho h\delta^{k-1}+\ldots+\rho^{k} h\delta_0 )+
+	\rho^{k+1} c\alpha \varepsilon  ,
+\end{align*}
+with $\rho=hL_g$. The constant $M$ is traced in the proof and simplifies, for $h\CAE\le \CE$ and $\rho\le 1$, to
+% $$M=(1+\rho)  \left( 1+ 2\CE+ 2 h\CAE 
+%	 +\left(2+ 3\CE +h\CAE  \right) c\beta \right).
+%	$$
+%$$M=4\left( 1+ 2\CE \right)(1+c\beta).
+%$$
+$$M=2\left( 1+ 3\CE \right)(1+2c\beta).
+$$
+Here $\alpha$ and $\beta$ are bounds on the first and second derivatives of $\Phi$ in a neighbourhood of the initial parameter $\theta_0$, as introduced and used in Lemma~\ref{lemma-lin-defect-param}.
+\end{proposition}
+\begin{proof}
+Throughout the proof, we ignore the temporal index of the defect, i.e. we write $\delta^k=\delta_0^k$.
+
+\emph{(i) Boundary defect.} The difference quotient of the $k+1$-st Gau\ss--Newton iterate is bounded by applying the bound on the curvature defects of Lemma~\ref{lemma-lin-defect-param}
+\begin{align*}
+\left\|u^{k+1}_1-u_0 \right\|_\Gamma &\le
+\bigg\|u^{k}_1+\Phi'(\theta_0)\Delta \theta_1^k-u_0 \bigg\|_\Gamma 
++h \big \| w^k\big\|_\Gamma 
+\le (1+ \beta c)h \delta^k.
+\end{align*}
+
+
+
+
+\emph{(ii) A first nonlinear projection estimate.} 
+We remark the following two estimates, which are derived by [...]
+\begin{align}
+\|(I-hA_0)^{-1}\|_{\mathcal{H}_0\leftarrow \mathcal{H}_0} &\le \sup_{\Re z\le 0} \left | \dfrac{1}{1-z}\right| \le 1, \label{resolvent-bound-1}
+\\
+\|(I-hA_0)^{-1}hA_0\|_{\mathcal H_0 \leftarrow \mathcal H_0} &\le \sup_{\Re z\le 0} \left | \dfrac{z}{1-z}\right|=1 . \label{resolvent-bound-2}
+\end{align}
+In the bulk, we obtain with the same argument structure based on curvature bounds, in combination with applying these two operator bounds on the curvature terms, the estimate
+% \begin{align*}
+%     &\left\|  u_{1}^{k+1} -u_0 -h f(u^{k+1}_{1})\right\|_\Omega 
+%     =\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+%     \\&\le \left\| (I-hA)(u_{1}^{k}+ \Phi'(\theta_0)\Delta \theta_{1}^k)-u_0 -hg(u_1^{k})\right\|_\Omega 
+%     \\& + h\|w^k\|_\Omega +h^2 \|A w^k\|_\Omega + h \| g(u_{1}^{k+1})-g(u_{1}^{k})\|_\Omega
+%     \\&\le Ch\delta^k+h \| g(u_{1}^{k+1})-g(u_{1}^{k})\|_\Omega.
+% \end{align*}
+
+%\begin{align}\label{eq:boundary-defect-(ii)}
+%\begin{aligned}
+%& \left\| (I-hA_0)^{-1} \left(  (I-hA)u_{1}^{k+1} -u_0 -hg(u^k_1) \right)\right\|_\Omega 
+%%=\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+%\\ &\le \left\|  (I-hA_0)^{-1}  \left( (I-hA)(u_{1}^{k}+ \Phi'(\theta_0)\Delta \theta_{1}^k)-u_0 -hg(u_1^{k}) \right)\right\|_\Omega 
+%\\&+ h\| (I-hA_0)^{-1} w^k\|_\Omega +h \| (I-hA_0)^{-1} h A w^k\|_\Omega 
+%\\ &\le \left\| (I-hA)(u_{1}^{k}+ \Phi'(\theta_0)\Delta \theta_{1}^k)-u_0 -hg(u_1^{k}) \right\|_\Omega 
+%\\&+ h\| w^k\|_\Omega +h \| (I-hA_0)^{-1} hA_0( w^k-E\gamma w^k)\|_\Omega +h\| (I-hA_0)^{-1} hA E\gamma w^k\|_\Omega 
+%\\& \le  \left( 1 + c\beta + c\beta +\CE c\beta + \CAE h \right) h\delta^k 
+%=\left( 1 +(2+\CE) c\beta + \CAE h \right) h\delta^k=\widetilde C_1 h\delta^k.
+%\end{aligned}
+%\end{align}
+
+\begin{align}\label{eq:boundary-defect-(ii)-b}
+	\begin{aligned}
+		& \left\| (I-hA_0)^{-1} \left(  (I-hA)u_{1}^{k+1} -u_0 -hg(u^k_1) \right)\right\|_\Omega 
+		%=\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+		\\ &\le \left\|  (I-hA_0)^{-1}  \left( (I-hA)(u_{1}^{k}+ \Phi'(\theta_0)\Delta \theta_{1}^k)-u_0 -hg(u_1^{k}) \right)\right\|_\Omega 
+		\\&+ h\| (I-hA_0)^{-1} w^k\|_\Omega +h \| (I-hA_0)^{-1} h A w^k\|_\Omega .
+	\end{aligned}
+\end{align}
+The first summand in the second line is readily estimated from above by applying \eqref{resolvent-bound-1} and the local curvature bounds of Lemma~\ref{lemma-lin-defect-param}. For the final summand, we obtain separate the boundary conforming component from the remaining term, which gives
+
+\begin{align}\label{eq:boundary-defect-(ii)-c}
+	\begin{aligned}
+h \| (I-hA_0)^{-1} h A w^k\|_\Omega 
+		&\le h \| (I-hA_0)^{-1} hA_0( w^k-E\gamma w^k)\|_\Omega +h\|  hA E\gamma w^k\|_\Omega 
+		\\& \le  \left( 1 + \CE + \CAE h \right) c\beta h\delta^k 
+	.
+	\end{aligned}
+\end{align}
+With these estimates applied to the summands on the right-hand side of \eqref{eq:boundary-defect-(ii)-b}, we obtain
+\begin{align}\label{eq:boundary-defect-(ii)}
+	\begin{aligned}
+		& \left\| (I-hA_0)^{-1} \left(  (I-hA)u_{1}^{k+1} -u_0 -hg(u^k_1) \right)\right\|_\Omega 
+		%=\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+		\\ &\le \left\|   \left( (I-hA)(u_{1}^{k}+ \Phi'(\theta_0)\Delta \theta_{1}^k)-u_0 -hg(u_1^{k}) \right)\right\|_\Omega 
+		+ \left( 2 + \CE + \CAE h \right) c\beta h\delta^k 
+		\\ & \le \left( 1 +(2+\CE+ \CAE h  ) c\beta \right) h\delta^k=\widetilde C_1 h\delta^k.
+	\end{aligned}
+\end{align}
+
+The final equality is understood as the definition of $\widetilde C_1$.
+
+%	\begin{align}\label{eq:boundary-defect-1}
+%		\begin{aligned}
+%			& \left\|  (I-hA)u_{1}^{k+1} -u_0 -hg(u^k_1)\right\|_\Omega 
+%			%=\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+%			\\ &\le \left\| (I-hA)(u_{1}^{k}+ \Phi'(\theta_0)\Delta \theta_{1}^k)-u_0 -hg(u_1^{k})\right\|_\Omega 
+%			+ h\|w^k\|_\Omega +h^2 \|A w^k\|_\Omega 
+%			\le Ch\delta^k.
+%		\end{aligned}
+%	\end{align}
+%	Avoiding the $A$-curvature bound would need an argument of the type
+%	\begin{align*}
+%		\|(I-hA_0)^{-1}hA w^k\|_\Omega 
+%		&\le   \|I-hA_0)^{-1}hA_0 P_\Gamma (w^k) \|_\Omega +  \|(I-hA_0)^{-1}hA E w^k \|_\Omega 
+%		\\&\le   \|P_\Gamma (w^k) \|_\Omega + h \CAE \|w^k \|_\Gamma \le  \| w^k \|_\Omega+\| w^k \|_\Gamma + h \CAE \|w^k \|_\Gamma
+%	\end{align*}
+%	Analogous to before, we define 
+%	$\widetilde{u}^k_n=u^k_n-E(\gamma(u^k_n))$, for the parametric approximation with a boundary correction.
+%	\begin{align*}
+%		&\widetilde{C}h(\delta^{k-1}+\delta^k) \ge   \left\|  (I-hA)(u_{1}^{k+1}-u_{1}^{k})  -h(g(u^k_1)-g(u^{k-1}_1))\right\|_\Omega 
+%		\\
+%		&\ge  \left\|  (I-hA_0)(\widetilde u_{1}^{k+1}-\widetilde u_{1}^{k})\right\|_\Omega 
+%		-h L_g \left\|\widetilde{u}^k_1-\widetilde{u}^{k-1}_1\right\|_\Omega
+%		\\&
+%		-\left\| (I-hA)E(\gamma(u_{1}^{k+1}-u_{1}^{k}))\right\|_\Omega -h L_g\left\|E(\gamma(u^k_1-u_1^{k-1})) \right\|_\Omega.
+%	\end{align*}
+\emph{(iii) Bounds on the Gau\ss--Newton increments.}
+The traces of the Gau\ss--Newton increments are bounded by productively inserting the previous timestep, which yields
+\begin{align}\label{eq:boundary-increment}
+	\left\| u_{1}^{k+1}-u_{1}^{k} \right\|_\Gamma \le  \left\| u_{1}^{k+1}-u_0 \right\|_\Gamma+ \left\| u_{1}^{k}-u_0 \right\|_\Gamma
+	\le (1+ \beta c)h(\delta^k+\delta^{k-1}).
+\end{align}
+In the domain $\Omega$, we separate the conforming and non-conforming components of the Gau\ss--Newton iterates to obtain
+\begin{align}\label{rec:increment-vol}
+	\begin{aligned}
+	&\left\|  u_{1}^{k+1}- u_{1}^{k}\right\|_\Omega  
+	\\	&\le 
+		\left\| (I-hA_0)^{-1}(I-hA_0)(u_{1}^{k+1}- u_{1}^{k}-E\gamma (u_{1}^{k+1} -u_{1}^{k} ) )\right\|_\Omega 
+		 +		\left\|  E\gamma (u_{1}^{k+1}-  u_{1}^{k})\right\|_\Omega
+%		\\	& \le    \left\| (I-hA_0)^{-1} (I-hA)( u_{1}^{k+1}- u_{1}^{k})\right\|_\Omega  +	\left\| (I-hA)E\gamma( u_{1}^{k+1}-  u_{1}^{k})\right\|_\Omega+\CE	\left\|   u_{1}^{k+1}-  u_{1}^{k}\right\|_\Gamma
+		\\	& \le    \left\| (I-hA_0)^{-1} (I-hA)( u_{1}^{k+1}- u_{1}^{k})\right\|_\Omega  +	(2\CE +h\CAE )	\left\|   u_{1}^{k+1}-  u_{1}^{k}\right\|_\Gamma .
+%		\\& \le  \left\| (I-hA_0)^{-1} (I-hA)( u_{1}^{k+1}- u_{1}^{k})\right\|_\Omega  + (2\CE+h\CAE)(1+ \beta c)h(\delta^k+\delta^{k-1})	.
+	\end{aligned}
+	%  \\& \le Ch(\delta_0^{k-1}+\delta_0^k)+ h \left\|(g(\widetilde{u}^k_1)-g(\widetilde{u}^{k-1}_1)\right\|_\Omega
+\end{align}
+The final trace norm of the increments is bounded via \eqref{eq:boundary-increment}. Further applying \eqref{eq:boundary-defect-(ii)} twice to rewrite the first summand in the final line gives in combination with the Lipschitz continuity of $g$ the contraction estimate
+%	Applying \eqref{eq:boundary-defect-(ii)} twice for the first summand therefore gives
+	\begin{align*}
+		\left\|  u_{1}^{k+1}- u_{1}^{k}\right\|_\Omega  
+		& \le  h \left\| g(u^k_1)-g(u^{k-1}_1 )\right\|_\Omega  +( \widetilde{ C}_1 + (2\CE+h\CAE)(1+ \beta c) )h(\delta^k+\delta^{k-1})
+		%	\\& \le  h \left\| g(u^k_1)-g(u^{k-1}_1)\right\|_\Omega  + 
+		%	\left( 1 +2\CE+(2+3\CE) c\beta + \CAE h (2+\beta c) \right)h(\delta^k+\delta^{k-1})
+		\\ & \le 
+		h L_g\left\| u^k_1-u^{k-1}_1\right\|_\Omega  + 
+		\widetilde C_2 h(\delta^k+\delta^{k-1})	,
+	\end{align*}
+	where the constant $	\widetilde C_2 $ is the shorthand for the corresponding prefactor in the previous line.
+%
+%\begin{align}\label{rec:increment}
+%\begin{aligned}
+%&\left\|  u_{1}^{k+1}- u_{1}^{k}\right\|_\Omega  
+%\le 
+%\left\| (I-hA_0)(u_{1}^{k+1}- u_{1}^{k}-E\gamma (u_{1}^{k+1} -u_{1}^{k} ) )\right\|_\Omega  +		\left\|  E\gamma (u_{1}^{k+1}-  u_{1}^{k})\right\|_\Omega
+%\\	& \le    \left\| (I-hA)( u_{1}^{k+1}- u_{1}^{k})\right\|_\Omega  +	\left\| (I-hA)E\gamma( u_{1}^{k+1}-  u_{1}^{k})\right\|_\Omega+\CE	\left\|   u_{1}^{k+1}-  u_{1}^{k}\right\|_\Gamma
+%\\& \le  \left\| (I-hA)( u_{1}^{k+1}- u_{1}^{k})\right\|_\Omega  + (2\CE+h\CAE)(1+ \beta c)h(\delta^k+\delta^{k-1})	.
+%\end{aligned}
+%%  \\& \le Ch(\delta_0^{k-1}+\delta_0^k)+ h \left\|(g(\widetilde{u}^k_1)-g(\widetilde{u}^{k-1}_1)\right\|_\Omega
+%\end{align}
+%%%%%%%%%%%%%
+%	\begin{align}\label{rec:increment}
+%		\begin{aligned}
+%			\left\|  \widetilde u_{1}^{k+1}-\widetilde u_{1}^{k}\right\|_\Omega  
+%			& \le    \left\|  (I-hA_0)(\widetilde u_{1}^{k+1}-\widetilde u_{1}^{k})\right\|_\Omega  
+%			\\& \le \widetilde{ C}h(\delta_0^{k-1}+\delta_0^k)+ h L_g\left\|\widetilde{u}^k_1-\widetilde{u}^{k-1}_1\right\|_\Omega  .
+%		\end{aligned}
+%		%  \\& \le Ch(\delta_0^{k-1}+\delta_0^k)+ h \left\|(g(\widetilde{u}^k_1)-g(\widetilde{u}^{k-1}_1)\right\|_\Omega
+%	\end{align}
+Applying this estimate inductively gives a bound on the increments. With $\rho= h L_g$, we obtain 
+\begin{align*}
+\left\|  u_{1}^{k+1}- u_{1}^{k}\right\|_\Omega  
+%	\\& \le  h \left\| g(u^k_1)-g(u^{k-1}_1)\right\|_\Omega  + 
+%	\left( 1 +2\CE+(2+3\CE) c\beta + \CAE h (2+\beta c) \right)h(\delta^k+\delta^{k-1})
+& \le 
+\rho \left\| u^k_1-u^{k-1}_1\right\|_\Omega  + 
+\widetilde C_2 h(\delta^k+\delta^{k-1})
+\\ & \le
+\rho^2 \left\| u^{k-1}_1-u^{k-2}_1\right\|_\Omega  +	\widetilde C_2 h(  \rho (\delta^{k-1}+\delta^{k-2})	+ (\delta^k+\delta^{k-1}))
+\\ & \le \ldots
+\\&\le
+\rho^{k} \left\| u^{1}_1-u_0\right\|_\Omega  +	\widetilde C_2 h(  \rho^{k-1} (\delta^{1}+\delta^{0})	+\ldots+ (\delta^k+\delta^{k-1}))	
+.
+\end{align*}
+What remains to show is a bound for the first increment. Here, we apply the curvature estimates of Lemma~\ref{lemma-lin-defect-param}, namely we write
+\begin{align*}
+	\left\| u_1^1-u_0\right\|_\Omega &\le \left\| \Phi'(\theta_0)\Delta\theta_1^0\right\|_\Omega+ \left\| hw^0\right\|_\Omega \le \alpha \dfrac{h\delta}{\varepsilon}+c\beta h\delta^0
+	 \le
+	  c\alpha \varepsilon + c\beta h\delta^0,
+\end{align*}
+where we used the regularization and the step size condition to bound the first term. The constant $\alpha$ is a bound on the first derivative of $\Phi$, analogous to $\beta$.
+
+% There, we obtain by rearranging \eqref{eq:boundary-defect-(ii)} and repeating the argument structure from before
+%\begin{align}\label{bound-u1}
+%\begin{aligned}
+%\widetilde C_1h\delta^0 &\ge \left\| (I-hA_0)^{-1} ((I-hA)u_{1}^{1} -u_0 -hg(u_0))\right\|_\Omega 
+%%			\\ &\ge
+%%			\left\|  (I-hA)(u_{1}^{1} -u_0)-hA u_0 -hg(u_0)\right\|_\Omega 
+%\\ &\ge
+%\left\|  (u_{1}^{1} -u_0-E\gamma (u_{1}^{1} -u_0))\right\|_\Omega -\left\| (I-hA_0)^{-1}( hA u_0 - hg(u_0))\right\|_\Omega 
+%\\&-	\left\|  (I-hA_0)^{-1} (I-hA)E\gamma (u_{1}^{1} -u_0)\right\|_\Omega.
+%\end{aligned}
+%\end{align} 
+%The critical summand on the right-hand side depends on the initial condition $u_0$ and is bounded again by decomposing into conforming and non-conforming components
+%\begin{align*}
+%	\left\|(I-hA_0)^{-1}hA u_0 \right\|_\Omega &\le \left\|(I-hA_0)^{-1}hA_0 (u_0-E\gamma u_0) \right\|_\Omega + \left\| (I-hA_0)^{-1}hAE\gamma u_0 \right\|_\Omega
+%	\\ &\le\left\| u_0\right\|_\Omega+ \CE \left\| u_0 \right\|_\Gamma + h\CAE\left\| u_0 \right\|_\Gamma ,
+%\end{align*}
+%where we again used \eqref{resolvent-bound-1}--\eqref{resolvent-bound-2}.
+%Rearranging \eqref{bound-u1} and applying this estimate then yields 
+%\begin{align*}
+%&	\left\| u_{1}^{1} -u_0\right\|_\Omega  
+%\le 	\widetilde C_1h\delta^0+ \left\| E\gamma (u_{1}^{1} -u_0))\right\|_\Omega 
+%+\left\|(I-hA_0)^{-1}(hA u_0 -hg(u_0))\right\|_\Omega 
+%\\&
+%+	\left\|  (I-hA_0)^{-1}  (I-hA)E\gamma (u_{1}^{1} -u_0)\right\|_\Omega
+%%\\&\le 
+%% (\widetilde C_1+2\CE +h\CAE)(1+\beta c )h \delta^0+ 
+%%\left\|(I-hA_0)^{-1}hA u_0 \right\|_\Omega+h\|g(u_0)\|_\Omega.
+%\\ &\le
+% (\widetilde C_1+2\CE +h\CAE)(1+\beta c )h \delta^0+ 
+%\| u_0\|_\Omega +(\CE+h\CAE)\|u_0\|_\Gamma+h\|g(u_0)\|_\Omega.
+%\end{align*}
+%
+%Simplifying the expressions on the right-hand side leads to the constant $\widetilde C_2$, such that
+%\begin{align*}
+%\begin{aligned}
+%\left\| u_{1}^{1} -u_0\right\|_\Omega \le	
+%\|u_0\|_\Omega +(\CE+h\CAE) \|u_0\|_\Gamma +h\|g(u_0)\|_\Omega+ \widetilde C_2h \delta^0.
+%\end{aligned}
+%\end{align*} 
+Inserting this estimate into the inductive argument for the Gau\ss--Newton increments yields
+%\begin{equation*}
+%	\left\|  u_{1}^{k+1}- u_{1}^{k}\right\|_\Omega  \le 
+%	\rho^{k} \left(	\|u_0\|_\Omega +h\|g(u_0)\|_\Omega+ \widetilde C_2h \delta^0 \right) +	\widetilde C_2 h(  \rho^{k-1} (\delta^{1}+\delta^{0})	+\ldots+ (\delta^k+\delta^{k-1}))	.
+%\end{equation*}
+\begin{equation*}
+\left\|  u_{1}^{k+1}- u_{1}^{k}\right\|_\Omega  \le 
+\rho^{k} c\left(\alpha \varepsilon + \beta h\delta^0 \right) +	\widetilde C_2 h(  \rho^{k-1} (\delta^{1}+\delta^{0})	+\ldots+ (\delta^k+\delta^{k-1}))	.
+\end{equation*}
+
+
+ 
+%	
+%	\begin{align*}
+%	\begin{aligned}
+%		\widetilde C_1h\delta^0 &\ge \left\|  (I-hA)u_{1}^{1} -u_0 -hg(u^1_1)\right\|_\Omega 
+%		\\ &\ge
+%		\left\|  (I-hA)(u_{1}^{1} -u_0)-hA u_0 -hg(u^1_1)\right\|_\Omega 
+%		\\ &\ge
+%		\left\|  (I-hA_0)(\widetilde{u}_{1}^{1} -\widetilde{u}_0)-hA_0\widetilde{ u}_0 -hg(u_0)\right\|_\Omega
+%		-\|u_0\|_\Omega -h\|g(u_0)\|_\Omega
+%		-C h \delta^0 .
+%	\end{aligned}
+%\end{align*} 
+%		
+%	\begin{align*}
+%		\left\|  u_{1}^{1} -u_0\right\|_\Omega
+%		\le \widetilde C_1 h\delta \left\| u_0\right\|_\Omega +h C\left( \|u_0\|_\Gamma+ \left\|g(u_0)\right\|_\Omega +\delta^0\right)\le C(\|u_0\|_\Omega+h\delta_0+h\|g(u_0)\|_\Omega).
+%	\end{align*}
+%		\begin{align*}
+%		& \left\|   u_{1}^{k+1}- u_{1}^{k}\right\|_\Omega  
+%		\le \left\|  \widetilde u_{1}^{k+1}-\widetilde u_{1}^{k}\right\|_\Omega +   C_E \left\|   u_{1}^{k+1}-u_0\right\|_\Gamma   +C_E\left\| u_{1}^{k}-u_0\right\|_\Gamma 
+%		\\&
+%		\le Ch(\delta_0^{k-1}+\delta_0^k)+  C (\rho\delta^{k-2}+\ldots+\rho^{k}(\delta^{0}+C\|u_0\|_\Omega) ,
+%		%  \\& \le Ch(\delta_0^{k-1}+\delta_0^k)+ h \left\|(g(\widetilde{u}^k_1)-g(\widetilde{u}^{k-1}_1)\right\|_\Omega
+%	\end{align*}
+%
+%
+%
+%	% We note that the second summand on the right-hand side above is negligible for small $h$ and the last inequality holds therefore for sufficiently small $h$.
+%	Finally, we apply the recursive argument to \eqref{rec:increment}, which gives 
+%	\begin{align*}
+%		& \left\|   u_{1}^{k+1}- u_{1}^{k}\right\|_\Omega  
+%		\le \left\|  \widetilde u_{1}^{k+1}-\widetilde u_{1}^{k}\right\|_\Omega +   C_E \left\|   u_{1}^{k+1}-u_0\right\|_\Gamma   +C_E\left\| u_{1}^{k}-u_0\right\|_\Gamma 
+%		\\&
+%		\le Ch(\delta_0^{k-1}+\delta_0^k)+  C (\rho\delta^{k-2}+\ldots+\rho^{k}(\delta^{0}+C\|u_0\|_\Omega) ,
+%		%  \\& \le Ch(\delta_0^{k-1}+\delta_0^k)+ h \left\|(g(\widetilde{u}^k_1)-g(\widetilde{u}^{k-1}_1)\right\|_\Omega
+%	\end{align*}
+%	with $\rho=hL_g$. 
+%	
+\emph{(iv) Defect estimate.} We correct the nonlinear term in \eqref{eq:boundary-defect-(ii)} to obtain
+\begin{align}\label{eq:boundary-defect-2}
+\begin{aligned}
+	&	\left\|  (I-hA_0)^{-1}(u_{1}^{k+1} -u_0 -hf(u^{k+1}_1))\right\|_\Omega 
+	%=\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+	\le \widetilde C_1h\delta^k+ hL_g \left\| u^{k+1}_1-u^k_1\right\|_\Omega
+	\\&\le  \widetilde C_1 h\delta^k +
+	\rho^{k+1}c \left(\alpha \varepsilon + \beta h\delta^0 \right) 
++	\widetilde C_2 h(  \rho^{k} (\delta^{1}+\delta^{0})	+\ldots+ \rho(\delta^k+\delta^{k-1}))	
+	\\&\le  (1+\rho)\widetilde C_2 (h\delta^k + \rho h\delta^{k-1}+\ldots+\rho^{k} h\delta_0 )+
+	\rho^{k+1} c\alpha \varepsilon  
+	.
+\end{aligned}
+\end{align}
+The final estimate is possible since $\widetilde C_2\ge \widetilde C_1$.
+%	, and $$\widetilde C_3= \max(\widetilde C_1+\rho \widetilde C_2,(1+\rho)\widetilde C_2)
+%	= \max()$$
+\end{proof}
+
+
+
+
+%\begin{proof}
+%	Throughout the proof, we ignore the temporal index of the defect, i.e. we write $\delta^k=\delta_0^k$.
+%	
+%	\emph{(i) Boundary defect.} The difference quotient of the $k+1$-st Gau\ss--Newton iterate is bounded by applying the bound on the curvature defects of Lemma~\ref{lemma-lin-defect-param}
+%	\begin{align*}
+%		\left\|u^{k+1}_1-u_0 \right\|_\Gamma &\le
+%		\bigg\|u^{k}_1+\Phi'(\theta_0)\Delta \theta_1^k-u_0 \bigg\|_\Gamma 
+%		+h \big \| w^k\big\|_\Gamma 
+%		\le (1+ \beta c)h \delta_0^k.
+%	\end{align*}
+%	
+%	
+%	
+%	
+%	\emph{(ii) An estimate on Gau\ss--Newton increments.} In the bulk, we obtain with the same argument structure based on curvature bounds
+%	\begin{equation*}
+%	h d^k_\Omega = (I-hA)\Phi'(\theta_0)\Delta\theta_1^k + u_1^k-u_0-hf(u_1^k), \quad\quad\norm{d^k_\Omega}_{\Omega} \leq \delta^k.
+%\end{equation*}
+%% where we remind the reader that
+%% $$hr_1^k = u_1^k-u_0-hf(u_1^k).$$
+%Manipulating the definition of $d_\Omega^k$, and using $\Phi'(\theta_0)\Delta\theta_1^k = u_1^{k+1}-u_1^k-hw^k$ yields
+%\begin{align}\label{eq-main-pf-id-1}
+%	\begin{aligned}
+%		hd_\Omega^k &= (I-hA)(u_1^{k+1} - u_1^k-h w^k) 
+%		+u_1^k-u_0-hf(u_1^k)\\&= (I-hA)u_1^{k+1} - (I-hA)hw^k-u_0-hg(u_1^k).
+%	\end{aligned}
+%\end{align}
+%	% \begin{align*}
+%		%     &\left\|  u_{1}^{k+1} -u_0 -h f(u^{k+1}_{1})\right\|_\Omega 
+%		%     =\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+%		%     \\&\le \left\| (I-hA)(u_{1}^{k}+ \Phi'(\theta_0)\Delta \theta_{1}^k)-u_0 -hg(u_1^{k})\right\|_\Omega 
+%		%     \\& + h\|w^k\|_\Omega +h^2 \|A w^k\|_\Omega + h \| g(u_{1}^{k+1})-g(u_{1}^{k})\|_\Omega
+%		%     \\&\le Ch\delta^k+h \| g(u_{1}^{k+1})-g(u_{1}^{k})\|_\Omega.
+%		% \end{align*}
+%	\begin{align}\label{eq:boundary-defect-1}
+%		\begin{aligned}
+	%			& \left\|  (I-hA)u_{1}^{k+1} -u_0 -hg(u^k_1)\right\|_\Omega 
+	%			%=\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+	%			\\ &\le \left\| (I-hA)(u_{1}^{k}+ \Phi'(\theta_0)\Delta \theta_{1}^k)-u_0 -hg(u_1^{k})\right\|_\Omega 
+	%			+ h\|w^k\|_\Omega +h^2 \|A w^k\|_\Omega 
+	%			\le Ch\delta^k.
+	%		\end{aligned}
+%	\end{align}
+%	Avoiding the $A$-curvature bound would need an argument of the type
+%	\begin{align*}
+%		\|(I-hA_0)^{-1}hA w^k\|_\Omega 
+%		&\le   \|I-hA_0)^{-1}hA_0 P_\Gamma (w^k) \|_\Omega +  \|(I-hA_0)^{-1}hA E w^k \|_\Omega 
+%		\\&\le   \|P_\Gamma (w^k) \|_\Omega + h \CAE \|w^k \|_\Gamma \le  \| w^k \|_\Omega+\| w^k \|_\Gamma + h \CAE \|w^k \|_\Gamma
+%	\end{align*}
+%		Now, by the definition of the modified Newton method iterates $y_1^k$~\eqref{eq-mod-newt-method-def}, we \hl{have}
+%	\begin{equation}\label{eq:newton-y-rewritten}
+%		(I-hA_0)y_1^{k+1}-u_0-hg(y_1^k)  
+%		=0.
+%	\end{equation}
+%	Analogous to before, we define 
+%	$\widetilde{u}^k_n=u^k_n-E(\gamma(u^k_n))$, for the corrected approximation.
+%	Subtracting two subsequent iterates, applying \eqref{eq:boundary-defect-1} twice on the resulting term and finally rewriting in terms of the corrected approximation gives
+%	\begin{align*}
+%		&Ch(\delta^{k-1}+\delta^k) \ge   \left\|  (I-hA)(u_{1}^{k+1}-u_{1}^{k})  -h(g(u^k_1)-g(u^{k-1}_1))\right\|_\Omega 
+%		\\
+%		&\ge  \left\|  (I-hA_0)(\widetilde u_{1}^{k+1}-\widetilde u_{1}^{k})\right\|_\Omega 
+%		-h L_g \left\|\widetilde{u}^k_1-\widetilde{u}^{k-1}_1\right\|_\Omega
+%		\\&
+%		-\left\| (I-hA)E(\gamma(u_{1}^{k+1}-u_{1}^{k}))\right\|_\Omega -h L_g\left\|E(\gamma(u^k_1-u^{{k-1}_1})) \right\|_\Omega.
+%	\end{align*}
+%	The terms in the final line can all be controlled by trace norms of the increment, which are bounded productively inserting the previous timestep via
+%	\begin{align*}
+%		\left\| u_{1}^{k+1}-u_{1}^{k} \right\|_\Gamma \le  \left\| u_{1}^{k+1}-u_0 \right\|_\Gamma+ \left\| u_{1}^{k}-u_0 \right\|_\Gamma
+%		\le h(\delta^k+\delta^{k-1}).
+%	\end{align*}
+%	By finally using the bound $\|(I-hA_0)^{-1}\|_{\mathcal{H}_0\leftarrow \mathcal{H}_0} \le 1$ and the Lipschitz continuity of $g$, we obtain a contraction estimate for the corrected iterates $\widetilde u_{1}^{k}$, namely
+%	\begin{align}\label{rec:increment}
+%		\begin{aligned}
+	%			\left\|  \widetilde u_{1}^{k+1}-\widetilde u_{1}^{k}\right\|_\Omega  
+	%			& \le    \left\|  (I-hA_0)(\widetilde u_{1}^{k+1}-\widetilde u_{1}^{k})\right\|_\Omega  
+	%			\\& \le Ch(\delta_0^{k-1}+\delta_0^k)+ h L_g\left\|\widetilde{u}^k_1-\widetilde{u}^{k-1}_1\right\|_\Omega  .
+	%		\end{aligned}
+%		%  \\& \le Ch(\delta_0^{k-1}+\delta_0^k)+ h \left\|(g(\widetilde{u}^k_1)-g(\widetilde{u}^{k-1}_1)\right\|_\Omega
+%	\end{align}
+%	Applying this estimate inductively gives a bound on the increments. For the first iterate, we obtain 
+%	\begin{align*}
+%		\begin{aligned}
+	%			Ch\delta^0 &\ge \left\|  (I-hA)u_{1}^{1} -u_0 -hg(u^1_1)\right\|_\Omega 
+	%			\\ &\ge
+	%			\left\|  (I-hA)(u_{1}^{1} -u_0)-hA u_0 -hg(u^1_1)\right\|_\Omega 
+	%			\\ &\ge
+	%			\left\|  (I-hA_0)(\widetilde{u}_{1}^{1} -\widetilde{u}_0)-hA_0\widetilde{ u}_0 -hg(u_0)\right\|_\Omega
+	%			-C h \delta^0 .
+	%		\end{aligned}
+%	\end{align*} 
+%	We therefore obtain, by using that 
+%	\begin{equation}
+%		\|(I-hA_0)^{-1}hA_0\|_{\mathcal H_0 \leftarrow \mathcal H_0} \le \sup_{\Re z\le 0} \left | \dfrac{z}{1-z}\right|=1,
+%	\end{equation}
+%	the estimate
+%	\begin{align*}
+%		\left\|  u_{1}^{1} -u_0\right\|_\Omega
+%		\le \left\| u_0\right\|_\Omega +h C\left( \|u_0\|_\Gamma+ \left\|g(u_0)\right\|_\Omega +\delta^0\right)\le C(\|u_0\|_\Omega+h\delta_0+h\|g(u_0)\|_\Omega).
+%	\end{align*}
+%	% We note that the second summand on the right-hand side above is negligible for small $h$ and the last inequality holds therefore for sufficiently small $h$.
+%	Finally, we apply the recursive argument to \eqref{rec:increment}, which gives 
+%	\begin{align*}
+%		& \left\|   u_{1}^{k+1}- u_{1}^{k}\right\|_\Omega  
+%		\le \left\|  \widetilde u_{1}^{k+1}-\widetilde u_{1}^{k}\right\|_\Omega +   C_E \left\|   u_{1}^{k+1}-u_0\right\|_\Gamma   +C_E\left\| u_{1}^{k}-u_0\right\|_\Gamma 
+%		\\&
+%		\le Ch(\delta_0^{k-1}+\delta_0^k)+  C (\rho\delta^{k-2}+\ldots+\rho^{k}(\delta^{0}+C\|u_0\|_\Omega) ,
+%		%  \\& \le Ch(\delta_0^{k-1}+\delta_0^k)+ h \left\|(g(\widetilde{u}^k_1)-g(\widetilde{u}^{k-1}_1)\right\|_\Omega
+%	\end{align*}
+%	with $\rho=hL_g$. 
+%	
+%	\emph{(iii) Defect estimate.} We correct the nonlinear term in \eqref{eq:boundary-defect-1} to obtain
+%	\begin{align}\label{eq:boundary-defect-2}
+%		\begin{aligned}
+	%			\left\|  u_{1}^{k+1} -u_0 -hf(u^{k+1}_1)\right\|_\Omega 
+	%			%=\left\| (I-hA) u_{1}^{k+1} -u_0 -h g(u^{k+1}_{1})\right\|_\Omega 
+	%			&\le Ch\delta^k+ hL_g \left\| u^{k+1}_1-u^k_1\right\|_\Omega
+	%			\\&\le  Ch\delta^k +\rho\delta^{k-1}+\ldots+\rho^{k}(\delta^0+\|u_0\|_\Gamma)
+	%			.
+	%		\end{aligned}
+%	\end{align}
+%\end{proof}
+
+%
+%\begin{proof}
+%	We start similarly as in the previouxs lemma
+%	\begin{equation*}
+%		h d^k_\Omega = (I-hA)\Phi'(\theta_0)\Delta\theta_1^k + u_1^k-u_0-hf(u_1^k), \quad\quad\norm{d^k_\Omega}_{\Omega} \leq \delta^k.
+%	\end{equation*}
+%	% where we remind the reader that
+%	% $$hr_1^k = u_1^k-u_0-hf(u_1^k).$$
+%	Manipulating the definition of $d_\Omega^k$, and using $\Phi'(\theta_0)\Delta\theta_1^k = u_1^{k+1}-u_1^k-hw^k$ yields
+%	\begin{align}\label{eq-main-pf-id-1}
+%		\begin{aligned}
+	%			hd_\Omega^k &= (I-hA)(u_1^{k+1} - u_1^k-h w^k) 
+	%			+u_1^k-u_0-hf(u_1^k)\\&= (I-hA)u_1^{k+1} - (I-hA)hw^k-u_0-hg(u_1^k).
+	%		\end{aligned}
+%	\end{align}
+%	Now, by the definition of the modified Newton method iterates $y_1^k$~\eqref{eq-mod-newt-method-def}, we \hl{have}
+%	% \begin{equation*}
+%		% (I-hA)\Delta y_1^k + h\hat{r}^k=0
+%		% \end{equation*}
+%	% with $h\hat{r}^k = y_1^k-y_0-hf(y_1^k)$, i.e.
+%	\begin{equation}\label{eq:newton-y-rewritten}
+%		(I-hA)y_1^{k+1}-u_0-hg(y_1^k)  
+%		=0.
+%	\end{equation}
+%	We define $e^k=u_1^k-y_1^k$ and we get
+%	\begin{align*}
+%		(I-hA)e^{k+1}=hd_\Omega^k+(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))
+%	\end{align*}
+%	By \eqref{bound-inv-I-hA}, the left-hand side is uniquely solvable precisely on $D(A_0)$, which enforces homogeneous Dirichlet boundary conditions. We therefore correct the term by subtracting the extended boundary data on both sides, which gives (since $A_0$ and $A$ agree on $D(A_0)$) the identity
+%	\begin{align*}
+%		(I-hA_0)(e^{k+1} -E(\gamma(e^{k+1}))) = \,&hd_\Omega^k +(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))\\& - (I-hA)E(\gamma(e^{k+1})).
+%	\end{align*}
+%	Since $u^{k+1},y^{k+1} \in D(A)$, we have $e^{k+1} -E(\gamma(e^{k+1}))\in D(A_0)$, and hence we obtain, with \eqref{bound-inv-I-hA}, the estimate
+%	\begin{align*}
+%		&\normdomain{e^{k+1}} \leq \normdomain{hd_\Omega^k +(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))-(I-hA)E(\gamma(e^{k+1}))}
+%		+\normdomain{E(\gamma(e^{k+1}))}
+%		% \\&\leq \normdomain{hd_\Omega^k} +\normdomain{ (I-hA)hw^k}+\normdomain{ h(g(u_1^k)-g(y_1^k))}+\normdomain{ (I-hA)E(\gamma(e^{k+1}))}
+%		\\&\leq h\delta^k +2\beta h\delta +hL_g \normdomain{ e^k}+\normdomain{ (I-hA)E(\gamma(e^{k+1}))}.
+%	\end{align*}
+%	To bound the final summand, we use the bounds on Assumption~\ref{assumpt:Om-Gam-A}, which gives
+%	\begin{align*}
+%		\normdomain{(I-hA)E(\gamma(e^{k+1}))} &\leq 2 C_\Omega \norm{\gamma(u_1^{k+1}-y_1^{k+1})}_{\Gamma}=2C_\Omega \norm{u_1^{k+1}-u_0}_{\Gamma} \le  C h \delta ^k,
+%	\end{align*}
+%	where $C$ denotes a generic constant, determined by Lemma~\ref{lemma-gn-iter-error-boundary}.
+%	% where we used $y_1^k\in H_0^1(\Omega)$ (for $k\geq1$),~\eqref{eq-boundary-it-error} and the embedding $H^{1}(\Gamma)\xhookrightarrow{}H^{1/2}(\Gamma)$ (using that $\Omega$ is a Lipschitz domain)~\cite[Theorem 2.5.1]{sauter-schwab-bem}. Notice that $C_\Omega=C_EC_{H^{1/2}\leftarrow H^1(\Gamma)}$ only depends on the domain $\Omega$. Then:
+%	Overall, we obtain 
+%	\begin{align*}
+%		\normdomain{e^{k+1}}
+%		%  & \leq h\delta^k+(1+hC_A)\beta ch\delta^k+hL_g\normdomain{e^k}+\\
+%		%  &\quad\quad\quad+(2+hC_A)C_\Omega\tilde Ch\delta^k
+%		% \\
+%		& = Ch\delta^k+hL_g\normdomain{e^k},
+%	\end{align*}
+%	which gives the stated result by induction.
+%	% where we used $\norm{\cdot}_{\Omega} \leq \norm{\cdot}_{H^1(\Omega)}$,~\eqref{eq-domain-lin-defect} and~\eqref{eq-ext-trace-ek}. Also, we define $C = \beta c + 2C_\Omega\tilde C$ and $C_0=C_\Omega\max\{2,C_A\}$.
+%\end{proof}
+% The Gau\ss--Newton iterates \eqref{eq-gn-iteration} approximate the idealized Newton iterates \eqref{eq-mod-newt-method-def}, which is shown in the following proposition.
+% \begin{proposition}\label{prop:difference-GN-Newton}
+% In the setting of Section~\ref{sec-setting} and under the following stepsize restriction
+% \begin{equation*}
+	% h\delta^k \leq c\varepsilon^2 \quad \text{for all } k
+	% \end{equation*}
+% the regularized Gauß-Newton iteration~\eqref{eq-gn-iteration} yields iterates $u_1^k = \Phi(\theta_1^k)$ that deviate from the Newton iterates $y_1^{k+1}\in D(A_0)$ by:
+%  \begin{equation} \label{eq-domain-it-error}
+	% \norm{u_1^{k+1}-y_1^{k+1}}_{\Omega} \leq Ch(\delta^k+\rho\delta^{k-1}+\ldots +\rho^k\delta^0),
+	% \end{equation}
+% where the small factor denotes $\rho = hL_g$ with the Lipschitz constant $L_g$ of $g$. 
+% The constant $C$ depends on the operator $A$, the domain $\Omega$ and the extension $E$ through the bound of Assumption~\ref{assumpt:Om-Gam-A}. Combining this bound with the classical error bound \cite[Lemma~5.1]{rdpaosep} for the Newton iterate $y^k_1$ gives 
+%  \begin{align} \label{eq-domain-it-error-vsy1}
+	%  \begin{aligned}
+		% \norm{u_1^{k+1}-y_1}_{\Omega} &\leq Ch(\delta^k+\rho\delta^{k-1}+\ldots +\rho^k\delta^0)
+		% \\&+h^{k+1}L_g^{k+1}(\|u_0\|+h\|g(u_0)\|).
+		% \end{aligned}
+	% \end{align}
+% % as described in Section~\ref{sec-setting}, $C = \beta c + 2C_\Omega\tilde C$ and
+% \end{proposition}
+% \begin{proof}
+% We start similarly as in the previous lemma
+% \begin{equation*}
+	% d^k_\Omega:= (I-hA)\Phi'(\theta_0)\Delta\theta_1^k/h + r_1^k, \quad\quad\norm{d^k_\Omega}_{\Omega} \leq \delta^k,
+	% \end{equation*}
+% where we remind the reader that
+% $$hr_1^k = u_1^k-u_0-hf(u_1^k).$$
+% Manipulating the definition of $d_\Omega^k$, and using $\Phi'(\theta_0)\Delta\theta_1^k = u_1^{k+1}-u_1^k-hw^k$ yields
+% \begin{align}\label{eq-main-pf-id-1}
+	% \begin{aligned}
+		% hd_\Omega^k &= (I-hA)(u_1^{k+1} - u_1^k-h w^k) 
+		% +u_1^k-u_0-hf(u_1^k)\\&= (I-hA)u_1^{k+1} - (I-hA)hw^k-u_0-hg(u_1^k).
+		% \end{aligned}
+	% \end{align}
+% Now, by the definition of the modified Newton method iterates $y_1^k$~\eqref{eq-mod-newt-method-def}, we \hl{have}
+% % \begin{equation*}
+	% % (I-hA)\Delta y_1^k + h\hat{r}^k=0
+	% % \end{equation*}
+% % with $h\hat{r}^k = y_1^k-y_0-hf(y_1^k)$, i.e.
+% \begin{equation}\label{eq:newton-y-rewritten}
+	%   (I-hA)y_1^{k+1}-u_0-hg(y_1^k)  
+	% =0.
+	% \end{equation}
+% We define $e^k=u_1^k-y_1^k$ and we get
+% \begin{align*}
+	% (I-hA)e^{k+1}=hd_\Omega^k+(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))
+	% \end{align*}
+% By \eqref{bound-inv-I-hA}, the left-hand side is uniquely solvable precisely on $D(A_0)$, which enforces homogeneous Dirichlet boundary conditions. We therefore correct the term by subtracting the extended boundary data on both sides, which gives (since $A_0$ and $A$ agree on $D(A_0)$) the identity
+% \begin{align*}
+	% (I-hA_0)(e^{k+1} -E(\gamma(e^{k+1}))) = \,&hd_\Omega^k +(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))\\& - (I-hA)E(\gamma(e^{k+1})).
+	% \end{align*}
+% Since $u^{k+1},y^{k+1} \in D(A)$, we have $e^{k+1} -E(\gamma(e^{k+1}))\in D(A_0)$, and hence we obtain, with \eqref{bound-inv-I-hA}, the estimate
+% \begin{align*}
+	% &\normdomain{e^{k+1}} \leq \normdomain{hd_\Omega^k +(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))-(I-hA)E(\gamma(e^{k+1}))}
+	% +\normdomain{E(\gamma(e^{k+1}))}
+	% % \\&\leq \normdomain{hd_\Omega^k} +\normdomain{ (I-hA)hw^k}+\normdomain{ h(g(u_1^k)-g(y_1^k))}+\normdomain{ (I-hA)E(\gamma(e^{k+1}))}
+	% \\&\leq h\delta^k +2\beta h\delta +hL_g \normdomain{ e^k}+\normdomain{ (I-hA)E(\gamma(e^{k+1}))}.
+	% \end{align*}
+% To bound the final summand, we use the bounds on Assumption~\ref{assumpt:Om-Gam-A}, which gives
+% \begin{align*}
+	% \normdomain{(I-hA)E(\gamma(e^{k+1}))} &\leq 2 C_\Omega \norm{\gamma(u_1^{k+1}-y_1^{k+1})}_{\Gamma}=2C_\Omega \norm{u_1^{k+1}}_{\Gamma} \le  C h \delta ^k + \|u_0\|_\Gamma,
+	% \end{align*}
+% where $C$ denotes a generic constant, determined by Lemma~\ref{lemma-gn-iter-error-boundary}.
+% % where we used $y_1^k\in H_0^1(\Omega)$ (for $k\geq1$),~\eqref{eq-boundary-it-error} and the embedding $H^{1}(\Gamma)\xhookrightarrow{}H^{1/2}(\Gamma)$ (using that $\Omega$ is a Lipschitz domain)~\cite[Theorem 2.5.1]{sauter-schwab-bem}. Notice that $C_\Omega=C_EC_{H^{1/2}\leftarrow H^1(\Gamma)}$ only depends on the domain $\Omega$. Then:
+% Overall, we obtain 
+% \begin{align*}
+	% \normdomain{e^{k+1}}
+	% %  & \leq h\delta^k+(1+hC_A)\beta ch\delta^k+hL_g\normdomain{e^k}+\\
+	% %  &\quad\quad\quad+(2+hC_A)C_\Omega\tilde Ch\delta^k
+	% % \\
+	% & = Ch\delta^k+hL_g\normdomain{e^k},
+	% \end{align*}
+% which gives the stated result by induction.
+% % where we used $\norm{\cdot}_{\Omega} \leq \norm{\cdot}_{H^1(\Omega)}$,~\eqref{eq-domain-lin-defect} and~\eqref{eq-ext-trace-ek}. Also, we define $C = \beta c + 2C_\Omega\tilde C$ and $C_0=C_\Omega\max\{2,C_A\}$.
+% \end{proof}
+
+% \begin{proof}
+% We start similarly as in the previous lemma
+% \begin{equation*}
+	% d^k_\Omega:= (I-hA)\Phi'(\theta_0)\Delta\theta_1^k/h + r_1^k, \quad\quad\norm{d^k_1}_{\Omega} \leq \delta^k .
+	% \end{equation*}
+% Manipulating the definition of $d_\Omega^k$, and using $\Phi'(\theta_0)\Delta\theta_1^k = u_1^{k+1}-u_1^k-hw^k$ yields
+% \begin{align}\label{eq-main-pf-id-1}
+	% hd_\Omega^k = (I-hA)u_1^{k+1} - (I-hA)hw^k-u_0-hg(u_1^k)
+	% \end{align}
+% Now, by the definition of the modified Newton method iterates $y_1^k$~\eqref{eq-mod-newt-method-def}, we have:
+% \begin{equation}\label{eq-compact-mod-newt-meth-def}
+	% (I-hA)\Delta y_1^k + h\hat{r}^k=0
+	% \end{equation}
+% with $h\hat{r}^k = y_1^k-y_0-hf(y_1^k)$. We define $e^k=u_1^k-y_1^k$, such that:
+% \begin{align}\label{eq-main-pf-id-2}
+	% (I-hA)e^{k+1}=(I-hA)u_1^{k+1}-y_0-hg(y_1^k)
+	% \end{align}
+% where we used~\eqref{eq-compact-mod-newt-meth-def} in the first step. Now, combining~\eqref{eq-main-pf-id-1} and~\eqref{eq-main-pf-id-2}:
+% \begin{align*}
+	% (I-hA)e^{k+1}=hd_\Omega^k+(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))
+	% \end{align*}
+% Since $A$ enforces boundary conditions, we need to correct the argument of the LHS into an element of $H^1_0(\Omega)$, to apply the dissipativity~\ref{eq:norm-disspativity}. For this purpose, we use the extension operator $E:H^{1/2}(\Gamma)\rightarrow H^1(\Omega)$ as introduced in Section~\ref{sec-setting}:
+% \begin{align*}
+	% (I-hA)(e^{k+1} -E(\gamma(e^{k+1}))) = &hd_\Omega^k +(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))\\& - (I-hA)E(\gamma(e^{k+1}))
+	% \end{align*}
+% Since $u^{k+1},y^{k+1} \in H^1(\Omega)$, we have $e^{k+1} -E(\gamma(e^{k+1}))\in H^1_0(\Omega)$, and hence using dissipativity of A, i.e. equation~\eqref{eq:norm-disspativity}:
+% \begin{align*}
+	% \normdomain{e^{k+1}} \leq &\normdomain{hd_\Omega^k +(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))-(I-hA)E(\gamma(e^{k+1}))}\\
+	% &+ \normdomain{E(\gamma(e^{k+1}))}
+	% \end{align*}
+% First we estimate:
+% \begin{align}\label{eq-ext-trace-ek}
+	% \norm{E(\gamma(e^{k+1}))}_{H^1(\Omega)} &\leq C_E\norm{\gamma(u_1^{k+1}-y_1^{k+1})}_{H^{1/2}(\Gamma)}\nonumber\\
+	% &\leq C_EC_{H^{1/2}\leftarrow H^1(\Gamma)}\norm{u_1^{k+1}}_{\Gamma}\nonumber\\
+	% &= C_\Omega\tilde Ch\delta^k
+	% \end{align}
+% where we used $y_1^k\in H_0^1(\Omega)$ (for $k\geq1$),~\eqref{eq-boundary-it-error} and the embedding $H^{1}(\Gamma)\xhookrightarrow{}H^{1/2}(\Gamma)$ (using that $\Omega$ is a Lipschitz domain)~\cite[Theorem 2.5.1]{sauter-schwab-bem}. Notice that $C_\Omega=C_EC_{H^{1/2}\leftarrow H^1(\Gamma)}$ only depends on the domain $\Omega$. Then:
+% \begin{align*}
+	% \normdomain{e^{k+1}}
+	%  & \leq h\delta^k+(1+hC_A)\beta ch\delta^k+hL_g\normdomain{e^k}+\\
+	%  &\quad\quad\quad+(2+hC_A)C_\Omega\tilde Ch\delta^k
+	% \\
+	% & = (1+C+CC_Ah)h\delta^k+hL_g\normdomain{e^k}
+	% \end{align*}
+% where we used $\norm{\cdot}_{\Omega} \leq \norm{\cdot}_{H^1(\Omega)}$,~\eqref{eq-domain-lin-defect} and~\eqref{eq-ext-trace-ek}. Also, we define $C = \beta c + 2C_\Omega\tilde C$ and $C_0=C_\Omega\max\{2,C_A\}$.
+% \end{proof}
+% The convergence of the idealized Newton iterates against the implicit Euler discretization is well understood, see \cite[Lemma~5.1]{rdpaosep}. Combined with the previous proposition, we therefore obtain the following result on the local error.
+% \begin{proposition}[Iteration error with boundary conditions]\label{thm-it-error}
+% In the setting of Section~\ref{sec-setting} and under the following stepsize restriction
+% \begin{equation*}
+	% h\delta^k \leq c\varepsilon^2 \quad \text{for all } k,
+	% \end{equation*}
+% the regularized Gauß-Newton iteration~\eqref{eq-gn-iteration} yields iterates $u_1^k = \Phi(\theta_1^k)$ that deviate from the Newton iterates $y_1^{k+1}\in D(A_0)$ by
+%  \begin{equation*}
+	% \norm{u_1^{k+1}-y^{k+1}_1}_{\Omega} \leq Ch(\delta^k+\rho\delta^{k-1}+\ldots +\rho^k\delta^0),
+	% \end{equation*}
+% %  \begin{equation*}
+	% % \norm{u_1^{k+1}-y_1^{k+1}}_{\Omega} \leq (1+C+CC_Ah)h(\delta^k+\rho\delta^{k-1}+\ldots +\rho^k\delta^0)
+	% % \end{equation*}
+% %where $C = \beta c + 2C_\Omega\tilde C$ 
+% with the bound $\beta$ of the second derivative of $\Phi$ in a neighborhood of $\theta_0$ and $\rho = hL_g$ with the Lipschitz constant $L_g$ of $g$.
+% % Furthermore, we have the following estimate on the boundary:
+% % \begin{equation}
+	% % \norm{u_1^{k+1}-y_1^{k+1}}_{L^2(\Gamma)} =\norm{u_1^{k+1}}_{L^2(\Gamma)} \leq \tilde Ch\delta^k
+	% % \end{equation}
+% % where $\tilde C=1+\tilde \beta c$ with $\tilde\beta$ being a bound on the second derivative of $\Phi$ as map $Q\to H^1(\Gamma)$
+% \end{proposition}
+% \begin{remark} When working in one dimension, as in $\Omega\subset\R^1$, $H^1(\Gamma)$ is simply a two-dimensional vector space, so $\norm{\cdot}_2$ can be used to replace $\norm{\cdot}_{\Gamma}$. This is also compatible with the extension operator, as was explicitly calculated in Section~\ref{sec-ext-op}.\end{remark}
+% \begin{remark} Note that this result does not require that $u_0=y_0$ has trivial trace.
+% This will be crucial when the local error estimate is invoked at further time steps of the numerical integrator.
+% Nevertheless, as ensured by the range condition, in Section~\ref{sec-abs-imp-euler}, the modified Newton iterates $y_1^k$ are always in $D(A_0)$
+% .\end{remark}
+% \begin{remark} When considering higher order differential operator, as discussed in Section~\ref{sec-setting}, the $H^1(\Gamma)$ norm in the Gauß--Newton iteration \eqref{eq-gn-iteration} can be replaced by the $H^k(\Gamma)$ norm. 
+% The proof carries over unchanged, provided one additionally assumes the corresponding regularity of $\Phi$ and that $\Omega$ is a $C^{k}$ domain. 
+% The latter condition is needed to ensure the existence of the extension operator on the relevant function space, as noted at the end of Section~\ref{sec-ext-op}.
+% \end{remark}
+
+% \subsection{Comparison to the time derivative minimization approach}
+% In this subsection, we present where the above proof fails if we stick to the approach of minimizing the time derivative on the boundary, i.e.~\eqref{eq-discrete-LS-time-deriv}. The corresponding Gauß-Newton iteration is exactly the same as the one above,~\eqref{eq-gn-iteration}, except that we have $hr_2^k = u_1^k-u_0$ instead of $hr^k_2=u_1^k$. 
+
+% It is important to note that $u_0$ cannot be assumed to satisfy the homogeneous Dirichlet boundary conditions, since we later need to apply this local result at every time step of the integretor. The first difference in the proof is in Lemma~\ref{lemma-gn-iter-error-boundary}, where the main result would read:
+% \begin{equation*}
+% \norm{u_1^{k+1}-  u_0}_{H^1(\Gamma)} \leq \tilde Ch\delta^k
+% \end{equation*}
+% and therefore 
+% \begin{equation*}
+% \norm{u_1^{k+1}}_{H^1(\Gamma)} \leq \rho \norm{u_0}_{H^1(\Gamma)} + \tilde Ch\delta^k.
+% \end{equation*}
+% Introducing a factor $0<\rho<1$ gives 
+% \begin{equation*}
+% \norm{u_1^{k+1}-  \rho u_0}_{H^1(\Gamma)} \leq \tilde Ch\delta^k
+% \end{equation*}
+% and therefore 
+% \begin{equation*}
+% \norm{u_1^{k+1}}_{H^1(\Gamma)} \leq \rho \norm{u_0}_{H^1(\Gamma)} + \tilde Ch\delta^k
+% \end{equation*}
+% We remind that we need to shift to $H^1_0(\Omega)$ in order to be able to invert $(I-hA)$. The problem arises when we try to control this shift, i.e. equation~\eqref{eq-ext-trace-ek}:
+% \begin{align*}
+% \norm{E(\gamma(e^{k+1}))}_{H^1(\Omega)}
+% &\leq C_EC_{H^{1/2}\leftarrow H^1(\Gamma)}\norm{u_1^{k+1}}_{H^1(\Gamma)}
+% \end{align*}
+% In the first approach, this quantity is intrinsically controlled by the optimization problem. However, when the optimization problem minimizes the time derivative on the boundary, we have to introduce $u_0$ at some point to bound that necessary shift with $\norm{u_1^k-u_0}_{H^1(\Gamma)}$. It is expected that $u_0$ appears in the final result, however evident approaches to do this lead to a final error bound of the form:
+% \begin{equation*}
+% \norm{u_1^{k+1}-y_1^{k+1}}_{\Omega} \leq (\ldots) + (k+1)C\norm{u_0}_{H^1(\Gamma)}
+% \end{equation*}
+% Although the initial condition is assumed to be in $H^1_0(\Omega)$, this local error does not give viable control on the error propagation over $\frac{T}{h}$ steps since we do not have a coefficient $h$ in the last term. 
+
+% As already mentioned, it would be an important future step to analyze this likely problem with numerical experiments.
+% % --------------------------------
+
+
+%\subsection{Global error bounds}\label{sec-error-bound}
+% This section follows ~\cite[Section 5]{rdpaosep}, but sketches the path towards global error bounds.
+% A key ingredient is the stable error propagation error of the implicit Euler scheme, which is formulated in the following lemma.
+
+% Moreover, we need another result, which is very similar to~\cite[Lemma 5.2]{rdpaosep}. The latter has $y_0, y_1$ and $\tilde y_0,y_1$ in the same space. However, for the purposes of the situation in this paper, we can formulate a similar Lemma, which does not require both $y_0$ and $\tilde y_0$ to be in $D(A_0)$. 
+% %We present the proof, which uses an argument similar to that for (i) of~\cite[Lemma 5.1]{rdpaosep}.
+
+% \begin{lemma}[Stable error propagation by the implicit Euler method], \label{lemma-stable-err-prop}
+% Let $y_0$ and $\tilde y_0$ be in $\mathcal H_\Omega $, and let $y_1$ and $\tilde y_1$ be the respective results of a step of the (non-parametric) implicit Euler method~\eqref{eq-abstract-euler}. Provided that $hL_g\leq\frac{1}{2}$, we then have
+% \begin{equation*}
+	%     \normdomain{y_1-\tilde y_1} \leq\frac{1}{1-hL_g}\normdomain{y_0-\tilde y_0}\leq e^{2L_gh}\normdomain{y_0-\tilde y_0} .
+	% \end{equation*}
+% \end{lemma}
+% % \begin{proof}
+% % The fact that $y_1, \tilde y_1 \in H^1_0(\Omega)$ is explained in Section~\ref{sec-abs-imp-euler}. By definition:
+% % \begin{align*}
+	% %     (I-hA)y_1=y_0+hg(y_1) \quad\text{and}\quad
+	% %     (I-hA)\tilde y_1=\tilde y_0+hg(\tilde y_1)
+	% % \end{align*}
+% % Subtracting the two equations and taking the inner product with $y_1-\tilde y_1$ yields:
+% % \begin{align*}
+	% %     &\ipdomain{y_1-\tilde y_1}{y_1-\tilde y_1}-h\ipdomain {A(y_1-\tilde y_1)}{y_1-\tilde y_1} \\=& \ipdomain{y_0-\tilde y_0}{y_1-\tilde y_1}+\ipdomain{hg(y_1)-hg(\tilde y_1)}{y_1-\tilde y_1}
+	% % \end{align*}
+% % On the left we apply Cauchy-Schwarz and on the right, we use dissipativity of $A$, i.e. $\ipdomain{Au}{u}\leq0$ (see~\eqref{eq-A-dissipative}). Finally, we divide by $\normdomain{y_1-\tilde y_1}$.
+% % \begin{align*}
+	% %     &\normdomain{y_1-\tilde y_1}\leq \normdomain{y_0-\tilde y_0}+h\normdomain{g(y_1)-g(\tilde y_1)}
+	% % \end{align*}
+% % Since $L_g$ is the Lipschitz constant of g we get the first bound. Furthermore, $\forall 0\leq x\leq\frac{1}{2} :(1-x)^{-1}\leq e^{2x}$, so we can conclude.
+% % \end{proof}
+
+% % The following are well-known estimates that control the error of the implicit Euler method described in Section~\ref{sec-abs-imp-euler}. These will be used as reference points to control the error of the regularized Gauß-Newton iteration of Section~\ref{sec-gn-iter}. These estimates hold for more general Hilbert spaces $\mathcal{H}_\Omega$, but we will only use them for $\mathcal{H}_\Omega =L^2(\Omega)$.
+
+% We can now imitate~\cite[Theorem 5.1]{rdpaosep} in our setting with boundary conditions. Let $n\geq0$ an $t_n=t_0+nh\leq t_0+T=\bar t$. In the $n$th time step, we apply iteration~\eqref{eq-gn-iteration} with $J_n=A$, starting $u_n= \Phi(\theta_0)$. In addition to computing $u_{n+1}=u_{n+1}^K$, we get defect sizes $\delta^k_{n+1}$ for $k=0,\ldots K-1$. We define
+% \begin{align*}
+%     \delta_n &:=\delta_n^{K-1}+\rho\delta^{K-2}_n+\ldots +\rho^{K-1}\delta_n^0 ,\\
+%     \eta_n&:=h^{K-1}2L_g^{K-1}(\norm{u_n}_{H^1(\Omega)}+h\norm{g(u_n)}_{H^1(\Omega)}).
+% \end{align*}
+% Then, we have the following error bound for the global error of the regularized integrator.
+
+\subsection{From local to global} \label{sec-error-bound}
+Combining the estimates of the previous sections directly imply a global error bound.
+\begin{theorem}[Global error bound]\label{thm:global-error-bound}
+In the setting of Section~\ref{sec-setting} and under the conditions $hL_g\leq\frac{1}{2}$ and 
+\begin{equation*}
+	h\delta^k_n\leq c\varepsilon^2 \quad\quad \text{for } 0\leq nh\leq T=\bar t-t_0
+\end{equation*}
+we have with $\delta = \max \delta_n$, $\eta=\max\eta_n$
+\begin{align*}
+	\normdomain{u_n-y(t_n)} &\leq C_1\delta+ C_2\eta
+\end{align*}
+% \begin{align*}
+	%     \normdomain{u_n-y_n} &\leq (1+C+CC_Ah)C_{W,1}\delta+ C_{W,2}\eta
+	% \end{align*}
+where $C = \beta c+2C_\Omega(1+\tilde\beta c)$ and $\beta$ and $\tilde\beta$ are bounds of the second derivative of $\Phi$ in a neighborhood of the parameter trajectory, with $\Phi$, $A\Phi$ regarded as map $Q\to L^2(\Omega)$ and $Q \to H^1(\Gamma)$ respectively. 
+% Further, $C_{W,1} = (e^{2L_gT}-1)/2L_g$ and $C_{W,2} = e^{2L_gT}-1$. 
+Combined with the error bound of the non-parametric implicit Euler method, this yields a global error bound (for $K\geq2$ iterations per time step)
+\begin{equation*}
+	\normdomain{u_n-y(t_n)} = O(h+\delta) .
+\end{equation*}
+Furthermore, we have 
+\begin{align*}
+	\normboundary{u_n} &\leq \tilde C\delta .
+\end{align*}
+\end{theorem}
+\begin{proof}
+The statement is the direct result of applying the defect bound of Proposition~\ref{Proposition-local-defect} to the defects of the abstract error bounds in Proposition~\ref{prop:nonlinear-def-error-bound-2}.
+% We directly apply Proposition~\ref{Proposition-local-defect} at any $n\ge0$ which gives, for
+% \begin{align*}
+	% 	&  \norm{(I-hA_0) \left( \frac{u^K_{n+1}-u^K_n}{h}-f(u^K_{n+1}) \right)}^2_{\Omega} + \norm{\frac{u^K_{n+1}-u^K_n}{h}}^2_{\Gamma}
+	% 	%+\varepsilon^2\norm{\frac{\theta_{n+1}-\theta_n}{h}}_Q^2
+	% 	%    \\& \le 
+	% 	% C(\delta_n^k+\rho\delta_n^{k-1}+\ldots+\rho^k\delta_n^0) +\rho^k \| u_n\|_\Gamma
+	% 	\\& \le 
+	% 	C(\delta_n^k+\rho\delta_n^{k-1}+\ldots+\rho^k\delta_n^0) +\rho^k \| u_0\|_\Gamma.
+	% \end{align*}
+% Applying Proposition~\ref{prop:nonlinear-def-error-bound} on that sequence therefore gives the result.
+\end{proof}
+
+\section{Implementation and numerical experiments}\label{sec:numerics}
+In this section, we illustrate the theoretical results of Sections~\ref{sec-gn-iter} and~\ref{sec-error-bound} through numerical experiments. 
+We first describe the practical assembly of the Gauß--Newton system in Section~\ref{sec-gn-iter}, and then apply the resulting integrator to the two-dimensional heat equation with homogeneous Dirichlet boundary conditions.
+\subsection{Numerical quadrature and matrix assembly}
+Implementing the proposed method amounts to computing the least squares problem~\eqref{eq-gn-iteration} given by the Gau\ss--Newton iteration. We solve~\eqref{eq-gn-iteration} with the normal equations, which requires the assembly of the following matrices
+\begin{equation*}
+\ipdomain{B(\theta_0)e_i}{B(\theta_0)e_j}\quad \text{and} \quad \ip{C(\theta_0)e_i}{C(\theta_0)e_j}_{\Gamma},
+\end{equation*}
+where $\{e_i\}_{1\leq i\leq \text{dim}(Q)}$ is a basis of the finite dimensional parameter space $Q$ and $B(\theta_0), C(\theta_0):Q \to L^2(\Omega)$ are determined by the chosen numerical integrator. In our case, $B(\theta_0) = (I-hA)\Phi'(\theta_0)/h$ and $C(\theta_0)=\Phi'(\theta_0)/h$. The normal equation also require the corresponding RHS vectors $\ipdomain{B(\theta_0)e_i}{r_1^k}$ and $\ip{C(\theta_0)e_i}{r_2^k}_{\Gamma}$.
+
+The key computational challenge is the assembly of the matrices, most notably the required numerical quadrature of the $L^2$ and $H^1$ inner products. Throughout all experiments, Simpson's rule is employed for integral approximation, using 10 quadrature nodes per axis, resulting in a total of $(10+9)^2 = 361$ evaluation points in 2 dimensions.
+
+Note that in this form of the Gau\ss--Newton iteration~\eqref{eq-gn-iteration}, the system matrices must be computed only once per time step. Only the right hand side need to be recomputed for each Gau\ss--Newton iteration step $k$, significantly reducing computational cost. For the experiments presented below, the total number of Gau\ss--Newton iterations is fixed at $K=20$.
+
+We use the automatic differentiation framework of JAX, to compute the various derivatives appearing in the system above ($A$, $\Phi'$ and $H^1$). As in~\cite{rdpaosep}, we use double floating point precision, in order to mitigate the effect of finite precision arithmetic.
+
+\subsection{Case study: The heat equation}
+In order to illustrate the behavior of the integrator, we consider the two-dimensional heat equation with homogeneous Dirichlet boundary conditions:
+\begin{align}\label{eq:heat-eq-2D}
+\partial_ty -\Delta_xy&=0 \quad\quad\text{in }\Omega = [-\pi,\pi]^2\\
+y &= 0 \quad\quad \text{on }\partial\Omega\nonumber
+\end{align}
+With the notation of~\eqref{eq-evol-problem}, we have $A=\Delta_x$, $g=0$ and we are working in the Hilbert space $L^2([-\pi,\pi]^2)$. In the following we will consider different initial conditions making a natural question arise: how do we choose a workable approximation of the initial condition?
+\subsubsection*{Initial condition}
+Up to this point, we have assumed that the initial parameters $\theta_0$ s.t. $\Phi(\theta_0) = y_0$ are given. However, to find a suitable high accuracy approximation, we proceed as in~\cite[Section 8.2]{rdpaosep}. Indeed, we apply a variant of the discussed parametric integrator (without considering boundary conditions, as described in~\cite{rdpaosep}) to the following initial value problem:
+\[
+\begin{aligned}
+\frac{dz}{d\tau} &= y_0-\Phi(\tilde{\theta}_0),\quad 0 \leq \tau \leq 1,\\
+z(0)& =\Phi(\tilde{\theta}_0)
+\end{aligned}
+\]
+with the exact solution $z(1) = y_0$ at $\tau = 1$. $\tilde{\theta}_0$ is a rough first estimate s.t. $\Phi(\tilde\theta_0) \approx y_0$, which we obtain in our experiments by training a neural network using the standard gradient descent optimizer. For the time discretization, we use the fourth-order Runge-Kutta integrator. Repeating this procedure 1 or 2 times can yield even more accurate results when lowering regularization and decreasing step sizes in the later iterations.
+As parametrisation $\Phi$, we consider a feed-forward neural network with 4 inner layers, one input layer and one output layer. In particular, we have 
+\begin{equation}\label{eq:par_nn}
+\Phi = \phi_{out}\circ \phi_4 \circ \phi_3 \circ \phi_2 \circ \phi_1 \circ \phi_{in}
+\end{equation}
+For $i \in \{2,3,4\}$ we define 
+\[\phi_i: \R^6 \to \R^6,\quad \phi_i(x) = \tanh (W_ix+b_i),\]where $W_i$ is an $6\times 6$ matrix and $b_i \in \R^6$. Furthermore, $\phi_{in}: \R^2 \to \R^2,\phi_1:\R^2\to\R^6$ and $\phi_{out} : \R^6 \to \R$ are defined by $\phi_{in}(x) = x+b_{in}, \phi_1(x) = \tanh(xw_1+b_1)$ and $\phi_{out}(x) = w_{out}^\top x+b_{out}$ with $w_{1} $is a $6\times 2$ matrix, $b_{1},w_{out}\in \R^6$, $b_{in} \in \R^2$ and $b_{out} \in \R$. Thus, in total, we have $153$ parameters.
+
+\subsubsection{Square shaped domain} The first numerical experiment involves a standard heat equation on the squared shaped domain $\Omega = (-\pi,\pi)^2$. Given the initial condition
+\[
+y_0(x_1,x_2) = \cos(x_1/2)\cos(x_2/2),
+\]
+we have an explicit solution to the heat equation~\eqref{eq:heat-eq-2D}:
+\begin{equation*}
+y(t,x_1,x_2)= e^{-t/2}y_0(x_1,x_2) = e^{-t/2}\cos(x_1/2)\cos(x_2/2)
+\end{equation*}
+We use this explicit solution as a reference point for the errors reported in the following.
+% Figure~\ref{fig:num_sol_visualisation} shows a visualisation of the numerical solution, given by the proposed numerical integrator, at times $t=0$, $t=0.5$ and $t=1$. Despite the evident complexity of the neural network architecture, the absolute error remains on the order of $10^{-5}$ or below.
+% \begin{figure}[h!]
+%     \centering
+
+%     \includegraphics[width=0.6\linewidth]{figures/numsol_vs_error_heat_lambda0_inicond_hs6_3e-5_alpha0.2_simpson_10_Eps_0.0001_N_16384.png}
+% \caption{Visualization of the solution of the same numerical simulation at $T = 0,0.5,1$. We utilized $N=2^{14}$ time-steps and regularization parameter $\varepsilon = 10^{-5}$.}\label{fig:num_sol_visualisation}
+% \end{figure}
+In Figure~\ref{fig:convergence}, we report convergence in the $L^2$-error for various choices of regularization $\epsilon$. The plot confirms the expected first-order convergence, with the attained accuracy ultimately governed by the choice of regularization parameter.
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth]{new figures/square_h_convergence.pdf}
+\caption{$L^2$ error for the heat equation on the square-shaped domain at the final time $T$. As expected, we obtain linear convergence with the final error dictated by the regularization parameter $\varepsilon$.}\label{fig:convergence}
+\end{figure}
+\subsubsection{L-shaped domain}
+We also tested the proposed method on a slightly more complex, L-shaped geometry. We consider the heat equation with initial condition
+\[
+y_0(x_1,x_2) = \sin(x_1)\sin(x_2), \quad (x_1,x_2) \in \Omega,
+\]
+where the L-shaped domain is defined as
+\[
+\Omega = (-\pi,\pi)^2\setminus [0,\pi)^2.
+\]
+The exact solution is given by
+\[
+y(t,x_1,x_2) = e^{-2t}\sin(x_1)\sin(x_2).
+\]
+The L-shaped domain is decomposed into three squares of side length $\pi$. We use Simpson quadrature rule with 19$\times$19 quadrature points on each square. We continue to use parametrization \eqref{eq:par_nn} in this setting.
+In Figure \ref{fig:l_convergence} we show the convergence plot for the heat equation.
+In Figure \ref{fig:L-shaped error comparison} we show the initial condition error and the error at time $T = 1$ for the computed solution on the L-shaped domain.
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth]{new figures/lshape_h_convergence.pdf}
+\caption{$L^2$ error for the heat equation on the L-shaped domain at the final time $T$. As expected, we obtain linear convergence with the final error dictated by the regularization parameter $\varepsilon$.}\label{fig:l_convergence}
+\end{figure}
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth]{figures/L_shape_error_comparison.png}
+\caption{Pointwise error on the L-shaped domain for the computed initial condition and computed solution at time $T=1$.}\label{fig:L-shaped error comparison}
+\end{figure}
+
+% Although our mathematical analysis did not allow us to formally show convergence of this variant in the general case, in this regular situation, the $L^2$ norm seems to be sufficient. Figure~\ref{fig:convergence-variant-L2} reports the time convergence of this variant in the $L^2$-error for various choices of $\epsilon$, as above. The convergence shown is almost identical to the previous case, except for minimal differences at very small time steps.
+
+% Figure~\ref{fig:convergence-variant-A1} shows that this integrator variant exhibits poor performance for small step sizes independent of regularization.
+\subsection{Schrödinger equation with homogeneous Dirichlet boundary conditions}
+As a second time-dependent boundary value problem of interest, we consider the Schrödinger equation formulated on a bounded domain, with homogeneous Dirichlet boundary conditions imposed on a square, namely we seek a solution of the initial value problem 
+\begin{align*}
+i \partial_t y&= -\Delta_x y, \quad \text{on}\quad \Omega,
+\\
+y &= 0\quad \text{on}\quad \Gamma. 
+\end{align*}
+As a neural network architecture, we use a standard fully connected $3$-layer network with a width of $10$ hidden neurons. Snapshots of the numerical approximation for $\varepsilon=10^{-3}$ and $N=800$ timesteps on the interval $(0,0.5)$ is shown in Figure~\ref{fig:schroedinger-image}.
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{new figures/final_grid92_rect_exterior_tot1_GN2_rec1_svd_qr_p10_cg4_ck8_tail12_rho0.05_T0.4_N640_eps0.0009765625.pdf}
+\label{fig:schroedinger-image}
+\end{figure}
+
+Time and $\varepsilon$- convergence plots are shown in Figures~\ref{fig:convergence-tau}--\ref{fig:convergence-eps-s}.
+% \begin{figure}
+% \centering
+% \includegraphics[width=0.8\linewidth]{new figures/convergence_box_q10_tau_notitle.pdf}
+% \label{fig:convergence-tau}
+% \end{figure}
+\begin{figure}
+\centering
+\includegraphics[width=0.7\linewidth]{new figures/convergence_grid92_T0.4_rho0.05_qr_tau_paper_N640.pdf}
+\label{fig:convergence-eps-s}
+\caption{Figure}
+\end{figure}
+% \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha0_simpson_10_0.1-0.0001.eps}
+%         \caption{Error vs. step size of the proposed scheme using only the $L^2(\Gamma)$-norm, namely \eqref{var:A3}. } 
+%         \label{fig:convergence-variant-L2}
+% \end{figure}
+
+% \begin{figure}[h!]
+%         \centering
+%         \includegraphics[width=0.8\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha1_trapezoid_19.eps}
+%         \caption{Varying figures} 
+%         \label{fig:convergence-variant-L2}
+% \end{figure}
+
+% \begin{figure}[htbp]
+% \begin{adjustbox}{center, max width=\paperwidth}
+	%     \centering
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha1_simpson.eps}
+		%     \end{subfigure}
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha0.2_simpson.eps}
+		%     \end{subfigure}
+	% \end{adjustbox}
+% \begin{adjustbox}{center, max width=\paperwidth}
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%          \includegraphics[width=\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha0.01_simpson.eps}
+		%      \end{subfigure}
+	%      \begin{subfigure}{.4\paperwidth}
+		%          \centering
+		%          \includegraphics[width=\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha0_simpson.eps}
+		%      \end{subfigure}
+	% \end{adjustbox}
+%      \caption{Error vs. step size of the implicit Euler based scheme, approximating solutions of the 2D heat equation with smooth initial conditions. Each figure compares regularization ($\epsilon$) for various weightings of the $H^1$ seminorm on the boundary($\alpha$). Quadrature: \textbf{Simpson}, $19^2$ evaluation points}
+%      \label{fig:heat_alphas_simpson}
+% \end{figure}
+
+% \begin{figure}[htbp]
+% \begin{adjustbox}{center, max width=\paperwidth}
+	%     \centering
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha1_trapezoid_19.eps}
+		%     \end{subfigure}
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha0.1_trapezoid_19.eps}
+		%     \end{subfigure}
+	% \end{adjustbox}
+% \begin{adjustbox}{center, max width=\paperwidth}
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha0.01_trapezoid_19.eps}
+		%     \end{subfigure}
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha0_trapezoid_19.eps}
+		%     \end{subfigure}
+	% \end{adjustbox}
+%     \caption{Error vs. step size of the implicit Euler based scheme, approximating solutions of the 2D heat equation with smooth initial conditions. Each figure compares regularization ($\epsilon$) for various weightings of the $H^1$ seminorm on the boundary($\alpha$). Quadrature: \textbf{Trapezoid}, $19^2$ evaluation points}
+%     \label{fig:heat_alphas_trapezoid}
+% \end{figure}
+
+
+
+% \begin{figure}[htbp]
+% \begin{adjustbox}{center, max width=\paperwidth}
+	%     \centering
+	%     \begin{subfigure}{.4\paperwidth}
+		
+		%     \end{subfigure}
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		
+		%     \end{subfigure}
+	% \end{adjustbox}
+% \begin{adjustbox}{center, max width=\paperwidth}
+	%     \begin{subfigure}{.4\paperwidth}
+		
+		%     \end{subfigure}
+	% \end{adjustbox}
+%     \caption{Error vs. step size of the implicit Euler based scheme, approximating solutions of the 2D heat equation with smooth initial conditions. Each figure compares regularization ($\epsilon$) for various weightings of the $H^1$ seminorm on the boundary. Quadrature: \textbf{Simpson}, $19^2$ evaluation points}
+%     \label{fig:heat_final_simpson}
+% \end{figure}
+
+
+% \begin{figure}[htbp]
+% \begin{adjustbox}{center, max width=\paperwidth}
+	%     \centering
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda1_inicond_hs6_3e-5_alpha0_simpson_10.eps}
+		%     \end{subfigure}
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda1_inicond_hs6_3e-5_alpha0.2_simpson_10.eps}
+		%     \end{subfigure}
+	% \end{adjustbox}
+% \begin{adjustbox}{center, max width=\paperwidth}
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda0.5_inicond_hs6_3e-5_alpha0_simpson_10.eps}
+		%     \end{subfigure}
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda0.5_inicond_hs6_3e-5_alpha0.2_simpson_10.eps}
+		%     \end{subfigure}
+	% \end{adjustbox}
+% \begin{adjustbox}{center, max width=\paperwidth}
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha0_simpson_10_0.1-0.0001.eps}
+		%     \end{subfigure}
+	%     \begin{subfigure}{.4\paperwidth}
+		%         \centering
+		%         \includegraphics[width=\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha0.2_simpson_10_0.1-0.0001.eps}
+		%     \end{subfigure}
+	% \end{adjustbox}
+%     \caption{Error vs. step size of the implicit Euler based scheme, approximating solutions of the 2D heat equation with smooth initial conditions. Each figure compares regularization ($\epsilon$) for various $u_0$ dampening factors ($\lambda$). Quadrature: \textbf{Simpson}, $19^2$ evaluation points}
+%     \label{fig:heat_alphas_trapezoid}
+% \end{figure}
+%\begin{figure}
+%    \centering
+%    \includegraphics[width=\linewidth]{figures/numsol_vs_error_heat_lambda0_inicond_hs6_3e-5_alpha0.2_simpson_10_Eps_0.0001_N_16384.eps}
+%    \caption{... $\alpha=0.2$, $N=2^{14}$, $\epsilon=0.0001$, Quadrature: Simpson, 10 nodes}
+%    \label{fig:placeholder}
+%\end{figure}
+
+
+% \begin{figure}
+%         \centering
+%         \includegraphics[width=0.8\linewidth]{figures/heat_lambda0_inicond_hs6_3e-5_alpha1_simpson_10_0.1-0.0001.eps}
+% \end{figure}
+
+
+
+%\begin{figure}
+%        \centering
+%        \includegraphics[width=\linewidth]{figures/numsolvis_heat_lambda0_inicond_hs6_3e-5_alpha0_simpson_10_Eps_0.0001_N_16384.eps}
+%        \caption{For Fun...}
+%\end{figure}
+
+
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+
+% \appendix
+% The trace operator, which ensures the well-definiteness of the restriction of elements in Sobolev spaces to lower-dimensional manifolds, is central to the study of PDEs, and certainly those involving boundary conditions. 
+% We include a simplification of~\cite[Theorem 2.6.8]{sauter-schwab-bem} as a reminder.
+% \begin{lemma}[Trace operator]
+
+% Let $\Omega$ be a bounded Lipschitz domain with boundary $\Gamma$. There exists a continuous, linear trace operator $\gamma:H^l(\Omega)\to H^{l-\frac{1}{2}}(\Omega)$ with 
+% \begin{equation*}
+	%     \gamma\varphi=\restr{\varphi}{\Gamma} \quad\quad \text{for all }\varphi \in C^0(\overline{\Omega})
+	% \end{equation*}
+% \end{lemma}
+% Hence, under certain conditions, we can restrict a function in a Sobolev space $H^l(\Omega)$ to the boundary of their domain. However, in the error analysis, we will be interested in the inverse of the trace operator, that is, an operator that extends a trace to a function of $H^l(\Omega)$. It turns out that such a right-inverse of the trace operator exists and is given by~\cite[Theorem 2.6.11]{sauter-schwab-bem} for $\frac{1}{2}<l<\frac{3}{2}$.
+% \begin{lemma}[Extension operator]\label{lem:extension-Lipschitz}
+% Let $\Omega$ be a bounded Lipschitz domain with boundary $\Gamma$. Then for $\frac{1}{2}<l<\frac{3}{2}$ there exists a linear, continuous extension operator $E:H^{l-\frac{1}{2}}(\Gamma)\to H^l(\Omega)$ with 
+% \begin{equation*}
+	%     (\gamma\circ E)(\varphi)=\varphi\quad\quad\text{for all } \varphi\in H^{l-\frac{1}{2}}(\Gamma)
+	% \end{equation*}
+% \end{lemma}
+
+% As mentioned above, this operator $E$ will be useful in a proof, notably due to the property 
+% \begin{equation*}
+%     \varphi-E(\gamma(\varphi)) \in D(A_0)\quad\quad \text{for }\varphi\in D(A).
+% \end{equation*}
+% When we consider higher-order operators and have a $k\in\N, k\geq2$ in the setting of Section~\ref{sec-setting}, we need a stronger version of the extension operator. We find the statement that we need as a special case of~\cite[Theorem \RomanCaps{1},8.8]{pde_wloka}. It is important to note that we need to assume higher domain regularity for the analogous result in higher-order Sobolev spaces.
+% \begin{lemma}\label{lem:extension-smooth-boundary}
+% Let $\Omega$ be a bounded $C^\ell$-domain. Then there exists a linear, continuous extension operator $E:H^{\ell-\frac{1}{2}}(\Gamma)\to H^\ell(\Omega)$ with 
+% \begin{equation*}
+	%     (\gamma\circ E)(\varphi)=\varphi\quad\quad\text{for all } \varphi\in H^{k-\frac{1}{2}}(\Gamma)
+	% \end{equation*}
+% \end{lemma}
+% A special case occurs, when the operator $A$ is associated with a stable stationary (typically elliptic) boundary value problem problem, as in the examples \emph{(i)--(ii)}, where we can use the boundary value problem
+% \begin{align}\label{eq:elliptic-ext}
+% \begin{aligned}
+	%     \Delta v &= 0, \quad \text{in}\quad \Omega,\\ 
+	% v &= f, \quad \text{on}\quad \Gamma.
+	% \end{aligned}
+% \end{align}
+% In that case, we can choose the extension operator  $E$ 
+% %$G:H^{1/2}(\Gamma)\rightarrow H^1(\Omega)$ 
+% as the solution operator of the weak formulation of this elliptic system. 
+
+
+
+% \JN{Todo: Working over the result, sketching (very briefly) the proof, and eliminating preliminaries that are unnecessary.}
+
+
+
+% We therefore encounter boundary defects in the magnitude of the overall defect $\mathcal O(\delta)$ at every time step away from the origin, which introduces errors of the order $\mathcal O(h^{-1} \delta)$ into global error bounds. Since we have little understanding on how the defect \eqref{var:A1}, or the defect of \eqref{eq-discrete-LS} compare in practice, we can still not categorically deny the use of this scheme. Numerically, however, we find that schemes based on this procedure are susceptible to small step sizes $h$, which is documented in the final section in Figure~\ref{fig:convergence-variant-A1}. 
+
+
+% To overcome this difficulty, one might scale the boundary term accordingly to correct for the issue sketched in \eqref{eq:boundary-error-variant}, which leads us to the second alternative 
+% \begin{equation}\atag \label{var:A2}
+% \norm{\frac{u_{n+1}-u_n}{h}-f(u_{n+1})}^2_{\Omega} +\frac{1}{h^2}\norm{\frac{u_{n+1}- u_{n}}{h}}^2_{\Gamma}+\varepsilon^2\norm{\frac{\theta_{n+1}-\theta_n}{h}}_Q^2\rightarrow \text{min.}
+% \end{equation}
+% \begin{figure}[h!]
+% \includegraphics[width=0.8\linewidth]{new figures/convergence_lambda1.0_alpha1.0_L_simpson_10_h-2.png}
+% \end{figure}
+% With this scaling, an additional power of $h$ appears on the right-hand side of \eqref{eq:boundary-error-variant}, which then leads comfortably to a global error bound of the order $\mathcal O (\delta)$ (albeit at the cost of possibly increasing that defect size, in particular for small step sizes $h$). In our simple experiments this is observed to be the case, with the method seriously deteriorating, which is documented in Figure~\ref{fig:convergence-variant-A2}. Again, we use a Gau\ss--Newton scheme to optimize the nonlinear optimization problem (as it is described in Section~\ref{sec-gn-iter} for our variant of choice).
+
+
+
+
+
+% \begin{proposition}\label{prop:difference-GN-Newton}
+% In the setting of Section~\ref{sec-setting} and under the following stepsize restriction
+% \begin{equation*}
+	% h\delta^k \leq c\varepsilon^2 \quad \text{for all } k
+	% \end{equation*}
+% the regularized Gauß-Newton iteration~\eqref{eq-gn-iteration} yields iterates $u_1^k = \Phi(\theta_1^k)$ \hl{that deviate tfrom the Newton iterates $y_1^{k+1}\in D(A_0)$} by:
+%  \begin{equation} \label{eq-domain-it-error}
+	% \norm{u_1^{k+1}-y_1^{k+1}}_{\Omega} \leq Ch(\delta^k+\rho\delta^{k-1}+\ldots +\rho^k\delta^0),
+	% \end{equation}
+% where the small factor denotes $\rho = hL_g$ with the Lipschitz constant $L_g$ of $g$. 
+% The constant $C$ depends on the operator $A$, the domain $\Omega$ and the extension $E$ through the bound of Assumption~\ref{assumpt:Om-Gam-A}. Combining this bound with the classical error bound \cite[Lemma~5.1]{rdpaosep} for the Newton iterate $y^k_1$ gives 
+%  \begin{align} \label{eq-domain-it-error-vsy1}
+	%  \begin{aligned}
+		% \norm{u_1^{k+1}-y_1}_{\Omega} &\leq Ch(\delta^k+\rho\delta^{k-1}+\ldots +\rho^k\delta^0)
+		% \\&+h^{k+1}L_g^{k+1}(\|u_0\|+h\|g(u_0)\|).
+		% \end{aligned}
+	% \end{align}
+% % as described in Section~\ref{sec-setting}, $C = \beta c + 2C_\Omega\tilde C$ and
+% \end{proposition}
+% \begin{proof}
+% We start similarly as in the previous lemma
+% \begin{equation*}
+	% h d^k_\Omega = (I-hA)\Phi'(\theta_0)\Delta\theta_1^k + u_1^k-u_0-hf(u_1^k), \quad\quad\norm{d^k_\Omega}_{\Omega} \leq \delta^k.
+	% \end{equation*}
+% % where we remind the reader that
+% % $$hr_1^k = u_1^k-u_0-hf(u_1^k).$$
+% Manipulating the definition of $d_\Omega^k$, and using $\Phi'(\theta_0)\Delta\theta_1^k = u_1^{k+1}-u_1^k-hw^k$ yields
+% \begin{align}\label{eq-main-pf-id-1}
+	% \begin{aligned}
+		% hd_\Omega^k &= (I-hA)(u_1^{k+1} - u_1^k-h w^k) 
+		% +u_1^k-u_0-hf(u_1^k)\\&= (I-hA)u_1^{k+1} - (I-hA)hw^k-u_0-hg(u_1^k).
+		% \end{aligned}
+	% \end{align}
+% Now, by the definition of the modified Newton method iterates $y_1^k$~\eqref{eq-mod-newt-method-def}, we \hl{have}
+% % \begin{equation*}
+	% % (I-hA)\Delta y_1^k + h\hat{r}^k=0
+	% % \end{equation*}
+% % with $h\hat{r}^k = y_1^k-y_0-hf(y_1^k)$, i.e.
+% \begin{equation}\label{eq:newton-y-rewritten}
+	%   (I-hA)y_1^{k+1}-u_0-hg(y_1^k)  
+	% =0.
+	% \end{equation}
+% We define $e^k=u_1^k-y_1^k$ and we get
+% \begin{align*}
+	% (I-hA)e^{k+1}=hd_\Omega^k+(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))
+	% \end{align*}
+% By \eqref{bound-inv-I-hA}, the left-hand side is uniquely solvable precisely on $D(A_0)$, which enforces homogeneous Dirichlet boundary conditions. We therefore correct the term by subtracting the extended boundary data on both sides, which gives (since $A_0$ and $A$ agree on $D(A_0)$) the identity
+% \begin{align*}
+	% (I-hA_0)(e^{k+1} -E(\gamma(e^{k+1}))) = \,&hd_\Omega^k +(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))\\& - (I-hA)E(\gamma(e^{k+1})).
+	% \end{align*}
+% Since $u^{k+1},y^{k+1} \in D(A)$, we have $e^{k+1} -E(\gamma(e^{k+1}))\in D(A_0)$, and hence we obtain, with \eqref{bound-inv-I-hA}, the estimate
+% \begin{align*}
+	% &\normdomain{e^{k+1}} \leq \normdomain{hd_\Omega^k +(I-hA)hw^k+h(g(u_1^k)-g(y_1^k))-(I-hA)E(\gamma(e^{k+1}))}
+	% +\normdomain{E(\gamma(e^{k+1}))}
+	% % \\&\leq \normdomain{hd_\Omega^k} +\normdomain{ (I-hA)hw^k}+\normdomain{ h(g(u_1^k)-g(y_1^k))}+\normdomain{ (I-hA)E(\gamma(e^{k+1}))}
+	% \\&\leq h\delta^k +2\beta h\delta +hL_g \normdomain{ e^k}+\normdomain{ (I-hA)E(\gamma(e^{k+1}))}.
+	% \end{align*}
+% To bound the final summand, we use the bounds on Assumption~\ref{assumpt:Om-Gam-A}, which gives
+% \begin{align*}
+	% \normdomain{(I-hA)E(\gamma(e^{k+1}))} &\leq 2 C_\Omega \norm{\gamma(u_1^{k+1}-y_1^{k+1})}_{\Gamma}=2C_\Omega \norm{u_1^{k+1}-u_0}_{\Gamma} \le  C h \delta ^k,
+	% \end{align*}
+% where $C$ denotes a generic constant, determined by Lemma~\ref{lemma-gn-iter-error-boundary}.
+% % where we used $y_1^k\in H_0^1(\Omega)$ (for $k\geq1$),~\eqref{eq-boundary-it-error} and the embedding $H^{1}(\Gamma)\xhookrightarrow{}H^{1/2}(\Gamma)$ (using that $\Omega$ is a Lipschitz domain)~\cite[Theorem 2.5.1]{sauter-schwab-bem}. Notice that $C_\Omega=C_EC_{H^{1/2}\leftarrow H^1(\Gamma)}$ only depends on the domain $\Omega$. Then:
+% Overall, we obtain 
+% \begin{align*}
+	% \normdomain{e^{k+1}}
+	% %  & \leq h\delta^k+(1+hC_A)\beta ch\delta^k+hL_g\normdomain{e^k}+\\
+	% %  &\quad\quad\quad+(2+hC_A)C_\Omega\tilde Ch\delta^k
+	% % \\
+	% & = Ch\delta^k+hL_g\normdomain{e^k},
+	% \end{align*}
+% which gives the stated result by induction.
+% % where we used $\norm{\cdot}_{\Omega} \leq \norm{\cdot}_{H^1(\Omega)}$,~\eqref{eq-domain-lin-defect} and~\eqref{eq-ext-trace-ek}. Also, we define $C = \beta c + 2C_\Omega\tilde C$ and $C_0=C_\Omega\max\{2,C_A\}$.
+% \end{proof}
+
+\end{document}

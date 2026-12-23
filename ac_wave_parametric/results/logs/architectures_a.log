@@ -1,0 +1,7 @@
+nodes 16280 320 outside r > 1.1: [0.016, 0.12, 0.17]
+mlp        n 915 t 0.4: fit 2.206 %, defect of d_t u [%] 4.30 3.94 3.92 3.92 | |eta| 1.5e+02, rank 896, max sv 18.8, zeros 0 %, 25 s
+mlp        n 915 t 0.8: fit 2.311 %, defect of d_t u [%] 7.94 7.38 7.33 7.33 | |eta| 2.2e+02, rank 911, max sv 16.2, zeros 0 %, 29 s
+mlp        n 915 t 1.2: fit 3.508 %, defect of d_t u [%] 12.23 11.69 11.67 11.67 | |eta| 2.3e+02, rank 911, max sv 13.1, zeros 0 %, 30 s
+gated      n 903 t 0.4: fit 2.518 %, defect of d_t u [%] 5.94 5.71 5.71 5.71 | |eta| 1.1e+02, rank 902, max sv 25.0, zeros 0 %, 51 s
+gated      n 903 t 0.8: fit 3.271 %, defect of d_t u [%] 10.72 10.52 10.51 10.51 | |eta| 1.5e+02, rank 902, max sv 21.0, zeros 0 %, 61 s
+gated      n 903 t 1.2: fit 3.917 %, defect of d_t u [%] 13.60 13.18 13.17 13.17 | |eta| 1.9e+02, rank 902, max sv 15.9, zeros 0 %, 70 s

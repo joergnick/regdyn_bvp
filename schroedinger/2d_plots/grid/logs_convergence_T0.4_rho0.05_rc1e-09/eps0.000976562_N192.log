@@ -1,0 +1,32 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+step 10, t = 0.0208, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 20, t = 0.0417, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 2.01 s per step
+step 30, t = 0.0625, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 2.16 s per step
+step 40, t = 0.0833, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 2.16 s per step
+step 50, t = 0.1042, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 2.18 s per step
+step 60, t = 0.1250, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 2.14 s per step
+step 70, t = 0.1458, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 2.08 s per step
+step 80, t = 0.1667, GN ratio 2.6e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 90, t = 0.1875, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 100, t = 0.2083, GN ratio 3.7e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 110, t = 0.2292, GN ratio 4.0e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 120, t = 0.2500, GN ratio 4.0e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 130, t = 0.2708, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 140, t = 0.2917, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 150, t = 0.3125, GN ratio 6.0e-01, discarded updates 0/2 (total 0), 2.01 s per step
+step 160, t = 0.3333, GN ratio 2.7e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 170, t = 0.3542, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 2.01 s per step
+step 180, t = 0.3750, GN ratio 7.5e-01, discarded updates 0/2 (total 0), 2.01 s per step
+step 190, t = 0.3958, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 2.00 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 8.082e-04 | 2.7e-05                       | 1.75e-10
+0.10 | 1.727e-03 | 1.0e-04                       | 1.94e-09
+0.15 | 2.310e-03 | 2.3e-04                       | 2.26e-08
+0.20 | 4.361e-03 | 4.2e-04                       | 1.28e-06
+0.25 | 1.755e-02 | 6.4e-04                       | 6.88e-04
+0.30 | 4.460e-02 | 9.0e-04                       | 4.02e-03
+0.35 | 7.967e-02 | 1.2e-03                       | 2.90e-02
+0.40 | 1.179e-01 | 1.7e-03                       | 1.49e-01
+integration: 389.2 s
+mass outside the error grid: 7.8e-16 2.4e-15 7.7e-15 0.0e+00 3.3e-16 1.4e-14 8.7e-10 1.5e-08 2.3e-07

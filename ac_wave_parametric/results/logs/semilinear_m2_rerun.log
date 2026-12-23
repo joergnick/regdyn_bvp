@@ -1,0 +1,29 @@
+  step 20/200, 167 s, GN 10 (1 rejected), defect 2.47e-02, on other nodes 2.56e-02
+  step 40/200, 343 s, GN 5 (7 rejected), defect 2.95e-02, on other nodes 3.39e-02
+  step 60/200, 643 s, GN 4 (21 rejected), defect 4.34e-02, on other nodes 5.03e-02
+  step 80/200, 839 s, GN 5 (3 rejected), defect 5.68e-02, on other nodes 6.70e-02
+  Cholesky failed after 6 accepted updates, mu 4.0e-09, defect 5.86e-02: iterate kept
+  Cholesky failed after 8 accepted updates, mu 4.0e-09, defect 6.10e-02: iterate kept
+  Cholesky failed after 5 accepted updates, mu 4.0e-08, defect 7.04e-02: iterate kept
+  Cholesky failed after 8 accepted updates, mu 4.0e-09, defect 9.24e-02: iterate kept
+  step 100/200, 1035 s, GN 4 (5 rejected), defect 9.61e-02, on other nodes 1.08e-01
+  Cholesky failed after 5 accepted updates, mu 4.0e-09, defect 1.38e-01: iterate kept
+  step 120/200, 1219 s, GN 4 (5 rejected), defect 1.40e-01, on other nodes 1.60e-01
+  Cholesky failed after 5 accepted updates, mu 4.0e-09, defect 1.50e-01: iterate kept
+  Cholesky failed after 5 accepted updates, mu 4.0e-08, defect 1.50e-01: iterate kept
+  Cholesky failed after 4 accepted updates, mu 4.0e-09, defect 1.49e-01: iterate kept
+  Cholesky failed after 4 accepted updates, mu 4.0e-09, defect 1.46e-01: iterate kept
+  step 140/200, 1409 s, GN 3 (2 rejected), defect 1.47e-01, on other nodes 1.70e-01
+  Cholesky failed after 8 accepted updates, mu 4.0e-08, defect 1.45e-01: iterate kept
+  Cholesky failed after 5 accepted updates, mu 4.0e-09, defect 1.51e-01: iterate kept
+  Cholesky failed after 4 accepted updates, mu 4.0e-09, defect 1.55e-01: iterate kept
+  Cholesky failed after 4 accepted updates, mu 4.0e-09, defect 1.61e-01: iterate kept
+  step 160/200, 1637 s, GN 3 (21 rejected), defect 1.61e-01, on other nodes 1.87e-01
+  Cholesky failed after 4 accepted updates, mu 4.0e-08, defect 1.60e-01: iterate kept
+  Cholesky failed after 3 accepted updates, mu 4.0e-08, defect 1.63e-01: iterate kept
+  Cholesky failed after 5 accepted updates, mu 4.0e-09, defect 1.68e-01: iterate kept
+  step 180/200, 1829 s, GN 5 (21 rejected), defect 1.68e-01, on other nodes 1.95e-01
+  step 200/200, 2029 s, GN 5 (3 rejected), defect 1.70e-01, on other nodes 2.02e-01
+{"m": 2, "a_max": 0.2, "sigma": 0.15, "compact": true, "chi_width": 0.15, "T": 1.0, "frames": 5, "width": 32, "fit_iterations": 70, "modulated": true, "vertices": 4, "gauss_steps": 10, "max_refresh": 2, "persist": true, "N": 200, "eps": 1e-06, "alpha": 0} 
+  3619 parameters, fit 1.9e-03, 2029 s, GN 6.0, rejected 7.4 | error rms 0.70 2.01 2.95 5.09 6.75 | worst 0.85 2.73 5.37 8.87 12.24 | time step 0.10 0.25 0.44 0.62 0.82 | effect of a 32.06 49.19 62.18 66.17 70.81
+rerun finished

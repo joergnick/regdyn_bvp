@@ -1,0 +1,20 @@
+36 of 36 runs to do
+[2/36] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 30, "eps": 0.001, "refresh": 40, "gauss_steps": 40, "max_rejections": 40}
+  step 5/30, 114 s, defect on other nodes 6.55e-03, GN 5.6, rejected 0.0
+  step 10/30, 281 s, defect on other nodes 5.00e-02, GN 8.4, rejected 0.0
+  step 15/30, 514 s, defect on other nodes 7.37e-02, GN 11.6, rejected 2.0
+  step 20/30, 687 s, defect on other nodes 7.19e-02, GN 8.4, rejected 0.0
+  step 25/30, 844 s, defect on other nodes 3.83e-02, GN 6.6, rejected 0.0
+  step 30/30, 986 s, defect on other nodes 3.38e-02, GN 6.8, rejected 0.0
+{"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 30, "eps": 0.001, "refresh": 40, "gauss_steps": 40, "max_rejections": 40} fit 1.2e-05, 986 s | error 11.68 23.22 34.34 44.79 54.36 63.14 | network part 0.14 2.19 4.00 6.18 8.09 10.17 | from the boundary values 0.03 1.23 3.62 5.81 7.78 9.92 | trace at T: L2 1.27e-02, H1/2 1.10e-01, H1 1.08e+00 | defect interior 1.83e-01 boundary 8.25e-02
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_runs/n3363_L2_N30_eps0.001_fullGN.png
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/corner_convergence_full.png
+[6/36] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 60, "eps": 0.001, "refresh": 40, "gauss_steps": 40, "max_rejections": 40}
+  step 10/60, 194 s, defect on other nodes 7.33e-03, GN 4.1, rejected 0.0
+  step 20/60, 414 s, defect on other nodes 9.56e-02, GN 4.4, rejected 0.0
+  step 30/60, 644 s, defect on other nodes 9.31e-02, GN 5.6, rejected 0.0
+  step 40/60, 844 s, defect on other nodes 6.80e-02, GN 4.3, rejected 0.0
+  step 50/60, 1048 s, defect on other nodes 5.01e-02, GN 4.0, rejected 0.0
+20 of 20 runs to do
+[2/20] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 30, "eps": 0.0001, "refresh": 40, "gauss_steps": 40, "max_rejections": 40}
+  continued after step 25/30

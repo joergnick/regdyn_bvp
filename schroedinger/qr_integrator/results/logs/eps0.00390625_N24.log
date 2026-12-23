@@ -1,0 +1,30 @@
+QR step: _qr_p10_cg4_ck8_tail12, results /Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/qr_integrator/results/results_qr_p10_cg4_ck8_tail12_rho0.05_T0.4.jsonl
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+  [qr] step 10: 16200 nodes, 162 cells, 17.9 s per step
+step 10, t = 0.1667, GN ratio 1.2e+00, discarded updates 0/2 (total 0), 18.16 s per step
+  [qr] quadrature tree beyond 2e+06 nodes: update discarded
+step 19, t = 0.3167: packets [1, 10, 12, 16, 18, 24, 26, 33, 34, 37, 38, 41, 42, 44, 45, 47, 50, 51, 52, 70, 71, 73, 74, 75, 80, 82, 84, 86, 87, 90, 91] thrown away (outside the FD box, ||u_j|| < 1e-06 on it), 61 active
+step 19, t = 0.3167, GN ratio 0.0e+00, discarded updates 1/2 (total 1), 49.35 s per step
+  [qr] quadrature tree beyond 2e+06 nodes: update discarded
+  [qr] quadrature tree beyond 2e+06 nodes: update discarded
+  [qr] step 20: -1 nodes, -1 cells, 72.5 s per step
+step 20, t = 0.3333, GN ratio nan, discarded updates 2/2 (total 3), 46.83 s per step
+  [qr] quadrature tree beyond 2e+06 nodes: update discarded
+  [qr] quadrature tree beyond 2e+06 nodes: update discarded
+step 21, t = 0.3500, GN ratio nan, discarded updates 2/2 (total 5), 44.55 s per step
+  [qr] quadrature tree beyond 2e+06 nodes: update discarded
+  [qr] quadrature tree beyond 2e+06 nodes: update discarded
+step 22, t = 0.3667, GN ratio nan, discarded updates 2/2 (total 7), 42.51 s per step
+stopped at step 22, t = 0.3667: 3 steps without a finite update
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 1.517e-01 | 2.7e-05                       | 5.18e-09
+0.10 | 4.153e-01 | 1.0e-04                       | 4.03e-08
+0.15 | 7.187e-01 | 2.3e-04                       | 7.69e-08
+0.20 | 1.042e+00 | 4.2e-04                       | 3.41e-06
+0.25 | 1.801e+00 | 6.4e-04                       | 1.02e-03
+0.30 | 2.582e+01 | 9.0e-04                       | 4.16e+01
+0.35 | 1.732e+13 | 1.2e-03                       | -3.11e+39
+0.40 | nan | 1.7e-03                       | nan
+integration: 908.5 s
+mass outside the error grid: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 1.8e-01 nan nan

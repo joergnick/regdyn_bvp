@@ -1,0 +1,16 @@
+slit, fast step, Gamma: 1 L2 + 0 H1 seminorm (wall ends: 0); results /Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/schroedinger/boundary_norm/results/results_slit_galpha0_rho0.05_T0.4.jsonl
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+  [fast] step 10: 14200 nodes, 142 cells, 2.60 s per step
+step 10, t = 0.2500, GN ratio 4.1e-01, discarded updates 0/2 (total 0), 2.59 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 1.592e-01 | 2.7e-05                       | 1.23e-08
+0.10 | 4.185e-01 | 1.0e-04                       | 4.52e-08
+0.15 | 5.477e-01 | 2.3e-04                       | 9.76e-08
+0.20 | 6.172e-01 | 4.2e-04                       | 2.00e-07
+0.25 | 6.735e-01 | 6.4e-04                       | 3.00e-06
+0.30 | 7.245e-01 | 9.0e-04                       | 3.03e-05
+0.35 | 7.689e-01 | 1.2e-03                       | 1.94e-04
+0.40 | 8.007e-01 | 1.7e-03                       | 7.64e-04
+integration: 40.3 s
+mass outside the error grid: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00

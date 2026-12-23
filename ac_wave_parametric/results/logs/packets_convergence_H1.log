@@ -1,0 +1,14 @@
+  step 5, 11 s, defect 5.74e-02, on other nodes 5.63e-02, GN 5.0, rejected 1.6, smallest width 2.9e-02
+  step 10, 25 s, defect 2.39e-01, on other nodes 2.41e-01, GN 5.0, rejected 6.0, smallest width 1.1e-02
+  step 15, 38 s, defect 4.29e-01, on other nodes 4.33e-01, GN 5.0, rejected 3.4, smallest width 8.1e-03
+  step 20, 50 s, defect 8.88e-01, on other nodes 8.96e-01, GN 5.0, rejected 3.6, smallest width 7.9e-03
+  step 25, 63 s, defect 7.83e-01, on other nodes 7.95e-01, GN 5.0, rejected 3.8, smallest width 7.5e-03
+  step 30, 77 s, defect 3.93e-01, on other nodes 4.07e-01, GN 5.0, rejected 3.8, smallest width 7.6e-03
+RESULT {"w": 0.07, "h": 0.14, "across": 0.25, "N": 30, "eps": 0.0001, "alpha": 1} 1254 parameters, 80 s | without time step % 1.67 4.43 9.40 20.93 33.93 34.83 | total 8.83 18.11 28.86 40.96 54.23 59.81
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/packets_convergence.png
+  step 10, 28 s, defect 5.44e-03, on other nodes 5.51e-03, GN 5.0, rejected 1.9, smallest width 3.1e-02
+  step 20, 54 s, defect 1.89e-01, on other nodes 1.90e-01, GN 4.9, rejected 7.5, smallest width 9.6e-03
+  step 30, 74 s, defect 4.43e-01, on other nodes 4.49e-01, GN 5.0, rejected 5.0, smallest width 7.3e-03
+  step 40, 102 s, defect 7.59e-01, on other nodes 7.68e-01, GN 5.0, rejected 3.2, smallest width 6.9e-03
+  step 50, 129 s, defect 4.58e-01, on other nodes 4.66e-01, GN 5.0, rejected 4.1, smallest width 6.0e-03
+  step 60, 158 s, defect 2.62e-01, on other nodes 2.72e-01, GN 5.0, rejected 4.4, smallest width 6.0e-03

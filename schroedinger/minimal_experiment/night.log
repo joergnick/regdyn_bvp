@@ -1,0 +1,20 @@
+23:10 start
+23:14 done wall wall_d0.5_fit_initial_slit_t00.8_deg1_lm_clipinfcoef_kband1.14777 N 1920 eps 0.001: diverged at step 805 (t = 1.303)
+23:16 done slit d0.5_fit_initial_slit_t00.8_deg1_lm_clipinfcoef_kband1.14777 N 1920 eps 0.001: 
+23:16 prune slit:     norms = np.array([np.asarray(packet_norms(jnp.array(np.asarray(f)[:g.N_PARAMS]))) for f in frames])  # (frames, K)
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+23:16 done slit For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these. N 1920 eps 0.001: 
+23:16 prune wall:     norms = np.array([np.asarray(packet_norms(jnp.array(np.asarray(f)[:g.N_PARAMS]))) for f in frames])  # (frames, K)
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+23:16 done wall For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these. N 1920 eps 0.001: 
+23:16 sweep slit
+23:17 sweep wall
+23:19 old: delta 0.5 sweep
+23:21 C: sweep slit (GN2, frozen Jacobian)
+01:31 C: sweep slit done
+01:31 C: sweep wall (GN2, frozen Jacobian)
+01:44 old: delta 0.1 degree 1 sweep
+03:00 old: delta 0.1 degree 2 sweep (extra, 2 jobs)
+03:24 C: sweep wall done
+04:07 old: delta 0.1 degree 2 sweep
+05:11 all done

@@ -1,0 +1,42 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.50e-05
+step 10, t = 0.0500, GN ratio 4.3e-01, discarded updates 0/2 (total 0), 4.72 s per step
+step 20, t = 0.1000, GN ratio 6.8e-01, discarded updates 0/2 (total 0), 4.99 s per step
+step 30, t = 0.1500, GN ratio 6.7e-01, discarded updates 0/2 (total 0), 4.81 s per step
+step 40, t = 0.2000, GN ratio 6.2e-01, discarded updates 0/2 (total 0), 4.82 s per step
+step 50, t = 0.2500, GN ratio 5.8e-01, discarded updates 0/2 (total 0), 4.90 s per step
+step 60, t = 0.3000, GN ratio 4.8e+00, discarded updates 0/2 (total 0), 4.89 s per step
+step 61, t = 0.3050, GN ratio 0.0e+00, discarded updates 1/2 (total 1), 4.92 s per step
+step 62, t = 0.3100, GN ratio nan, discarded updates 2/2 (total 3), 4.93 s per step
+step 63, t = 0.3150, GN ratio nan, discarded updates 2/2 (total 5), 4.93 s per step
+step 64, t = 0.3200, GN ratio nan, discarded updates 2/2 (total 7), 4.92 s per step
+step 65, t = 0.3250, GN ratio nan, discarded updates 2/2 (total 9), 4.92 s per step
+step 66, t = 0.3300, GN ratio nan, discarded updates 2/2 (total 11), 4.94 s per step
+step 67, t = 0.3350, GN ratio nan, discarded updates 2/2 (total 13), 4.96 s per step
+step 68, t = 0.3400, GN ratio nan, discarded updates 2/2 (total 15), 4.97 s per step
+step 69, t = 0.3450, GN ratio nan, discarded updates 2/2 (total 17), 4.97 s per step
+step 70, t = 0.3500, GN ratio nan, discarded updates 2/2 (total 19), 4.97 s per step
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/schroedinger_2d_smooth_slit.py:338: RuntimeWarning: overflow encountered in square
+  out.append((float(np.sqrt(np.sum(np.abs(u - reference) ** 2)) * 2 * h), estimate))
+/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+step 71, t = 0.3550, GN ratio nan, discarded updates 2/2 (total 21), 4.98 s per step
+step 72, t = 0.3600, GN ratio nan, discarded updates 2/2 (total 23), 4.98 s per step
+step 73, t = 0.3650, GN ratio nan, discarded updates 2/2 (total 25), 4.98 s per step
+step 74, t = 0.3700, GN ratio nan, discarded updates 2/2 (total 27), 4.99 s per step
+step 75, t = 0.3750, GN ratio nan, discarded updates 2/2 (total 29), 4.98 s per step
+step 76, t = 0.3800, GN ratio nan, discarded updates 2/2 (total 31), 4.97 s per step
+step 77, t = 0.3850, GN ratio nan, discarded updates 2/2 (total 33), 4.95 s per step
+step 78, t = 0.3900, GN ratio nan, discarded updates 2/2 (total 35), 4.93 s per step
+step 79, t = 0.3950, GN ratio nan, discarded updates 2/2 (total 37), 4.94 s per step
+step 80, t = 0.4000, GN ratio nan, discarded updates 2/2 (total 39), 4.93 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.499e-05 | 0.0e+00                       | 7.14e-25
+0.05 | 6.756e-02 | 2.7e-05                       | 1.08e-10
+0.10 | 8.026e-02 | 1.0e-04                       | 7.41e-10
+0.15 | 8.384e-02 | 2.3e-04                       | 2.21e-09
+0.20 | 9.014e-02 | 4.2e-04                       | 3.12e-06
+0.25 | 1.007e-01 | 6.4e-04                       | 5.20e-04
+0.30 | 1.406e+02 | 9.0e-04                       | 2.44e+02
+0.35 | inf | 1.2e-03                       | nan
+0.40 | inf | 1.7e-03                       | nan
+integration: 401.8 s

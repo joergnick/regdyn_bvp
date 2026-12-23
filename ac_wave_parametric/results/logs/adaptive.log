@@ -1,0 +1,48 @@
+  step 24/240, 6 s, GN 6 (0 rejected), defect 1.47e-02, on other nodes 2.05e-02, 266 parameters evolve
+  step 48/240, 12 s, GN 6 (0 rejected), defect 2.63e-02, on other nodes 3.08e-02, 531 parameters evolve
+  step 72/240, 18 s, GN 25 (7 rejected), defect 3.09e-02, on other nodes 3.71e-02, 844 parameters evolve
+  step 96/240, 25 s, GN 6 (0 rejected), defect 3.14e-02, on other nodes 3.62e-02, 1063 parameters evolve
+  step 120/240, 36 s, GN 9 (0 rejected), defect 3.00e-02, on other nodes 3.56e-02, 1687 parameters evolve
+  step 144/240, 53 s, GN 7 (0 rejected), defect 3.02e-02, on other nodes 3.56e-02, 2126 parameters evolve
+  step 168/240, 75 s, GN 10 (0 rejected), defect 3.27e-02, on other nodes 3.62e-02, 2678 parameters evolve
+  step 192/240, 108 s, GN 15 (14 rejected), defect 3.30e-02, on other nodes 3.71e-02, 3374 parameters evolve
+  step 216/240, 151 s, GN 8 (0 rejected), defect 3.36e-02, on other nodes 3.85e-02, 3374 parameters evolve
+  step 240/240, 227 s, GN 9 (0 rejected), defect 3.32e-02, on other nodes 3.71e-02, 4251 parameters evolve
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 60, "T": 1.5, "frames": 3, "width": 36, "N": 240, "eps": 0.0001, "alpha": 0, "a_max": 0.33, "beta": 1.0, "n_interior": 9600, "n_boundary": 4800, "defect_tol": 0.04}
+  => n = 4251, fit 1.5e-04, error 1.51e-04 1.72e-02 2.58e-02 3.18e-02 (projection 2.88e-02), defect max 3.73e-02 mean 2.82e-02, GN 8.2, rejected 134, 227 s
+  step 24/240, 5 s, GN 27 (3 rejected), defect 1.16e-02, on other nodes 1.56e-02, 422 parameters evolve
+  step 48/240, 10 s, GN 7 (0 rejected), defect 1.58e-02, on other nodes 1.77e-02, 669 parameters evolve
+  step 72/240, 18 s, GN 10 (0 rejected), defect 1.46e-02, on other nodes 1.67e-02, 1339 parameters evolve
+  step 96/240, 26 s, GN 7 (0 rejected), defect 1.39e-02, on other nodes 1.65e-02, 1339 parameters evolve
+  step 120/240, 38 s, GN 7 (0 rejected), defect 1.53e-02, on other nodes 1.78e-02, 1687 parameters evolve
+  step 144/240, 55 s, GN 7 (0 rejected), defect 1.52e-02, on other nodes 1.80e-02, 2126 parameters evolve
+  step 168/240, 90 s, GN 14 (0 rejected), defect 1.66e-02, on other nodes 1.84e-02, 3374 parameters evolve
+  step 192/240, 133 s, GN 8 (0 rejected), defect 1.61e-02, on other nodes 1.88e-02, 3374 parameters evolve
+  step 216/240, 213 s, GN 9 (0 rejected), defect 1.73e-02, on other nodes 1.97e-02, 4251 parameters evolve
+  step 240/240, 292 s, GN 9 (0 rejected), defect 1.98e-02, on other nodes 2.33e-02, 4251 parameters evolve
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 60, "T": 1.5, "frames": 3, "width": 36, "N": 240, "eps": 0.0001, "alpha": 0, "a_max": 0.33, "beta": 1.0, "n_interior": 9600, "n_boundary": 4800, "defect_tol": 0.02}
+  => n = 4251, fit 1.5e-04, error 1.51e-04 9.35e-03 1.45e-02 1.91e-02 (projection 1.42e-02), defect max 1.98e-02 mean 1.47e-02, GN 9.2, rejected 72, 292 s
+  step 24/240, 6 s, GN 7 (0 rejected), defect 6.72e-03, on other nodes 9.09e-03, 422 parameters evolve
+  step 48/240, 17 s, GN 9 (0 rejected), defect 6.86e-03, on other nodes 7.31e-03, 1063 parameters evolve
+  step 72/240, 27 s, GN 9 (0 rejected), defect 7.79e-03, on other nodes 8.92e-03, 1339 parameters evolve
+  step 96/240, 50 s, GN 9 (0 rejected), defect 7.71e-03, on other nodes 9.09e-03, 2126 parameters evolve
+  step 120/240, 76 s, GN 9 (0 rejected), defect 7.82e-03, on other nodes 8.95e-03, 2678 parameters evolve
+  step 144/240, 117 s, GN 10 (0 rejected), defect 8.70e-03, on other nodes 9.50e-03, 3374 parameters evolve
+  step 168/240, 213 s, GN 10 (0 rejected), defect 9.05e-03, on other nodes 9.89e-03, 4251 parameters evolve
+  step 192/240, 289 s, GN 9 (0 rejected), defect 1.04e-02, on other nodes 1.20e-02, 4251 parameters evolve
+  step 216/240, 366 s, GN 10 (0 rejected), defect 1.18e-02, on other nodes 1.37e-02, 4251 parameters evolve
+  step 240/240, 440 s, GN 10 (0 rejected), defect 1.44e-02, on other nodes 1.67e-02, 4251 parameters evolve
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 60, "T": 1.5, "frames": 3, "width": 36, "N": 240, "eps": 0.0001, "alpha": 0, "a_max": 0.33, "beta": 1.0, "n_interior": 9600, "n_boundary": 4800, "defect_tol": 0.01}
+  => n = 4251, fit 1.5e-04, error 1.51e-04 6.24e-03 1.03e-02 1.48e-02 (projection 7.94e-03), defect max 1.44e-02 mean 8.62e-03, GN 9.5, rejected 156, 440 s
+  step 24/240, 22 s, GN 9 (0 rejected), defect 1.76e-03, on other nodes 2.02e-03, 1687 parameters evolve
+  step 48/240, 34 s, GN 9 (0 rejected), defect 3.13e-03, on other nodes 3.29e-03, 2126 parameters evolve
+  step 72/240, 49 s, GN 9 (0 rejected), defect 3.81e-03, on other nodes 4.17e-03, 2126 parameters evolve
+  step 96/240, 70 s, GN 10 (0 rejected), defect 4.67e-03, on other nodes 5.02e-03, 2678 parameters evolve
+  step 120/240, 94 s, GN 8 (0 rejected), defect 5.28e-03, on other nodes 6.06e-03, 2678 parameters evolve
+  step 144/240, 127 s, GN 28 (4 rejected), defect 6.57e-03, on other nodes 7.36e-03, 3374 parameters evolve
+  step 168/240, 172 s, GN 9 (0 rejected), defect 7.67e-03, on other nodes 8.78e-03, 3374 parameters evolve
+  step 192/240, 217 s, GN 8 (0 rejected), defect 8.64e-03, on other nodes 1.06e-02, 3374 parameters evolve
+  step 216/240, 282 s, GN 9 (0 rejected), defect 1.10e-02, on other nodes 1.23e-02, 4251 parameters evolve
+  step 240/240, 2443 s, GN 9 (0 rejected), defect 1.17e-02, on other nodes 1.39e-02, 4251 parameters evolve
+{"problem": "horseshoe", "m": 1, "bump": 0.16666666666666666, "chi_width": 0.15, "activation": "sin", "scale_x": 4.0, "fit_iterations": 60, "T": 1.5, "frames": 3, "width": 36, "N": 240, "eps": 0.0001, "alpha": 0, "a_max": 0.33, "beta": 1.0, "n_interior": 9600, "n_boundary": 4800, "defect_tol": 0.02, "tol_power": 2}
+  => n = 4251, fit 1.5e-04, error 1.51e-04 4.43e-03 8.82e-03 1.34e-02 (projection 5.18e-03), defect max 1.17e-02 mean 5.83e-03, GN 9.3, rejected 27, 2443 s

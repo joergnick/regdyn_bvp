@@ -1,0 +1,5 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.11e-05
+step 10, t = 0.0125, GN ratio 1.4e-01, discarded updates 0/2 (total 0), 9.03 s per step
+step 20, t = 0.0250, GN ratio 1.2e-01, discarded updates 0/2 (total 0), 9.31 s per step
+step 30, t = 0.0375, GN ratio 1.6e-01, discarded updates 0/2 (total 0), 9.53 s per step
+step 40, t = 0.0500, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 9.66 s per step

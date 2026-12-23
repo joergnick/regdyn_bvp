@@ -1,0 +1,28 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+step 10, t = 0.0250, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.92 s per step
+step 20, t = 0.0500, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 1.84 s per step
+step 30, t = 0.0750, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 1.87 s per step
+step 40, t = 0.1000, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 1.90 s per step
+step 50, t = 0.1250, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 1.93 s per step
+step 60, t = 0.1500, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 1.96 s per step
+step 70, t = 0.1750, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 80, t = 0.2000, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 90, t = 0.2250, GN ratio 2.4e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 100, t = 0.2500, GN ratio 3.0e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 110, t = 0.2750, GN ratio 3.1e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 120, t = 0.3000, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 130, t = 0.3250, GN ratio 3.7e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 140, t = 0.3500, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 150, t = 0.3750, GN ratio 4.0e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 160, t = 0.4000, GN ratio 3.6e-01, discarded updates 0/2 (total 0), 2.00 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 6.221e-03 | 2.7e-05                       | 8.55e-09
+0.10 | 1.398e-02 | 1.0e-04                       | 7.83e-08
+0.15 | 2.268e-02 | 2.3e-04                       | 8.62e-08
+0.20 | 3.055e-02 | 4.2e-04                       | 3.40e-06
+0.25 | 4.592e-02 | 6.4e-04                       | 1.54e-04
+0.30 | 9.306e-02 | 9.0e-04                       | 3.80e-03
+0.35 | 1.673e-01 | 1.2e-03                       | 1.52e-02
+0.40 | 2.277e-01 | 1.7e-03                       | 1.60e-01
+integration: 322.9 s

@@ -1,0 +1,73 @@
+21:29:31 started eps 0.01, N 80
+21:29:31 started eps 0.005, N 80
+plot failed: [Errno 2] No such file or directory: '/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/2d_plots/grid/results_slit_gauss_grid_T0.4_rho0.1.jsonl'
+21:37:28 started eps 0.0025, N 80
+21:37:28 started eps 0.00125, N 80
+21:37:28 finished eps 0.01, N 80 (exit 0)
+21:37:30 finished eps 0.005, N 80 (exit 0)
+21:45:12 started eps 0.000625, N 80
+21:45:12 started eps 0.0003125, N 80
+21:45:12 finished eps 0.0025, N 80 (exit 0)
+21:45:13 finished eps 0.00125, N 80 (exit 0)
+21:45:28 started eps 0.01, N 160
+21:53:36 started eps 0.005, N 160
+21:53:36 started eps 0.0025, N 160
+21:53:36 finished eps 0.000625, N 80 (exit 0)
+21:53:37 finished eps 0.0003125, N 80 (exit 0)
+21:59:19 started eps 0.00125, N 160
+21:59:19 finished eps 0.01, N 160 (exit 0)
+22:00:07 started eps 0.000625, N 160
+22:07:21 started eps 0.0003125, N 160
+22:07:21 started eps 0.01, N 320
+22:07:21 finished eps 0.005, N 160 (exit 0)
+22:07:22 finished eps 0.0025, N 160 (exit 0)
+22:13:19 started eps 0.005, N 320
+22:13:19 finished eps 0.00125, N 160 (exit 0)
+22:14:27 started eps 0.0025, N 320
+22:14:27 finished eps 0.000625, N 160 (exit 0)
+22:23:18 started eps 0.00125, N 320
+22:23:18 finished eps 0.0003125, N 160 (exit 0)
+22:37:05 started eps 0.000625, N 320
+22:37:05 finished eps 0.01, N 320 (exit 0)
+22:43:14 started eps 0.0003125, N 320
+22:43:14 started eps 0.01, N 640
+22:43:14 started eps 0.005, N 640
+22:43:14 finished eps 0.005, N 320 (exit 0)
+22:44:22 finished eps 0.0025, N 320 (exit 0)
+22:55:08 finished eps 0.00125, N 320 (exit 0)
+23:08:02 started eps 0.0025, N 640
+23:08:03 finished eps 0.000625, N 320 (exit 0)
+23:13:51 started eps 0.00125, N 640
+23:13:51 finished eps 0.0003125, N 320 (exit 0)
+23:39:38 started eps 0.000625, N 640
+23:39:38 finished eps 0.005, N 640 (exit 0)
+23:39:50 started eps 0.0003125, N 640
+23:39:50 finished eps 0.01, N 640 (exit 0)
+00:01:50 started eps 0.01, N 1280
+00:01:50 finished eps 0.0025, N 640 (exit 0)
+00:07:56 started eps 0.005, N 1280
+00:07:56 finished eps 0.00125, N 640 (exit 0)
+00:33:53 started eps 0.0025, N 1280
+00:33:53 finished eps 0.000625, N 640 (exit 0)
+00:33:59 started eps 0.00125, N 1280
+00:33:59 finished eps 0.0003125, N 640 (exit 0)
+01:41:39 started eps 0.000625, N 1280
+01:41:39 started eps 0.0003125, N 1280
+01:41:39 finished eps 0.01, N 1280 (exit 0)
+01:48:03 finished eps 0.005, N 1280 (exit 0)
+02:09:23 started eps 0.01, N 2560
+02:09:23 finished eps 0.0025, N 1280 (exit 0)
+02:09:28 started eps 0.005, N 2560
+02:09:28 finished eps 0.00125, N 1280 (exit 0)
+02:57:12 started eps 0.0025, N 2560
+02:57:13 started eps 0.00125, N 2560
+02:57:13 started eps 0.000625, N 2560
+02:57:13 started eps 0.0003125, N 2560
+02:57:13 finished eps 0.000625, N 1280 (exit 0)
+03:24:08 finished eps 0.0003125, N 1280 (exit 0)
+06:27:34 finished eps 0.01, N 2560 (exit 0)
+06:28:20 finished eps 0.005, N 2560 (exit 0)
+06:39:23 finished eps 0.0003125, N 2560 (exit 0)
+07:04:20 finished eps 0.00125, N 2560 (exit 0)
+07:04:20 finished eps 0.000625, N 2560 (exit 0)
+07:04:26 finished eps 0.0025, N 2560 (exit 0)

@@ -1,0 +1,30 @@
+  step 16/160, 12 s, GN 13 (0 rejected), defect 2.95e-03
+  step 32/160, 21 s, GN 12 (0 rejected), defect 5.84e-03
+  step 48/160, 31 s, GN 18 (1 rejected), defect 4.05e-03
+  step 64/160, 42 s, GN 18 (1 rejected), defect 1.34e-02
+  step 80/160, 52 s, GN 13 (0 rejected), defect 8.70e-03
+  step 96/160, 61 s, GN 20 (2 rejected), defect 2.11e-02
+  step 112/160, 78 s, GN 5 (21 rejected), defect 2.83e-02
+  step 128/160, 93 s, GN 5 (21 rejected), defect 2.54e-02
+  step 144/160, 105 s, GN 17 (0 rejected), defect 2.54e-02
+  step 160/160, 115 s, GN 16 (1 rejected), defect 2.81e-02
+{"problem": "horseshoe", "m": 2, "width": 24, "depth": 4, "activation": "sin", "scale_x": 2.0, "T": 2.0, "N": 160, "eps": 0.0001, "fit_iterations": 60, "alpha": 1.0}
+  => n = 1995, fit 2.6e-04, error 2.56e-04 2.70e-03 5.59e-03 1.01e-02 1.36e-02 (projection 1.03e-02), defect max 6.97e-02 mean 1.68e-02, GN 15.1, rejected 449, 115 s
+  step 16/160, 10 s, GN 14 (1 rejected), defect 1.98e-03
+  step 32/160, 18 s, GN 9 (0 rejected), defect 2.68e-03
+  step 48/160, 27 s, GN 12 (1 rejected), defect 3.25e-03
+  step 64/160, 37 s, GN 13 (1 rejected), defect 5.14e-03
+  step 80/160, 49 s, GN 13 (1 rejected), defect 5.25e-03
+  step 96/160, 59 s, GN 10 (0 rejected), defect 6.55e-03
+  step 16/160, 9 s, GN 13 (1 rejected), defect 1.62e-03
+  step 32/160, 18 s, GN 9 (0 rejected), defect 2.45e-03
+  step 48/160, 27 s, GN 14 (1 rejected), defect 3.20e-03
+  step 64/160, 37 s, GN 13 (1 rejected), defect 3.86e-03
+  step 80/160, 47 s, GN 13 (1 rejected), defect 4.72e-03
+  step 96/160, 56 s, GN 9 (0 rejected), defect 5.69e-03
+  step 112/160, 66 s, GN 11 (1 rejected), defect 6.44e-03
+  step 128/160, 75 s, GN 12 (1 rejected), defect 7.15e-03
+  step 144/160, 86 s, GN 13 (1 rejected), defect 8.04e-03
+  step 160/160, 101 s, GN 12 (1 rejected), defect 1.02e-02
+{"problem": "horseshoe", "m": 2, "width": 24, "depth": 4, "activation": "sin", "scale_x": 2.0, "T": 2.0, "N": 160, "eps": 0.0001, "fit_iterations": 60, "alpha": 0.0}
+  => n = 1995, fit 2.6e-04, error 2.56e-04 2.65e-03 5.42e-03 8.32e-03 1.12e-02 (projection 4.74e-03), defect max 1.02e-02 mean 4.86e-03, GN 11.7, rejected 123, 101 s

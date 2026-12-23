@@ -1,0 +1,2 @@
+diverged at step 121 (t = 0.046)
+{"s": 4.0, "K": 64, "N": 8192, "runtime": 39.25197505950928, "rel_error_T": NaN}

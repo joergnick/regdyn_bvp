@@ -1,0 +1,58 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.11e-05
+step 10, t = 0.0125, GN ratio 7.5e-04, 29.03 s per step
+step 20, t = 0.0250, GN ratio 7.1e-04, 25.31 s per step
+step 30, t = 0.0375, GN ratio 9.6e-04, 23.94 s per step
+step 40, t = 0.0500, GN ratio 9.9e-04, 22.74 s per step
+step 50, t = 0.0625, GN ratio 9.2e-04, 22.06 s per step
+step 60, t = 0.0750, GN ratio 1.0e-03, 21.87 s per step
+step 70, t = 0.0875, GN ratio 1.0e-03, 21.70 s per step
+step 80, t = 0.1000, GN ratio 8.7e-04, 21.57 s per step
+step 90, t = 0.1125, GN ratio 8.0e-04, 21.44 s per step
+step 100, t = 0.1250, GN ratio 7.5e-04, 21.34 s per step
+step 110, t = 0.1375, GN ratio 8.2e-04, 21.30 s per step
+step 120, t = 0.1500, GN ratio 8.7e-04, 21.21 s per step
+step 130, t = 0.1625, GN ratio 1.0e-03, 21.32 s per step
+step 140, t = 0.1750, GN ratio 1.5e-03, 22.64 s per step
+step 150, t = 0.1875, GN ratio 2.4e-03, 23.36 s per step
+step 160, t = 0.2000, GN ratio 3.4e-03, 23.29 s per step
+step 170, t = 0.2125, GN ratio 3.7e-03, 23.22 s per step
+step 180, t = 0.2250, GN ratio 3.7e-03, 22.77 s per step
+step 190, t = 0.2375, GN ratio 4.0e-03, 22.36 s per step
+step 200, t = 0.2500, GN ratio 4.6e-03, 21.98 s per step
+step 210, t = 0.2625, GN ratio 7.7e-03, 21.66 s per step
+step 220, t = 0.2750, GN ratio 6.2e-03, 21.42 s per step
+step 230, t = 0.2875, GN ratio 9.5e-03, 21.16 s per step
+step 240, t = 0.3000, GN ratio 7.7e-03, 20.94 s per step
+step 250, t = 0.3125, GN ratio 6.1e-03, 20.74 s per step
+step 260, t = 0.3250, GN ratio 8.5e-03, 20.54 s per step
+step 270, t = 0.3375, GN ratio 9.9e-03, 20.36 s per step
+step 280, t = 0.3500, GN ratio 8.3e-03, 20.20 s per step
+step 290, t = 0.3625, GN ratio 8.7e-03, 20.04 s per step
+step 300, t = 0.3750, GN ratio 1.2e+00, 19.89 s per step
+diverged at step 301, t = 0.3763
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.108e-05 | 0.0e+00                       | 3.26e-37
+0.05 | 8.457e-04 | 2.7e-05                       | 5.08e-09
+0.10 | 1.436e-03 | 1.0e-04                       | 3.88e-08
+0.15 | 1.917e-03 | 2.3e-04                       | 1.97e-07
+0.20 | 3.926e-03 | 4.2e-04                       | 3.00e-06
+0.25 | 1.859e-02 | 6.4e-04                       | 3.43e-04
+0.30 | 4.761e-02 | 9.0e-04                       | 7.54e-03
+0.35 | 7.240e-02 | 1.2e-03                       | 3.74e-02
+0.40 | nan | 1.7e-03                       | nan
+0.45 | nan | 2.1e-03                       | nan
+0.50 | nan | 2.5e-03                       | nan
+integration: 6017.2 s
+python(96731) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96732) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96733) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96734) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96736) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96737) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96738) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96739) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96740) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96741) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96742) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96743) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(96744) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.

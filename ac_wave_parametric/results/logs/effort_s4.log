@@ -1,0 +1,4 @@
+  step 40/120, 115 s, defect on other nodes 4.02e-03, GN 5.0, rejected 0.0
+  step 80/120, 213 s, defect on other nodes 7.91e-02, GN 4.9, rejected 4.2
+  step 120/120, 307 s, defect on other nodes 2.80e-01, GN 5.0, rejected 4.0
+{"omega": 270, "width": 24, "depth": 3, "graded": true, "n_interior": 3750, "n_boundary": 1875, "alpha": 1, "N": 120, "eps": 1e-05, "refresh": 5, "max_refresh": 5, "gauss_steps": 5, "max_rejections": 20, "seed": 0, "node_seed": 0, "T": 0.6, "frames": 3, "kind": "fourier", "activation": "tanh", "features": 12, "sigma_b": 1.0, "frame": "own"} fit 2.6e-04, 307 s | error 0.21 0.93 1.65 | network part 0.05 0.84 1.49 | from the boundary values 0.01 0.03 0.11 | trace at T: L2 2.48e-03, H1/2 3.17e-03, H1 3.47e-02 | defect interior 3.70e-01 boundary 4.41e-01

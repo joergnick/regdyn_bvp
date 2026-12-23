@@ -1,0 +1,14 @@
+eps = 1e-6
+  step 80/240, 546 s, defect on other nodes 4.54e-03, GN 15.4, rejected 3.5
+  stopped at step 35/80
+  step 160/240, 835 s, defect on other nodes nan, GN 15.9, rejected 6.3
+Traceback (most recent call last):
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/corner_plateau.py", line 51, in <module>
+    run_and_store(config, RESULTS)
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/corner_network.py", line 170, in run_and_store
+    out, text = run(config), json.dumps(config)
+                ^^^^^^^^^^^
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/corner_network.py", line 161, in run
+    "defect_interior": float(np.sqrt(np.mean([h["interior"] ** 2 for h in mi.history]))) / n,
+                                              ~^^^^^^^^^^^^
+KeyError: 'interior'

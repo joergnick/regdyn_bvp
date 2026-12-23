@@ -1,0 +1,9 @@
+  step 500, relative error of the training 2.33e-01, 13 s
+  step 2000, relative error of the training 6.65e-02, 53 s
+  step 5000, relative error of the training 4.86e-02, 147 s
+  step 10000, relative error of the training 3.53e-02, 328 s
+  step 15000, relative error of the training 2.39e-02, 525 s
+  step 20000, relative error of the training 1.83e-02, 713 s
+  step 25000, relative error of the training 1.66e-02, 890 s
+{"n": 8, "width": 384, "steps": 25000, "batch": 1024, "sims": 3000, "rate": 1e-3, "clip": 0.1} N 240 training 1.7e-02 | total 0.96 1.01 1.15 1.37 1.67 2.02 | without time step 0.94 0.89 0.89 0.98 1.17 1.37 | best 0.90 0.83 0.82 0.85 0.90 1.12 | 2.1 s, 3.0 iterations | six other pulses, at T: 3.02 3.02 1.53 2.06 1.34 1.42
+{"n": 8, "width": 384, "steps": 25000, "batch": 1024, "sims": 3000, "rate": 1e-3, "clip": 0.1} N 960 training 1.7e-02 | total 0.94 0.90 0.89 0.98 1.17 1.42 | without time step 0.94 0.89 0.88 0.96 1.14 1.38 | best 0.90 0.83 0.82 0.85 0.90 1.12 | 7.2 s, 3.0 iterations

@@ -1,0 +1,11 @@
+step 300, t = 0.30, GN ratio 3.0e-04
+step 600, t = 0.60, GN ratio 1.5e-04
+step 900, t = 0.90, GN ratio 1.4e-04
+step 1200, t = 1.20, GN ratio 1.7e-04
+step 1500, t = 1.50, GN ratio 2.3e-03
+step 1800, t = 1.80, GN ratio 1.7e-03
+step 2100, t = 2.10, GN ratio 6.9e-03
+step 2400, t = 2.40, GN ratio 7.1e-06
+step 2700, t = 2.70, GN ratio 7.7e-06
+step 3000, t = 3.00, GN ratio 1.8e-05
+{"s": 1.0, "deg": 2, "eps": 0.01, "N": 3000, "runtime": 30.509795665740967}

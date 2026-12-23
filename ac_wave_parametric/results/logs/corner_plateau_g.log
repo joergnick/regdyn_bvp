@@ -1,0 +1,6 @@
+width 40
+  LM 100: relative L2 error 1.48e-05, 3485 s
+  step 80/240, 516 s, defect on other nodes 9.36e-03, GN 6.9, rejected 0.0
+  step 160/240, 2171 s, defect on other nodes 2.09e-01, GN 8.7, rejected 10.8
+  step 240/240, 3829 s, defect on other nodes 3.01e-01, GN 12.0, rejected 10.8
+{"omega": 270, "width": 40, "graded": true, "n_interior": 10750, "n_boundary": 5375, "alpha": 1, "T": 0.6, "N": 240, "frames": 3} fit 1.5e-05, 3829 s | error 0.13 1.09 1.07 | network part 0.12 1.09 1.05 | from the boundary values 0.00 0.03 0.07 | trace at T: L2 8.04e-04, H1/2 1.60e-03, H1 1.69e-02 | defect interior 6.09e-01 boundary 3.58e-01

@@ -1,0 +1,54 @@
+step 8, t = 0.010: |r| = 2.04e-03, GN ratio 3.7e-05, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 16, t = 0.020: |r| = 2.04e-03, GN ratio 4.1e-05, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 24, t = 0.030: |r| = 2.03e-03, GN ratio 5.0e-05, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 32, t = 0.040: |r| = 2.03e-03, GN ratio 6.6e-05, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 40, t = 0.050: |r| = 2.02e-03, GN ratio 9.5e-05, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 48, t = 0.060: |r| = 2.01e-03, GN ratio 1.5e-04, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 56, t = 0.070: |r| = 2.01e-03, GN ratio 2.4e-04, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 64, t = 0.080: |r| = 2.00e-03, GN ratio 4.0e-04, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 72, t = 0.090: |r| = 2.00e-03, GN ratio 6.6e-04, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 80, t = 0.100: |r| = 1.98e-03, GN ratio 1.1e-03, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 88, t = 0.110: |r| = 1.96e-03, GN ratio 1.6e-03, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 96, t = 0.120: |r| = 1.93e-03, GN ratio 2.5e-03, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 104, t = 0.130: |r| = 1.89e-03, GN ratio 3.7e-03, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 112, t = 0.140: |r| = 1.83e-03, GN ratio 5.3e-03, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 120, t = 0.150: |r| = 1.76e-03, GN ratio 7.7e-03, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 128, t = 0.160: |r| = 2.24e-03, GN ratio 1.2e-02, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 136, t = 0.170: |r| = 8.84e-03, GN ratio 2.6e-02, 1 packets (+0 -0 removed, 0/0 pairs merged)
+step 144, t = 0.180: |r| = 3.98e-02, GN ratio 1.7e-01, 11 packets (+10 -0 removed, 0/0 pairs merged)
+step 152, t = 0.190: |r| = 1.83e-01, GN ratio 1.5e-01, 21 packets (+10 -0 removed, 0/0 pairs merged)
+step 160, t = 0.200: |r| = 2.36e-01, GN ratio 2.0e-01, 28 packets (+10 -2 removed, 1/2 pairs merged)
+step 168, t = 0.210: |r| = 3.58e-01, GN ratio 1.6e-01, 35 packets (+10 -3 removed, 0/1 pairs merged)
+step 176, t = 0.220: |r| = 1.52e+00, GN ratio 1.7e-01, 45 packets (+10 -0 removed, 0/2 pairs merged)
+step 184, t = 0.230: |r| = 1.71e+00, GN ratio 1.9e-01, 55 packets (+10 -0 removed, 0/3 pairs merged)
+step 192, t = 0.240: |r| = 1.41e+00, GN ratio 2.6e-01, 65 packets (+10 -0 removed, 0/3 pairs merged)
+step 200, t = 0.250: |r| = 1.92e+00, GN ratio 1.6e-01, 75 packets (+10 -0 removed, 0/3 pairs merged)
+step 208, t = 0.260: |r| = 2.58e+00, GN ratio 2.1e-01, 84 packets (+10 -1 removed, 0/3 pairs merged)
+step 216, t = 0.270: |r| = 3.13e+00, GN ratio 8.7e-01, 93 packets (+10 -0 removed, 1/3 pairs merged)
+step 224, t = 0.280: |r| = 4.37e+00, GN ratio 2.9e-01, 103 packets (+10 -0 removed, 0/3 pairs merged)
+step 232, t = 0.290: |r| = 5.75e+00, GN ratio 3.0e-01, 113 packets (+10 -0 removed, 0/3 pairs merged)
+step 240, t = 0.300: |r| = 5.51e+00, GN ratio 5.3e-01, 123 packets (+10 -0 removed, 0/3 pairs merged)
+step 248, t = 0.310: |r| = 6.18e+00, GN ratio 5.2e-01, 132 packets (+10 -1 removed, 0/3 pairs merged)
+step 256, t = 0.320: |r| = 1.61e+01, GN ratio 3.4e-01, 142 packets (+10 -0 removed, 0/3 pairs merged)
+step 264, t = 0.330: |r| = 6.19e+01, GN ratio 9.7e-01, 150 packets (+10 -2 removed, 0/3 pairs merged)
+t = 0.330: a step failed, the interval again with tau = 6.25e-04
+t = 0.330: a step failed, the interval again with tau = 3.13e-04
+t = 0.330: a step failed, the interval again with tau = 1.56e-04
+step 328, t = 0.340: |r| = 3.57e+01, GN ratio 4.3e-02, 150 packets (+0 -0 removed, 0/3 pairs merged)
+t = 0.340: a step failed, the interval again with tau = 7.81e-05
+t = 0.340: a step failed, the interval again with tau = 3.91e-05
+t = 0.340: a step failed, the interval again with tau = 1.95e-05
+diverged in interval 34
+ t    | error     | FD reference error (estimate) | packets | mass in walls
+0.00 | 3.769e-15 | 0.0e+00                       |       1 | 9.68e-40
+0.05 | 1.179e-04 | 2.7e-05                       |       1 | 2.08e-29
+0.10 | 2.305e-04 | 1.0e-04                       |       1 | 3.99e-18
+0.15 | 3.395e-04 | 2.3e-04                       |       1 | 7.83e-11
+0.20 | 5.858e-03 | 4.2e-04                       |      28 | 1.17e-07
+0.25 | 3.636e-02 | 6.4e-04                       |      75 | 4.57e-04
+0.30 | 7.023e-02 | 9.0e-04                       |     123 | 2.46e-01
+0.35 | nan | 1.2e-03                       |       0 | nan
+0.40 | nan | 1.7e-03                       |       0 | nan
+0.45 | nan | 2.1e-03                       |       0 | nan
+0.50 | nan | 2.5e-03                       |       0 | nan
+integration: 2754.0 s

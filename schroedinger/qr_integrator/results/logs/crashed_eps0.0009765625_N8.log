@@ -1,0 +1,24 @@
+QR step: _qr_p10_cg4_ck8_tail12, results /Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/qr_integrator/results/results_qr_p10_cg4_ck8_tail12_rho0.05_T0.4.jsonl
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+Traceback (most recent call last):
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/qr_integrator/run_qr.py", line 63, in <module>
+    G.run(float(sys.argv[1]), int(sys.argv[2]))
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/schroedinger_2d_slit_gauss_grid.py", line 243, in run
+    w_new, ratio, rej = step(jnp.array(w), act, tau, eps, jnp.array(w))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/qr_integrator/run_qr.py", line 33, in logged
+    out = step(*args)
+          ^^^^^^^^^^^
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/qr_integrator/qr_scheme.py", line 300, in step
+    def make_step(with_rejected=True, gauss_steps=None):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/qr_integrator/qr_scheme.py", line 256, in gauss_newton_update
+    if solver == "qr":
+                       
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/qr_integrator/qr_scheme.py", line 89, in build_nodes
+    nx, ny = max(1, int(np.ceil((x1 - x0) / 2))), max(1, int(np.ceil((y1 - y0) / 2)))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/numpy/_core/function_base.py", line 142, in linspace
+    y = _nx.arange(
+        ^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 938. TiB for an array with shape (128982236344884,) and data type float64

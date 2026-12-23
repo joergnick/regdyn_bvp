@@ -1,0 +1,7 @@
+devices: [CpuDevice(id=0)]
+t = 0.0, L2: difference of (p, v) 5.2e-09, of the defects 7.0e-05, iterations [7 6 5] (original [7 6 5]), rejected [0 0 0] ([0 0 0]), seconds per step 16.28 after compiling (first 19.7; original on 10 cores of a laptop: 6.7) ok
+t = 0.0, H1: difference of (p, v) 2.0e-09, of the defects 2.5e-05, iterations [7 6 5] (original [7 6 5]), rejected [0 0 0] ([0 0 0]), seconds per step 23.32 after compiling (first 23.5; original on 10 cores of a laptop: 7.4) ok
+t = 0.6, L2: difference of (p, v) 1.2e-09, of the defects 2.6e-08, iterations [10 10 10] (original [10 10 10]), rejected [14  5  5] ([14  5  5]), seconds per step 94.12 after compiling (first 129.9; original on 10 cores of a laptop: 10.2) ok
+t = 0.6, H1: difference of (p, v) 2.0e-10, of the defects 2.0e-07, iterations [10 10 10] (original [10 10 10]), rejected [9 3 4] ([9 3 4]), seconds per step 73.01 after compiling (first 31.7; original on 10 cores of a laptop: 11.2) ok
+memory: {}
+acceptance test passed

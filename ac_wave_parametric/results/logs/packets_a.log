@@ -1,0 +1,16 @@
+  step 20, 7 s, defect median 9.50e-03 max 2.03e-02, GN 10.0, rejected 7.0, smallest width 3.4e-02
+  step 40, 12 s, defect median 4.23e-02 max 9.66e-02, GN 10.0, rejected 7.4, smallest width 1.9e-02
+  step 60, 17 s, defect median 1.00e-01 max 2.67e-01, GN 10.0, rejected 8.0, smallest width 8.3e-03
+  step 80, 22 s, defect median 1.12e-01 max 1.78e-01, GN 10.0, rejected 8.4, smallest width 8.2e-03
+  step 100, 27 s, defect median 1.32e-01 max 1.39e-01, GN 10.0, rejected 8.2, smallest width 8.0e-03
+  step 120, 32 s, defect median 1.39e-01 max 2.21e-01, GN 10.0, rejected 7.5, smallest width 7.7e-03
+{"K": 46, "N": 120, "alpha": 0} 
+  1012 parameters, 32 s | error % 0.88 2.81 5.14 9.40 13.66 18.34 | time step alone 0.82 1.71 2.68 3.66 4.62 5.56
+  step 20, 7 s, defect median 1.02e-02 max 9.71e-02, GN 10.0, rejected 7.3, smallest width 3.4e-02
+  step 40, 13 s, defect median 2.20e-01 max 3.65e-01, GN 9.9, rejected 9.7, smallest width 8.8e-03
+  step 60, 18 s, defect median 2.97e-01 max 4.07e-01, GN 9.4, rejected 9.0, smallest width 5.1e-03
+  step 80, 24 s, defect median 2.26e-01 max 4.05e-01, GN 9.2, rejected 11.2, smallest width 3.2e-03
+  step 100, 29 s, defect median 1.33e-01 max 2.22e-01, GN 9.6, rejected 10.7, smallest width 3.0e-03
+  step 120, 37 s, defect median 1.28e-01 max 3.24e-01, GN 9.9, rejected 9.2, smallest width 2.8e-03
+{"K": 46, "N": 120, "alpha": 1} 
+  1012 parameters, 37 s | error % 1.00 5.23 7.41 9.39 11.23 13.02 | time step alone 0.82 1.71 2.68 3.66 4.62 5.56

@@ -1,0 +1,128 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+step 10, t = 0.0035, GN ratio 9.6e-02, discarded updates 0/2 (total 0), 1.99 s per step
+step 20, t = 0.0069, GN ratio 1.2e-01, discarded updates 0/2 (total 0), 1.92 s per step
+step 30, t = 0.0104, GN ratio 1.2e-01, discarded updates 0/2 (total 0), 1.89 s per step
+step 40, t = 0.0139, GN ratio 1.3e-01, discarded updates 0/2 (total 0), 1.89 s per step
+step 50, t = 0.0174, GN ratio 1.4e-01, discarded updates 0/2 (total 0), 1.92 s per step
+step 60, t = 0.0208, GN ratio 1.1e-01, discarded updates 0/2 (total 0), 1.92 s per step
+step 70, t = 0.0243, GN ratio 9.6e-02, discarded updates 0/2 (total 0), 1.94 s per step
+step 80, t = 0.0278, GN ratio 1.4e-01, discarded updates 0/2 (total 0), 1.94 s per step
+step 90, t = 0.0312, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.95 s per step
+step 100, t = 0.0347, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 1.95 s per step
+step 110, t = 0.0382, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 1.95 s per step
+step 120, t = 0.0417, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 1.95 s per step
+step 130, t = 0.0451, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 1.95 s per step
+step 140, t = 0.0486, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 1.96 s per step
+step 150, t = 0.0521, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 160, t = 0.0556, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 170, t = 0.0590, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 180, t = 0.0625, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 190, t = 0.0660, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 200, t = 0.0694, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 210, t = 0.0729, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 220, t = 0.0764, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 230, t = 0.0799, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 240, t = 0.0833, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 250, t = 0.0868, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 260, t = 0.0903, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 270, t = 0.0938, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 280, t = 0.0972, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 290, t = 0.1007, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 300, t = 0.1042, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 310, t = 0.1076, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 320, t = 0.1111, GN ratio 1.6e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 330, t = 0.1146, GN ratio 1.6e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 340, t = 0.1181, GN ratio 1.5e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 350, t = 0.1215, GN ratio 1.5e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 360, t = 0.1250, GN ratio 1.4e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 370, t = 0.1285, GN ratio 1.5e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 380, t = 0.1319, GN ratio 1.5e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 390, t = 0.1354, GN ratio 1.6e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 400, t = 0.1389, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 410, t = 0.1424, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 420, t = 0.1458, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 430, t = 0.1493, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 440, t = 0.1528, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 450, t = 0.1562, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 460, t = 0.1597, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 470, t = 0.1632, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 480, t = 0.1667, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 490, t = 0.1701, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 500, t = 0.1736, GN ratio 2.5e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 510, t = 0.1771, GN ratio 2.7e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 520, t = 0.1806, GN ratio 2.8e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 530, t = 0.1840, GN ratio 2.8e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 540, t = 0.1875, GN ratio 2.7e-01, discarded updates 0/2 (total 0), 1.96 s per step
+step 550, t = 0.1910, GN ratio 2.7e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 560, t = 0.1944, GN ratio 2.8e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 570, t = 0.1979, GN ratio 2.9e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 580, t = 0.2014, GN ratio 3.0e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 590, t = 0.2049, GN ratio 3.1e-01, discarded updates 0/2 (total 0), 1.97 s per step
+step 600, t = 0.2083, GN ratio 3.2e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 610, t = 0.2118, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 620, t = 0.2153, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 630, t = 0.2188, GN ratio 3.3e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 640, t = 0.2222, GN ratio 3.1e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 650, t = 0.2257, GN ratio 3.3e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 660, t = 0.2292, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 670, t = 0.2326, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 680, t = 0.2361, GN ratio 3.3e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 690, t = 0.2396, GN ratio 3.1e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 700, t = 0.2431, GN ratio 3.3e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 710, t = 0.2465, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 720, t = 0.2500, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 730, t = 0.2535, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 740, t = 0.2569, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 750, t = 0.2604, GN ratio 3.6e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 760, t = 0.2639, GN ratio 3.6e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 770, t = 0.2674, GN ratio 3.6e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 780, t = 0.2708, GN ratio 3.8e-01, discarded updates 0/2 (total 0), 1.98 s per step
+step 790, t = 0.2743, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 800, t = 0.2778, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 810, t = 0.2812, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 820, t = 0.2847, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 830, t = 0.2882, GN ratio 3.2e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 840, t = 0.2917, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 850, t = 0.2951, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 860, t = 0.2986, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 870, t = 0.3021, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 880, t = 0.3056, GN ratio 4.2e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 890, t = 0.3090, GN ratio 4.4e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 900, t = 0.3125, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 910, t = 0.3160, GN ratio 3.8e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 920, t = 0.3194, GN ratio 4.1e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 930, t = 0.3229, GN ratio 4.4e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 940, t = 0.3264, GN ratio 3.7e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 950, t = 0.3299, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 960, t = 0.3333, GN ratio 3.7e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 970, t = 0.3368, GN ratio 3.8e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 980, t = 0.3403, GN ratio 3.6e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 990, t = 0.3438, GN ratio 2.8e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 1000, t = 0.3472, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 1010, t = 0.3507, GN ratio 2.8e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 1020, t = 0.3542, GN ratio 8.9e-02, discarded updates 0/2 (total 0), 1.99 s per step
+step 1030, t = 0.3576, GN ratio 1.5e-01, discarded updates 0/2 (total 0), 1.99 s per step
+step 1040, t = 0.3611, GN ratio 1.5e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 1050, t = 0.3646, GN ratio 3.0e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 1060, t = 0.3681, GN ratio 1.4e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 1070, t = 0.3715, GN ratio 8.8e-02, discarded updates 0/2 (total 0), 2.00 s per step
+step 1080, t = 0.3750, GN ratio 3.2e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 1090, t = 0.3785, GN ratio 3.1e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 1100, t = 0.3819, GN ratio 3.2e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 1110, t = 0.3854, GN ratio 1.1e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 1120, t = 0.3889, GN ratio 1.1e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 1130, t = 0.3924, GN ratio 9.5e-02, discarded updates 0/2 (total 0), 2.00 s per step
+step 1140, t = 0.3958, GN ratio 1.1e-01, discarded updates 0/2 (total 0), 2.00 s per step
+step 1150, t = 0.3993, GN ratio 9.2e-02, discarded updates 0/2 (total 0), 2.00 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 5.605e-04 | 2.7e-05                       | 1.47e-10
+0.10 | 1.249e-03 | 1.0e-04                       | 5.76e-09
+0.15 | 1.664e-03 | 2.3e-04                       | 3.73e-08
+0.20 | 3.223e-03 | 4.2e-04                       | 1.25e-06
+0.25 | 1.593e-02 | 6.4e-04                       | 1.56e-03
+0.30 | 3.584e-02 | 9.0e-04                       | 3.03e-03
+0.35 | 5.876e-02 | 1.2e-03                       | 3.40e-02
+0.40 | 7.670e-02 | 1.7e-03                       | 5.26e-02
+integration: 2312.0 s
+mass outside the error grid: 7.8e-16 8.9e-16 2.7e-15 1.1e-15 3.1e-15 1.2e-14 7.2e-11 2.0e-07 6.5e-07

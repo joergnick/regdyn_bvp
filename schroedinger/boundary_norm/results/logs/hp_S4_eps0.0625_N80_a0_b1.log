@@ -1,0 +1,16 @@
+S4: schroedinger, 61 packets, box (np.float64(7.360779717883721), np.float64(-5.360779717883721), np.float64(8.560779717883722)), eps 0.0625, N 80, Gamma: 1 L2 + 0 H1 seminorm
+  step 8/80, t = 0.040, GN ratio 1.3e-01, 13.14 s per step
+  step 16/80, t = 0.080, GN ratio 1.8e-01, 12.79 s per step
+  step 24/80, t = 0.120, GN ratio 2.2e-01, 13.13 s per step
+  step 32/80, t = 0.160, GN ratio 2.3e-01, 12.98 s per step
+  step 40/80, t = 0.200, GN ratio 2.3e-01, 13.29 s per step
+  step 48/80, t = 0.240, GN ratio 2.3e-01, 13.48 s per step
+  step 56/80, t = 0.280, GN ratio 2.3e-01, 13.53 s per step
+  step 64/80, t = 0.320, GN ratio 2.4e-01, 13.42 s per step
+  step 72/80, t = 0.360, GN ratio 2.8e-01, 13.30 s per step
+  step 80/80, t = 0.400, GN ratio 3.1e-01, 13.07 s per step
+fit error 5.1e-05; t: 0.00 0.10 0.20 0.30 0.40
+rel. L2 error: 5.073e-05 2.229e-02 4.376e-02 6.339e-02 9.790e-02
+||u||_Gamma:   1.329e-04 6.396e-03 1.319e-02 1.263e-02 1.590e-02
+||u_y||_Gamma: 6.169e-04 2.808e-02 4.935e-02 5.333e-02 5.834e-02
+runtime 1046.0 s

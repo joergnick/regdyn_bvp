@@ -1,0 +1,251 @@
+  LM 0: relative L2 error 6.21e-01, eps 5.0e-01, 2 s
+  LM 20: relative L2 error 9.05e-04, eps 7.8e-03, 8 s
+  LM 40: relative L2 error 6.02e-04, eps 7.8e-03, 14 s
+  LM 60: relative L2 error 3.42e-04, eps 7.8e-03, 19 s
+  LM 80: relative L2 error 2.41e-04, eps 7.8e-03, 25 s
+  LM 100: relative L2 error 1.94e-04, eps 7.8e-03, 30 s
+  LM 120: relative L2 error 1.24e-04, eps 2.0e-03, 38 s
+  LM 140: relative L2 error 9.05e-05, eps 2.0e-03, 46 s
+  LM 160: relative L2 error 7.47e-05, eps 2.0e-03, 58 s
+  LM 180: relative L2 error 6.21e-05, eps 2.0e-03, 64 s
+  LM 200: relative L2 error 4.69e-05, 69 s
+  step 2/20, 3 s, GN 3 (0 rejected), defect 7.64e-02
+  step 4/20, 3 s, GN 3 (0 rejected), defect 9.89e-02
+  step 6/20, 4 s, GN 3 (0 rejected), defect 1.21e-01
+  step 8/20, 4 s, GN 3 (0 rejected), defect 1.38e-01
+  step 10/20, 5 s, GN 3 (0 rejected), defect 1.92e-01
+  step 12/20, 6 s, GN 3 (0 rejected), defect 2.29e-01
+  step 14/20, 6 s, GN 3 (0 rejected), defect 2.30e-01
+  step 16/20, 7 s, GN 3 (0 rejected), defect 1.96e-01
+  step 18/20, 8 s, GN 4 (0 rejected), defect 1.82e-01
+  step 20/20, 9 s, GN 3 (0 rejected), defect 1.76e-01
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 20, "eps": 0.1}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.86e-02 5.14e-02 7.19e-02 9.29e-02, defect max 2.33e-01 mean 1.62e-01, GN 3.2, rejected 0, 9 s
+  step 4/40, 2 s, GN 3 (0 rejected), defect 8.23e-02
+  step 8/40, 2 s, GN 2 (0 rejected), defect 1.16e-01
+  step 12/40, 2 s, GN 2 (0 rejected), defect 1.46e-01
+  step 16/40, 3 s, GN 2 (0 rejected), defect 1.68e-01
+  step 20/40, 3 s, GN 2 (0 rejected), defect 2.39e-01
+  step 24/40, 4 s, GN 2 (0 rejected), defect 2.97e-01
+  step 28/40, 4 s, GN 2 (0 rejected), defect 2.91e-01
+  step 32/40, 5 s, GN 3 (0 rejected), defect 2.23e-01
+  step 36/40, 5 s, GN 3 (0 rejected), defect 2.03e-01
+  step 40/40, 6 s, GN 2 (0 rejected), defect 1.99e-01
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 40, "eps": 0.1}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.68e-02 4.74e-02 6.52e-02 8.01e-02 (projection 7.30e-02), defect max 3.03e-01 mean 1.92e-01, GN 2.4, rejected 0, 6 s
+  step 8/80, 3 s, GN 2 (0 rejected), defect 8.62e-02
+  step 16/80, 4 s, GN 2 (0 rejected), defect 1.26e-01
+  step 24/80, 5 s, GN 2 (0 rejected), defect 1.58e-01
+  step 32/80, 6 s, GN 2 (0 rejected), defect 1.85e-01
+  step 40/80, 7 s, GN 2 (0 rejected), defect 2.65e-01
+  step 48/80, 8 s, GN 2 (0 rejected), defect 3.35e-01
+  step 56/80, 9 s, GN 2 (0 rejected), defect 3.31e-01
+  step 64/80, 10 s, GN 2 (0 rejected), defect 2.31e-01
+  step 72/80, 11 s, GN 2 (0 rejected), defect 2.03e-01
+  step 80/80, 12 s, GN 2 (0 rejected), defect 2.08e-01
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 80, "eps": 0.1}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.68e-02 4.79e-02 6.64e-02 7.83e-02 (projection 7.66e-02), defect max 3.50e-01 mean 2.08e-01, GN 2.0, rejected 0, 12 s
+  step 16/160, 3 s, GN 2 (0 rejected), defect 8.81e-02
+  step 32/160, 5 s, GN 2 (0 rejected), defect 1.30e-01
+  step 48/160, 8 s, GN 2 (0 rejected), defect 1.66e-01
+  step 64/160, 10 s, GN 2 (0 rejected), defect 1.95e-01
+  step 80/160, 12 s, GN 2 (0 rejected), defect 2.79e-01
+  step 96/160, 14 s, GN 2 (0 rejected), defect 3.60e-01
+  step 112/160, 16 s, GN 2 (0 rejected), defect 3.54e-01
+  step 128/160, 18 s, GN 2 (0 rejected), defect 2.37e-01
+  step 144/160, 19 s, GN 2 (0 rejected), defect 2.06e-01
+  step 160/160, 21 s, GN 2 (0 rejected), defect 2.25e-01
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 160, "eps": 0.1}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.70e-02 4.87e-02 6.79e-02 7.93e-02 (projection 7.89e-02), defect max 3.74e-01 mean 2.18e-01, GN 2.0, rejected 0, 21 s
+  step 32/320, 5 s, GN 2 (0 rejected), defect 8.88e-02
+  step 64/320, 8 s, GN 2 (0 rejected), defect 1.34e-01
+  step 96/320, 12 s, GN 2 (0 rejected), defect 1.71e-01
+  step 128/320, 16 s, GN 2 (0 rejected), defect 2.02e-01
+  step 160/320, 20 s, GN 2 (0 rejected), defect 2.88e-01
+  step 192/320, 23 s, GN 2 (0 rejected), defect 3.77e-01
+  step 224/320, 27 s, GN 2 (0 rejected), defect 3.64e-01
+  step 256/320, 31 s, GN 2 (0 rejected), defect 2.39e-01
+  step 288/320, 34 s, GN 2 (0 rejected), defect 2.14e-01
+  step 320/320, 38 s, GN 2 (0 rejected), defect 2.35e-01
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 320, "eps": 0.1}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.72e-02 4.93e-02 6.90e-02 8.04e-02 (projection 8.03e-02), defect max 3.92e-01 mean 2.25e-01, GN 2.0, rejected 0, 38 s
+  step 2/20, 1 s, GN 4 (1 rejected), defect 1.32e-02
+  step 4/20, 2 s, GN 3 (0 rejected), defect 1.01e-02
+  step 6/20, 2 s, GN 4 (1 rejected), defect 1.53e-02
+  step 8/20, 2 s, GN 3 (1 rejected), defect 1.90e-02
+  step 10/20, 2 s, GN 4 (1 rejected), defect 2.39e-02
+  step 12/20, 3 s, GN 4 (1 rejected), defect 2.77e-02
+  step 14/20, 3 s, GN 4 (1 rejected), defect 2.63e-02
+  step 16/20, 3 s, GN 4 (1 rejected), defect 2.23e-02
+  step 18/20, 3 s, GN 4 (1 rejected), defect 2.02e-02
+  step 20/20, 4 s, GN 5 (1 rejected), defect 2.23e-02
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 20, "eps": 0.01}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 1.02e-02 1.93e-02 2.85e-02 3.83e-02 (projection 5.48e-03), defect max 2.77e-02 mean 1.96e-02, GN 4.4, rejected 20, 4 s
+  step 4/40, 2 s, GN 3 (0 rejected), defect 8.70e-03
+  step 8/40, 2 s, GN 3 (0 rejected), defect 1.24e-02
+  step 12/40, 3 s, GN 3 (0 rejected), defect 1.85e-02
+  step 16/40, 3 s, GN 3 (0 rejected), defect 2.32e-02
+  step 20/40, 4 s, GN 3 (0 rejected), defect 3.08e-02
+  step 24/40, 4 s, GN 3 (0 rejected), defect 3.63e-02
+  step 28/40, 5 s, GN 3 (0 rejected), defect 3.66e-02
+  step 32/40, 5 s, GN 3 (0 rejected), defect 2.49e-02
+  step 36/40, 6 s, GN 3 (0 rejected), defect 2.13e-02
+  step 40/40, 6 s, GN 3 (0 rejected), defect 2.68e-02
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 40, "eps": 0.01}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 3.55e-03 6.40e-03 8.74e-03 1.20e-02 (projection 5.07e-03), defect max 3.76e-02 mean 2.35e-02, GN 3.0, rejected 3, 6 s
+  step 8/80, 2 s, GN 2 (0 rejected), defect 9.20e-03
+  step 16/80, 3 s, GN 2 (0 rejected), defect 1.51e-02
+  step 24/80, 4 s, GN 2 (0 rejected), defect 2.23e-02
+  step 32/80, 5 s, GN 2 (0 rejected), defect 2.73e-02
+  step 40/80, 6 s, GN 2 (0 rejected), defect 3.66e-02
+  step 48/80, 7 s, GN 2 (0 rejected), defect 4.47e-02
+  step 56/80, 7 s, GN 2 (0 rejected), defect 4.42e-02
+  step 64/80, 8 s, GN 2 (0 rejected), defect 2.99e-02
+  step 72/80, 9 s, GN 3 (0 rejected), defect 2.97e-02
+  step 80/80, 10 s, GN 2 (0 rejected), defect 2.98e-02
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 80, "eps": 0.01}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.50e-03 4.53e-03 5.13e-03 6.85e-03 (projection 5.66e-03), defect max 4.79e-02 mean 2.80e-02, GN 2.2, rejected 0, 10 s
+  step 16/160, 3 s, GN 2 (0 rejected), defect 9.66e-03
+  step 32/160, 5 s, GN 2 (0 rejected), defect 1.67e-02
+  step 48/160, 7 s, GN 2 (0 rejected), defect 2.45e-02
+  step 64/160, 8 s, GN 2 (0 rejected), defect 2.99e-02
+  step 80/160, 10 s, GN 2 (0 rejected), defect 4.03e-02
+  step 96/160, 12 s, GN 2 (0 rejected), defect 4.93e-02
+  step 112/160, 14 s, GN 2 (0 rejected), defect 5.22e-02
+  step 128/160, 16 s, GN 2 (0 rejected), defect 3.30e-02
+  step 144/160, 18 s, GN 2 (0 rejected), defect 3.47e-02
+  step 160/160, 19 s, GN 2 (0 rejected), defect 3.48e-02
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 160, "eps": 0.01}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.49e-03 4.55e-03 4.94e-03 6.23e-03 (projection 6.01e-03), defect max 5.27e-02 mean 3.12e-02, GN 2.0, rejected 0, 19 s
+  step 32/320, 5 s, GN 2 (0 rejected), defect 9.88e-03
+  step 64/320, 8 s, GN 2 (0 rejected), defect 1.73e-02
+  step 96/320, 12 s, GN 2 (0 rejected), defect 2.61e-02
+  step 128/320, 16 s, GN 2 (0 rejected), defect 3.12e-02
+  step 160/320, 19 s, GN 2 (0 rejected), defect 4.19e-02
+  step 192/320, 24 s, GN 2 (0 rejected), defect 5.30e-02
+  step 224/320, 27 s, GN 2 (0 rejected), defect 5.28e-02
+  step 256/320, 31 s, GN 2 (0 rejected), defect 3.60e-02
+  step 288/320, 35 s, GN 2 (0 rejected), defect 3.85e-02
+  step 320/320, 39 s, GN 2 (0 rejected), defect 3.64e-02
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 320, "eps": 0.01}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.53e-03 4.67e-03 5.11e-03 6.19e-03 (projection 6.14e-03), defect max 5.66e-02 mean 3.30e-02, GN 2.0, rejected 0, 39 s
+  step 2/20, 1 s, GN 10 (0 rejected), defect 1.09e-03
+  step 4/20, 2 s, GN 4 (1 rejected), defect 1.70e-03
+  step 6/20, 2 s, GN 4 (1 rejected), defect 4.31e-03
+  step 8/20, 2 s, GN 18 (1 rejected), defect 2.03e-03
+  step 10/20, 3 s, GN 16 (1 rejected), defect 2.19e-03
+  step 12/20, 3 s, GN 11 (1 rejected), defect 2.47e-03
+  step 14/20, 3 s, GN 16 (1 rejected), defect 2.43e-03
+  step 16/20, 4 s, GN 6 (3 rejected), defect 2.32e-03
+  step 18/20, 4 s, GN 17 (1 rejected), defect 1.96e-03
+  step 20/20, 4 s, GN 10 (1 rejected), defect 2.01e-03
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 20, "eps": 0.001}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 8.91e-03 1.80e-02 2.69e-02 3.57e-02 (projection 7.29e-04), defect max 4.31e-03 mean 2.23e-03, GN 11.8, rejected 22, 4 s
+  step 4/40, 2 s, GN 3 (1 rejected), defect 1.25e-03
+  step 8/40, 2 s, GN 3 (1 rejected), defect 1.82e-03
+  step 12/40, 3 s, GN 3 (1 rejected), defect 2.59e-03
+  step 16/40, 3 s, GN 3 (1 rejected), defect 2.76e-03
+  step 20/40, 4 s, GN 4 (1 rejected), defect 3.19e-03
+  step 24/40, 4 s, GN 4 (1 rejected), defect 3.42e-03
+  step 28/40, 5 s, GN 4 (1 rejected), defect 3.50e-03
+  step 32/40, 5 s, GN 4 (1 rejected), defect 3.12e-03
+  step 36/40, 6 s, GN 4 (1 rejected), defect 2.75e-03
+  step 40/40, 6 s, GN 3 (1 rejected), defect 2.83e-03
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 40, "eps": 0.001}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.26e-03 4.60e-03 6.94e-03 9.16e-03 (projection 5.01e-04), defect max 3.68e-03 mean 2.66e-03, GN 4.3, rejected 40, 6 s
+  step 8/80, 2 s, GN 3 (0 rejected), defect 1.30e-03
+  step 16/80, 3 s, GN 3 (0 rejected), defect 2.19e-03
+  step 24/80, 4 s, GN 3 (1 rejected), defect 3.21e-03
+  step 32/80, 5 s, GN 3 (0 rejected), defect 3.27e-03
+  step 40/80, 6 s, GN 3 (1 rejected), defect 3.96e-03
+  step 48/80, 7 s, GN 3 (1 rejected), defect 4.43e-03
+  step 56/80, 8 s, GN 3 (1 rejected), defect 4.47e-03
+  step 64/80, 9 s, GN 3 (1 rejected), defect 3.64e-03
+  step 72/80, 10 s, GN 3 (1 rejected), defect 3.56e-03
+  step 80/80, 11 s, GN 3 (0 rejected), defect 3.92e-03
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 80, "eps": 0.001}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 6.10e-04 1.20e-03 1.83e-03 2.46e-03 (projection 4.93e-04), defect max 4.62e-03 mean 3.28e-03, GN 3.1, rejected 60, 11 s
+  step 16/160, 3 s, GN 2 (0 rejected), defect 1.40e-03
+  step 32/160, 5 s, GN 2 (0 rejected), defect 2.51e-03
+  step 48/160, 7 s, GN 2 (0 rejected), defect 3.92e-03
+  step 64/160, 8 s, GN 2 (0 rejected), defect 3.90e-03
+  step 80/160, 10 s, GN 2 (0 rejected), defect 4.63e-03
+  step 96/160, 12 s, GN 2 (0 rejected), defect 5.54e-03
+  step 112/160, 14 s, GN 2 (0 rejected), defect 6.00e-03
+  step 128/160, 16 s, GN 3 (0 rejected), defect 4.74e-03
+  step 144/160, 18 s, GN 2 (0 rejected), defect 5.16e-03
+  step 160/160, 20 s, GN 2 (0 rejected), defect 4.18e-03
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 160, "eps": 0.001}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.73e-04 4.98e-04 7.47e-04 9.39e-04 (projection 6.10e-04), defect max 6.37e-03 mean 4.05e-03, GN 2.1, rejected 7, 20 s
+  step 32/320, 5 s, GN 2 (0 rejected), defect 1.45e-03
+  step 64/320, 8 s, GN 2 (0 rejected), defect 2.81e-03
+  step 96/320, 12 s, GN 2 (0 rejected), defect 4.34e-03
+  step 128/320, 16 s, GN 2 (0 rejected), defect 4.63e-03
+  step 160/320, 20 s, GN 2 (0 rejected), defect 5.18e-03
+  step 192/320, 23 s, GN 2 (0 rejected), defect 6.87e-03
+  step 224/320, 27 s, GN 2 (0 rejected), defect 7.45e-03
+  step 256/320, 31 s, GN 2 (0 rejected), defect 6.34e-03
+  step 288/320, 34 s, GN 2 (0 rejected), defect 5.63e-03
+  step 320/320, 38 s, GN 2 (0 rejected), defect 4.94e-03
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 320, "eps": 0.001}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.43e-04 4.44e-04 6.55e-04 7.42e-04 (projection 6.92e-04), defect max 7.98e-03 mean 4.75e-03, GN 2.0, rejected 0, 38 s
+  step 2/20, 2 s, GN 20 (1 rejected), defect 7.02e-04
+  step 4/20, 2 s, GN 20 (1 rejected), defect 3.89e-04
+  step 6/20, 2 s, GN 20 (1 rejected), defect 4.92e-04
+  step 8/20, 3 s, GN 20 (1 rejected), defect 4.17e-04
+  step 10/20, 3 s, GN 20 (1 rejected), defect 5.78e-04
+  step 12/20, 4 s, GN 16 (0 rejected), defect 3.57e-04
+  step 14/20, 4 s, GN 20 (1 rejected), defect 3.41e-04
+  step 16/20, 4 s, GN 20 (1 rejected), defect 3.80e-04
+  step 18/20, 5 s, GN 20 (1 rejected), defect 5.15e-04
+  step 20/20, 5 s, GN 20 (1 rejected), defect 3.32e-04
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 20, "eps": 0.0001}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 8.91e-03 1.78e-02 2.67e-02 3.56e-02 (projection 2.06e-04), defect max 7.02e-04 mean 4.30e-04, GN 18.9, rejected 19, 5 s
+  step 4/40, 2 s, GN 17 (1 rejected), defect 5.47e-04
+  step 8/40, 2 s, GN 13 (1 rejected), defect 5.42e-04
+  step 12/40, 3 s, GN 4 (1 rejected), defect 1.41e-03
+  step 16/40, 4 s, GN 15 (1 rejected), defect 4.77e-04
+  step 20/40, 5 s, GN 18 (1 rejected), defect 5.35e-04
+  step 24/40, 5 s, GN 18 (1 rejected), defect 4.77e-04
+  step 28/40, 6 s, GN 14 (1 rejected), defect 4.19e-04
+  step 32/40, 7 s, GN 16 (1 rejected), defect 4.45e-04
+  step 36/40, 8 s, GN 19 (1 rejected), defect 3.70e-04
+  step 40/40, 9 s, GN 4 (1 rejected), defect 8.66e-04
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 40, "eps": 0.0001}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 2.26e-03 4.55e-03 6.78e-03 9.04e-03 (projection 2.18e-04), defect max 1.76e-03 mean 5.62e-04, GN 14.7, rejected 39, 9 s
+  step 8/80, 2 s, GN 8 (1 rejected), defect 7.06e-04
+  step 16/80, 3 s, GN 4 (1 rejected), defect 7.56e-04
+  step 24/80, 4 s, GN 8 (1 rejected), defect 7.36e-04
+  step 32/80, 6 s, GN 4 (1 rejected), defect 6.87e-04
+  step 40/80, 7 s, GN 4 (1 rejected), defect 8.83e-04
+  step 48/80, 8 s, GN 8 (1 rejected), defect 6.88e-04
+  step 56/80, 9 s, GN 4 (1 rejected), defect 6.87e-04
+  step 64/80, 10 s, GN 4 (1 rejected), defect 6.77e-04
+  step 72/80, 12 s, GN 16 (1 rejected), defect 5.52e-04
+  step 80/80, 13 s, GN 4 (1 rejected), defect 4.95e-04
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 80, "eps": 0.0001}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 5.78e-04 1.14e-03 1.71e-03 2.28e-03 (projection 1.94e-04), defect max 1.50e-03 mean 6.89e-04, GN 6.9, rejected 85, 13 s
+  step 16/160, 3 s, GN 3 (1 rejected), defect 8.49e-04
+  step 32/160, 5 s, GN 3 (1 rejected), defect 1.09e-03
+  step 48/160, 7 s, GN 3 (1 rejected), defect 1.24e-03
+  step 64/160, 9 s, GN 3 (1 rejected), defect 9.15e-04
+  step 80/160, 11 s, GN 3 (1 rejected), defect 1.03e-03
+  step 96/160, 14 s, GN 3 (1 rejected), defect 1.01e-03
+  step 112/160, 16 s, GN 3 (1 rejected), defect 8.59e-04
+  step 128/160, 18 s, GN 3 (1 rejected), defect 8.26e-04
+  step 144/160, 20 s, GN 3 (1 rejected), defect 8.31e-04
+  step 160/160, 22 s, GN 3 (1 rejected), defect 8.34e-04
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 160, "eps": 0.0001}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 1.62e-04 3.01e-04 4.63e-04 6.31e-04 (projection 2.10e-04), defect max 1.28e-03 mean 9.40e-04, GN 3.1, rejected 159, 22 s
+  step 32/320, 5 s, GN 2 (0 rejected), defect 1.02e-03
+  step 64/320, 9 s, GN 2 (0 rejected), defect 1.48e-03
+  step 96/320, 13 s, GN 2 (0 rejected), defect 1.79e-03
+  step 128/320, 17 s, GN 3 (1 rejected), defect 1.26e-03
+  step 160/320, 21 s, GN 3 (1 rejected), defect 1.25e-03
+  step 192/320, 25 s, GN 3 (1 rejected), defect 1.20e-03
+  step 224/320, 29 s, GN 3 (1 rejected), defect 1.14e-03
+  step 256/320, 34 s, GN 3 (1 rejected), defect 8.49e-04
+  step 288/320, 38 s, GN 3 (1 rejected), defect 9.62e-04
+  step 320/320, 42 s, GN 3 (1 rejected), defect 1.01e-03
+{"problem": "square_mode", "m": 0, "width": 20, "depth": 4, "activation": "sin", "N": 320, "eps": 0.0001}
+  => n = 1383, fit 4.7e-05, error 4.69e-05 9.26e-05 1.45e-04 2.16e-04 2.92e-04 (projection 2.31e-04), defect max 1.90e-03 mean 1.17e-03, GN 2.8, rejected 233, 42 s

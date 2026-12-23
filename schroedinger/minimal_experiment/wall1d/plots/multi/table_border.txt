@@ -1,0 +1,18 @@
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/minimal_experiment/wall1d/plots/multi/h_convergence_1d_multi_border_d0.1_eps0.01.png
+  K sigma_c      rho  fit err |      N=64     N=128     N=256     N=512    N=1024    N=2048    N=4096 | runtimes [s]
+  8    0.16      1.7  5.4e-05 |       nan       nan       nan       nan 8.884e-01       nan         - | 5 4 11 59 141 256 -
+  8    0.32     6.81  5.3e-05 |       nan       nan       nan       nan       nan       nan         - | 2 8 20 59 138 246 -
+  8    0.63     27.2  4.6e-05 | 1.092e+00       nan       nan       nan 9.105e-01 3.992e-01         - | 5 7 10 64 125 239 -
+  8    1.26      109  1.6e-06 | 1.053e+00       nan       nan       nan       nan       nan         - | 5 7 10 30 67 133 -
+ 16    0.16     7.81  1.7e-04 |       nan       nan       nan 1.347e+00       nan       nan         - | 2 5 29 117 167 349 -
+ 16    0.32     31.3  1.9e-04 |       nan       nan       nan       nan       nan 7.071e-01         - | 4 5 28 79 116 369 -
+ 16    0.63      125  9.8e-05 |       nan 1.094e+00       nan       nan       nan       nan         - | 4 15 21 71 92 214 -
+ 16    1.26      500  2.0e-05 |       nan       nan 1.117e+00 1.969e+00 1.005e+00 9.990e-01         - | 1 1 45 121 173 385 -
+ 32    0.16     33.4  1.2e-03 |       nan       nan       nan       nan       nan       nan         - | 5 10 73 128 186 604 -
+ 32    0.32      133  1.1e-03 |       nan       nan       nan       nan       nan       nan         - | 3 7 33 132 187 412 -
+ 32    0.63      534  4.2e-04 |       nan       nan       nan       nan       nan 1.001e+00         - | 2 7 10 129 173 849 -
+ 32    1.26 2.14e+03  7.8e-05 |       nan       nan       nan       nan       nan 1.000e+00         - | 2 2 15 17 26 882 -
+ 64    0.16      138  2.5e-03 |       nan       nan       nan       nan       nan         -         - | 16 15 87 196 482 - -
+ 64    0.32      551  1.8e-03 |       nan       nan       nan       nan       nan         -         - | 4 9 46 98 405 - -
+ 64    0.63  2.2e+03  8.8e-04 |       nan       nan       nan       nan       nan         -         - | 3 3 25 45 107 - -
+ 64    1.26 8.82e+03  1.4e-04 |       nan       nan       nan       nan       nan       nan         - | 2 4 12 11 36 72 -

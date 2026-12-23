@@ -1,0 +1,16 @@
+QR step: _qr_p10_cg4_ck8_tail12_gammavalue, results /Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/schroedinger/qr_integrator/results/results_qr_p10_cg4_ck8_tail12_gammavalue_rho0.05_T0.4.jsonl
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+  [qr] step 10: 15600 nodes, 156 cells, 15.7 s per step
+step 10, t = 0.2500, GN ratio 7.5e-01, discarded updates 0/2 (total 0), 16.09 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 1.995e-01 | 2.7e-05                       | 5.10e-08
+0.10 | 5.517e-01 | 1.0e-04                       | 3.88e-07
+0.15 | 1.156e+00 | 2.3e-04                       | 9.87e-07
+0.20 | 1.431e+00 | 4.2e-04                       | 2.75e-06
+0.25 | 1.420e+00 | 6.4e-04                       | 3.68e-05
+0.30 | 1.370e+00 | 9.0e-04                       | 2.73e-04
+0.35 | 1.341e+00 | 1.2e-03                       | 2.96e-03
+0.40 | 1.272e+00 | 1.7e-03                       | 1.44e-02
+integration: 274.7 s
+mass outside the error grid: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 9.2e-14 1.1e-13

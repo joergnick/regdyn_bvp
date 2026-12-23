@@ -1,0 +1,17 @@
+  step 500, relative error of the training 1.43e-01, 15 s
+  step 2000, relative error of the training 2.67e-02, 67 s
+  step 5000, relative error of the training 2.32e-02, 170 s
+  step 10000, relative error of the training 1.62e-02, 347 s
+  step 15000, relative error of the training 1.11e-02, 525 s
+  step 20000, relative error of the training 8.15e-03, 693 s
+  step 25000, relative error of the training 7.23e-03, 853 s
+{"n": 32, "width": 384, "steps": 25000, "batch": 1024, "sims": 3000, "rate": 1e-3, "clip": 0.1} N 240 training 7.2e-03 | total 0.55 0.69 0.84 0.93 1.14 1.36 | without time step 0.50 0.56 0.62 0.58 0.71 0.85 | best 0.43 0.44 0.42 0.35 0.41 0.58 | 2.2 s, 3.0 iterations | six other pulses, at T: 1.41 1.34 0.89 1.04 0.88 0.91
+{"n": 32, "width": 384, "steps": 25000, "batch": 1024, "sims": 3000, "rate": 1e-3, "clip": 0.1} N 960 training 7.2e-03 | total 0.51 0.57 0.63 0.57 0.67 0.81 | without time step 0.51 0.56 0.62 0.56 0.66 0.80 | best 0.43 0.44 0.42 0.35 0.41 0.58 | 14.3 s, 3.0 iterations
+  step 500, relative error of the training 1.52e-01, 20 s
+  step 2000, relative error of the training 3.41e-02, 82 s
+  step 5000, relative error of the training 2.53e-02, 208 s
+  step 10000, relative error of the training 1.80e-02, 403 s
+  step 15000, relative error of the training 1.14e-02, 582 s
+  step 20000, relative error of the training 9.65e-03, 750 s
+{"n": 32, "seed": 1} N 240 training 9.6e-03 | total 0.64 0.81 0.97 1.14 1.31 1.59 | without time step 0.61 0.70 0.78 0.82 0.89 1.11 | best 0.56 0.59 0.56 0.58 0.55 0.78 | 1.9 s, 3.0 iterations | six other pulses, at T: 2.44 1.84 1.19 1.67 1.08 1.10
+{"n": 32, "seed": 1} N 960 training 9.6e-03 | total 0.62 0.72 0.81 0.86 0.91 1.11 | without time step 0.62 0.72 0.80 0.85 0.90 1.10 | best 0.56 0.59 0.56 0.58 0.55 0.78 | 6.1 s, 3.0 iterations

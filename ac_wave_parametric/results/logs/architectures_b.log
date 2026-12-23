@@ -1,0 +1,10 @@
+nodes 16280 320 outside r > 1.1: [0.016, 0.12, 0.17]
+poly_axis  n 990 t 0.4: fit 0.631 %, defect of d_t u [%] 1.89 1.71 1.65 1.64 | |eta| 8.0e+01, rank 899, max sv 109.6, zeros 57 %, 24 s
+poly_axis  n 990 t 0.8: fit 2.041 %, defect of d_t u [%] 7.33 6.86 6.76 6.76 | |eta| 2.3e+02, rank 957, max sv 22.0, zeros 64 %, 35 s
+poly_axis  n 990 t 1.2: fit 2.606 %, defect of d_t u [%] 9.34 8.98 8.95 8.95 | |eta| 1.7e+02, rank 977, max sv 10.9, zeros 71 %, 35 s
+poly_full  n 989 t 0.4: fit 0.688 %, defect of d_t u [%] 2.14 1.83 1.74 1.73 | |eta| 1.1e+02, rank 882, max sv 93.1, zeros 53 %, 43 s
+poly_full  n 989 t 0.8: fit 1.928 %, defect of d_t u [%] 7.15 6.41 6.27 6.26 | |eta| 2.5e+02, rank 948, max sv 30.4, zeros 62 %, 56 s
+poly_full  n 989 t 1.2: fit 2.890 %, defect of d_t u [%] 9.64 8.87 8.66 8.65 | |eta| 3.5e+02, rank 949, max sv 30.6, zeros 71 %, 62 s
+wave_full  n 988 t 0.4: fit 0.921 %, defect of d_t u [%] 2.42 2.09 1.95 1.81 | |eta| 1.1e+02, rank 739, max sv 49.7, zeros 38 %, 58 s
+wave_full  n 988 t 0.8: fit 2.680 %, defect of d_t u [%] 8.63 7.43 6.89 6.81 | |eta| 4.5e+02, rank 805, max sv 24.3, zeros 52 %, 57 s
+wave_full  n 988 t 1.2: fit 3.325 %, defect of d_t u [%] 11.50 9.66 9.02 8.96 | |eta| 5.6e+02, rank 838, max sv 33.5, zeros 60 %, 57 s

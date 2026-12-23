@@ -5,7 +5,7 @@ import sys
 import matplotlib.pyplot as plt
 import numpy as np
 
-from schroedinger_1d import FOLDER
+from schroedinger_1d import FOLDER_2D as FOLDER
 
 # Convergence plots of the network experiment of schroedinger_2d_slit_nn (fixed network and quadrature): the L2 error
 # against the finite difference reference at the final time, (1) over the time step tau = T/N with one line per eps,
@@ -15,7 +15,7 @@ from schroedinger_1d import FOLDER
 # extra files (other quadrature or network) are added as open markers, one marker per configuration.
 
 BASELINE = (10, 20, 4)  # nodes per panel (each direction), width, depth
-MARKERS = ["s", "^", "D", "v"]
+MARKERS = ["s", "^", "D", "v", "P", "*", "h", "X"]
 
 
 def load(files):
@@ -25,7 +25,8 @@ def load(files):
         for line in open(file):
             m = json.loads(line)
             c = m["config"]
-            if c.get("gauss_steps", 5) != 5 or c.get("damping", 0.9) != 0.9 or c.get("recompute_jacobian", False):
+            if (c.get("model") == "gauss" or c.get("gauss_steps", 5) != 5 or c.get("damping", 0.9) != 0.9
+                    or c.get("recompute_jacobian", False)):
                 continue
             T = m["t"][-1]
             group = groups.setdefault((c.get("n_nodes", 5), c.get("hidden_size", 20), c.get("depth", 4)), {})
@@ -86,8 +87,8 @@ def convergence_plots(file, *extra_files):
         ax.set_ylabel(rf"$\|u - u_{{FD}}\|_{{L^2}}$ at $t = {T:g}$")
         ax.grid(True, which="both", color="0.9", lw=0.6)
         ax.legend(frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(1.02, 1.0))
-        ax.set_title(f"Single slit, lines: {label(BASELINE)} (Gauss-Legendre per panel, tanh)"
-                     + ("; open markers: other configurations" if extras else ""), fontsize=10)
+        ax.set_title(f"lines: {label(BASELINE)}" + ("; open markers: other configurations" if extras else ""),
+                     fontsize=10)
         fig.tight_layout()
         out = os.path.join(FOLDER, f"convergence_nn_slit_{name}.png")
         fig.savefig(out, dpi=150)
@@ -128,7 +129,8 @@ def parameter_convergence(files):
         for line in open(file):
             m = json.loads(line)
             c = m["config"]
-            if c.get("gauss_steps", 5) != 5 or c.get("damping", 0.9) != 0.9 or c.get("recompute_jacobian", False):
+            if (c.get("model") == "gauss" or c.get("gauss_steps", 5) != 5 or c.get("damping", 0.9) != 0.9
+                    or c.get("recompute_jacobian", False)):
                 continue
             path = final_weights_file(m["tag"])
             if not os.path.exists(path) or not (np.isfinite(m["error"][-1]) and m["error"][-1] < 10):

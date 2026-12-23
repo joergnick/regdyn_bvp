@@ -1,0 +1,6 @@
+n 3193 energy eigenvalues above 1e-2,-4,-6 of the largest: p [np.int64(730), np.int64(843), np.int64(941)] v [np.int64(755), np.int64(880), np.int64(982)] 19 s
+Traceback (most recent call last):
+  File "/private/tmp/claude-502/s/410888864031/scratchpad/lin1.py", line 20, in <module>
+    B=A@T; th=lsq(B,1e-8)(yy); W=np.einsum('omn,nk->omk',V,T,optimize=True)
+      ~^~
+ValueError: matmul: Input operand 0 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?) requires 1)

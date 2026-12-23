@@ -1,0 +1,30 @@
+QR step: _qr_p10_cg4_ck8_tail12_gammavalue, results /Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/schroedinger/qr_integrator/results/results_qr_p10_cg4_ck8_tail12_gammavalue_rho0.05_T0.4.jsonl
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+  [qr] step 10: 13600 nodes, 136 cells, 14.7 s per step
+step 10, t = 0.0500, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 14.88 s per step
+  [qr] step 20: 21800 nodes, 218 cells, 18.4 s per step
+step 20, t = 0.1000, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 16.73 s per step
+  [qr] step 30: 24000 nodes, 240 cells, 25.3 s per step
+step 30, t = 0.1500, GN ratio 4.0e-01, discarded updates 0/2 (total 0), 19.69 s per step
+  [qr] step 40: 31400 nodes, 314 cells, 28.7 s per step
+step 40, t = 0.2000, GN ratio 4.0e-01, discarded updates 0/2 (total 0), 22.01 s per step
+  [qr] step 50: 43200 nodes, 432 cells, 36.7 s per step
+step 50, t = 0.2500, GN ratio 3.7e-01, discarded updates 0/2 (total 0), 25.00 s per step
+  [qr] step 60: 53000 nodes, 530 cells, 46.5 s per step
+step 60, t = 0.3000, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 28.65 s per step
+  [qr] step 70: 72900 nodes, 729 cells, 55.2 s per step
+step 70, t = 0.3500, GN ratio 4.1e-01, discarded updates 0/2 (total 0), 32.50 s per step
+  [qr] step 80: 96000 nodes, 960 cells, 72.1 s per step
+step 80, t = 0.4000, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 37.51 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 9.036e-03 | 2.7e-05                       | 6.71e-09
+0.10 | 3.828e-02 | 1.0e-04                       | 3.30e-08
+0.15 | 3.800e-02 | 2.3e-04                       | 2.30e-08
+0.20 | 4.293e-02 | 4.2e-04                       | 7.74e-07
+0.25 | 5.379e-02 | 6.4e-04                       | 8.05e-05
+0.30 | 8.190e-02 | 9.0e-04                       | 1.85e-03
+0.35 | 1.620e-01 | 1.2e-03                       | 1.11e-02
+0.40 | 2.714e-01 | 1.7e-03                       | 3.02e-02
+integration: 2979.5 s
+mass outside the error grid: 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 5.3e-12 3.2e-09 1.8e-07

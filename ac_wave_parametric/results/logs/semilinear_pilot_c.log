@@ -1,0 +1,6 @@
+  LM 70: relative L2 error 1.58e-03, 429 s
+  step 24/240, 153 s, GN 8 (0 rejected), defect 4.38e-02, on other nodes 4.61e-02
+  step 48/240, 302 s, GN 9 (0 rejected), defect 1.15e-01, on other nodes 1.23e-01
+  step 72/240, 446 s, GN 8 (0 rejected), defect 1.63e-01, on other nodes 1.76e-01
+  step 96/240, 667 s, GN 7 (0 rejected), defect 1.71e-01, on other nodes 1.88e-01
+  step 120/240, 902 s, GN 3 (5 rejected), defect 3.49e-01, on other nodes 3.62e-01

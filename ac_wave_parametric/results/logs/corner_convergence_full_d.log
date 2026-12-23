@@ -1,0 +1,9 @@
+36 of 36 runs to do
+[4/36] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 30, "eps": 1e-05, "refresh": 40, "gauss_steps": 40, "max_rejections": 40}
+  step 5/30, 422 s, defect on other nodes 1.24e-03, GN 18.6, rejected 16.4
+  step 10/30, 1096 s, defect on other nodes 3.20e-03, GN 33.0, rejected 22.4
+  step 15/30, 1565 s, defect on other nodes 1.80e-02, GN 18.4, rejected 34.4
+  step 20/30, 2048 s, defect on other nodes 5.08e-02, GN 17.6, rejected 41.0
+20 of 20 runs to do
+[4/20] {"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 0, "N": 60, "eps": 0.0001, "refresh": 40, "gauss_steps": 40, "max_rejections": 40}
+  continued after step 10/60

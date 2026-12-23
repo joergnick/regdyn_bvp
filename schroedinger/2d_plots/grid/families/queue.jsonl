@@ -1,0 +1,62 @@
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.000625, "N": 160, "cost": 160}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.0003125, "N": 160, "cost": 160}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.01, "N": 320, "cost": 320}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.005, "N": 320, "cost": 320}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.0025, "N": 320, "cost": 320}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.00125, "N": 320, "cost": 320}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.000625, "N": 320, "cost": 320}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.0003125, "N": 320, "cost": 320}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.01, "N": 640, "cost": 640}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.005, "N": 640, "cost": 640}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.0025, "N": 640, "cost": 640}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.00125, "N": 640, "cost": 640}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.000625, "N": 640, "cost": 640}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.0003125, "N": 640, "cost": 640}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.01, "N": 1280, "cost": 1280}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.005, "N": 1280, "cost": 1280}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.0025, "N": 1280, "cost": 1280}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.00125, "N": 1280, "cost": 1280}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.000625, "N": 1280, "cost": 1280}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.0003125, "N": 1280, "cost": 1280}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.01, "N": 2560, "cost": 2560}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.005, "N": 2560, "cost": 2560}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.0025, "N": 2560, "cost": 2560}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.00125, "N": 2560, "cost": 2560}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.000625, "N": 2560, "cost": 2560}
+{"family": "slit_gauss_grid_T0.4", "env": {}, "eps": 0.0003125, "N": 2560, "cost": 2560}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.0025, "N": 80, "cost": 189.6}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.0025, "N": 160, "cost": 379.3}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.00125, "N": 160, "cost": 379.3}
+{"family": "grid92_al1", "env": {"GRID_ALPHA": "1.0"}, "eps": 0.0025, "N": 80, "cost": 80.0}
+{"family": "grid92_al1", "env": {"GRID_ALPHA": "1.0"}, "eps": 0.0025, "N": 160, "cost": 160.0}
+{"family": "grid92_al1", "env": {"GRID_ALPHA": "1.0"}, "eps": 0.00125, "N": 160, "cost": 160.0}
+{"family": "grid92_al3", "env": {"GRID_ALPHA": "3.0"}, "eps": 0.0025, "N": 80, "cost": 80.0}
+{"family": "grid92_al3", "env": {"GRID_ALPHA": "3.0"}, "eps": 0.0025, "N": 160, "cost": 160.0}
+{"family": "grid92_al3", "env": {"GRID_ALPHA": "3.0"}, "eps": 0.00125, "N": 160, "cost": 160.0}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.01, "N": 80, "cost": 189.6}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.005, "N": 80, "cost": 189.6}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.00125, "N": 80, "cost": 189.6}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.000625, "N": 80, "cost": 189.6}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.0003125, "N": 80, "cost": 189.6}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.01, "N": 160, "cost": 379.3}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.005, "N": 160, "cost": 379.3}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.000625, "N": 160, "cost": 379.3}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.0003125, "N": 160, "cost": 379.3}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.01, "N": 320, "cost": 758.5}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.005, "N": 320, "cost": 758.5}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.0025, "N": 320, "cost": 758.5}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.00125, "N": 320, "cost": 758.5}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.000625, "N": 320, "cost": 758.5}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.0003125, "N": 320, "cost": 758.5}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.01, "N": 640, "cost": 1517.0}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.005, "N": 640, "cost": 1517.0}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.0025, "N": 640, "cost": 1517.0}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.00125, "N": 640, "cost": 1517.0}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.000625, "N": 640, "cost": 1517.0}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.0003125, "N": 640, "cost": 1517.0}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.01, "N": 1280, "cost": 3034.1}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.005, "N": 1280, "cost": 3034.1}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.0025, "N": 1280, "cost": 3034.1}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.00125, "N": 1280, "cost": 3034.1}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.000625, "N": 1280, "cost": 3034.1}
+{"family": "grid92_deg2", "env": {"GRID_DEG": "2"}, "eps": 0.0003125, "N": 1280, "cost": 3034.1}

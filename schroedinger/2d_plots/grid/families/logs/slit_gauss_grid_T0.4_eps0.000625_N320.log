@@ -1,0 +1,53 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.11e-05
+step 10, t = 0.0125, GN ratio 1.1e-01, discarded updates 0/2 (total 0), 3.55 s per step
+step 20, t = 0.0250, GN ratio 1.3e-01, discarded updates 0/2 (total 0), 3.73 s per step
+step 30, t = 0.0375, GN ratio 1.6e-01, discarded updates 0/2 (total 0), 4.06 s per step
+step 40, t = 0.0500, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 4.40 s per step
+step 50, t = 0.0625, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 4.82 s per step
+step 60, t = 0.0750, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 5.38 s per step
+step 70, t = 0.0875, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 5.95 s per step
+step 80, t = 0.1000, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 6.33 s per step
+step 90, t = 0.1125, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 6.52 s per step
+step 100, t = 0.1250, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 6.65 s per step
+step 110, t = 0.1375, GN ratio 2.3e-01, discarded updates 0/2 (total 0), 6.76 s per step
+step 120, t = 0.1500, GN ratio 2.6e-01, discarded updates 0/2 (total 0), 6.95 s per step
+step 130, t = 0.1625, GN ratio 2.9e-01, discarded updates 0/2 (total 0), 7.02 s per step
+step 140, t = 0.1750, GN ratio 3.3e-01, discarded updates 0/2 (total 0), 7.05 s per step
+step 150, t = 0.1875, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 7.09 s per step
+step 160, t = 0.2000, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 7.43 s per step
+step 170, t = 0.2125, GN ratio 2.8e-01, discarded updates 0/2 (total 0), 7.71 s per step
+step 180, t = 0.2250, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 7.81 s per step
+step 190, t = 0.2375, GN ratio 3.8e-01, discarded updates 0/2 (total 0), 7.88 s per step
+step 200, t = 0.2500, GN ratio 3.4e-01, discarded updates 0/2 (total 0), 8.10 s per step
+step 210, t = 0.2625, GN ratio 3.7e-01, discarded updates 0/2 (total 0), 8.47 s per step
+step 220, t = 0.2750, GN ratio 4.3e-01, discarded updates 0/2 (total 0), 8.78 s per step
+step 230, t = 0.2875, GN ratio 4.0e-01, discarded updates 0/2 (total 0), 8.99 s per step
+step 240, t = 0.3000, GN ratio 4.1e-01, discarded updates 0/2 (total 0), 9.34 s per step
+step 250, t = 0.3125, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 9.90 s per step
+step 260, t = 0.3250, GN ratio 5.3e-01, discarded updates 0/2 (total 0), 10.26 s per step
+step 270, t = 0.3375, GN ratio 9.8e-01, discarded updates 0/2 (total 0), 10.37 s per step
+step 280, t = 0.3500, GN ratio 7.4e-03, discarded updates 0/2 (total 0), 10.55 s per step
+step 290, t = 0.3625, GN ratio 1.4e+00, discarded updates 0/2 (total 0), 10.49 s per step
+step 300, t = 0.3750, GN ratio 2.4e+00, discarded updates 0/2 (total 0), 10.35 s per step
+step 310, t = 0.3875, GN ratio 3.0e+00, discarded updates 0/2 (total 0), 10.23 s per step
+step 320, t = 0.4000, GN ratio 2.6e+00, discarded updates 0/2 (total 0), 10.12 s per step
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.108e-05 | 0.0e+00                       | 3.26e-37
+0.05 | 1.130e-03 | 2.7e-05                       | 4.73e-10
+0.10 | 2.432e-03 | 1.0e-04                       | 4.06e-09
+0.15 | 2.739e-03 | 2.3e-04                       | 1.56e-08
+0.20 | 3.782e-03 | 4.2e-04                       | 1.16e-06
+0.25 | 8.646e-02 | 6.4e-04                       | 3.25e-04
+0.30 | 1.770e-01 | 9.0e-04                       | 6.09e-03
+0.35 | 4.578e+11 | 1.2e-03                       | 8.23e+20
+0.40 | 1.268e+14 | 1.7e-03                       | 1.77e+19
+integration: 3237.1 s
+python(21894) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(21898) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(21899) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(21900) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(21901) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(21902) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(21904) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(21907) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+python(21908) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.

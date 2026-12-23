@@ -1,0 +1,24 @@
+slit, fast step, Gamma: L2 + 0 H1 seminorm; results /Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/schroedinger/boundary_norm/results/results_slit_galpha0_rho0.05_T0.4.jsonl
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+  [fast] quadrature tree beyond 2e+06 nodes: update discarded
+  [fast] quadrature tree beyond 2e+06 nodes: update discarded
+step 3, t = 0.1500, GN ratio nan, discarded updates 2/2 (total 2), 9.66 s per step
+  [fast] quadrature tree beyond 2e+06 nodes: update discarded
+  [fast] quadrature tree beyond 2e+06 nodes: update discarded
+step 4, t = 0.2000, GN ratio nan, discarded updates 2/2 (total 4), 6.84 s per step
+  [fast] quadrature tree beyond 2e+06 nodes: update discarded
+  [fast] quadrature tree beyond 2e+06 nodes: update discarded
+step 5, t = 0.2500, GN ratio nan, discarded updates 2/2 (total 6), 5.40 s per step
+stopped at step 5, t = 0.2500: 3 steps without a finite update
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.245e-05 | 0.0e+00                       | 1.30e-25
+0.05 | 1.698e+00 | 2.7e-05                       | 4.46e-06
+0.10 | 1.856e+35 | 1.0e-04                       | 9.06e+61
+0.15 | 1.856e+35 | 2.3e-04                       | 9.06e+61
+0.20 | 1.856e+35 | 4.2e-04                       | 9.06e+61
+0.25 | nan | 6.4e-04                       | nan
+0.30 | nan | 9.0e-04                       | nan
+0.35 | nan | 1.2e-03                       | nan
+0.40 | nan | 1.7e-03                       | nan
+integration: 25.8 s
+mass outside the error grid: 0.0e+00 1.7e-04 nan nan nan nan nan nan nan

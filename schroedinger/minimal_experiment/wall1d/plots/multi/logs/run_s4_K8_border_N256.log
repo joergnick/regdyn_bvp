@@ -1,0 +1,5 @@
+step 32, t = 0.39, GN ratio 4.6e-01
+step 64, t = 0.79, GN ratio 3.2e-03
+step 96, t = 1.18, GN ratio 6.5e-03
+diverged at step 123 (t = 1.509)
+{"s": 4.0, "K": 8, "N": 256, "runtime": 10.13641095161438, "rel_error_T": NaN}

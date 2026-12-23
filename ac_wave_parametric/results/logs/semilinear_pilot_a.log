@@ -1,0 +1,13 @@
+  LM 100: relative L2 error 6.47e-04, 703 s
+  step 24/240, 78 s, GN 7 (0 rejected), defect 5.79e-03, on other nodes 1.16e-02
+  step 48/240, 154 s, GN 6 (0 rejected), defect 2.74e-02, on other nodes 3.17e-02
+  step 72/240, 234 s, GN 5 (3 rejected), defect 2.02e-01, on other nodes 2.13e-01
+  step 96/240, 353 s, GN 10 (1 rejected), defect 1.33e-01, on other nodes 1.45e-01
+  step 120/240, 499 s, GN 10 (0 rejected), defect 3.18e-01, on other nodes 3.31e-01
+  step 144/240, 660 s, GN 6 (3 rejected), defect 2.08e-01, on other nodes 2.36e-01
+  step 168/240, 820 s, GN 6 (1 rejected), defect 2.10e-01, on other nodes 2.36e-01
+  step 192/240, 971 s, GN 4 (3 rejected), defect 1.80e-01, on other nodes 2.06e-01
+  step 216/240, 1103 s, GN 6 (0 rejected), defect 1.83e-01, on other nodes 2.13e-01
+  step 240/240, 1251 s, GN 6 (0 rejected), defect 1.91e-01, on other nodes 2.16e-01
+{"m": 8, "alpha": 1, "N": 240} 
+  3619 parameters, fit 6.5e-04, 1251 s, GN 7.1, rejected 1.6 | error rms 0.55 2.53 4.51 7.07 8.74 10.53 | worst 0.95 4.25 9.52 15.53 19.32 24.29 | time step 0.25 0.54 0.88 1.24 1.60 1.97 | effect of a 15.07 25.65 30.83 32.34 33.03 33.71

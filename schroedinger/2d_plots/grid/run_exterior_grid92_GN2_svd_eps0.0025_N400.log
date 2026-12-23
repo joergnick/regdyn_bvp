@@ -1,0 +1,181 @@
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.11e-05
+step 10, t = 0.0125, GN ratio 1.4e-01, discarded updates 0/2 (total 0), 1.34 s per step
+step 20, t = 0.0250, GN ratio 1.1e-01, discarded updates 0/2 (total 0), 1.34 s per step
+step 30, t = 0.0375, GN ratio 1.6e-01, discarded updates 0/2 (total 0), 1.35 s per step
+step 40, t = 0.0500, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.35 s per step
+step 50, t = 0.0625, GN ratio 1.6e-01, discarded updates 0/2 (total 0), 1.36 s per step
+step 60, t = 0.0750, GN ratio 1.6e-01, discarded updates 0/2 (total 0), 1.36 s per step
+step 70, t = 0.0875, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 1.36 s per step
+step 80, t = 0.1000, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 1.36 s per step
+step 90, t = 0.1125, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 1.36 s per step
+step 100, t = 0.1250, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.38 s per step
+step 110, t = 0.1375, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.41 s per step
+step 120, t = 0.1500, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.44 s per step
+step 130, t = 0.1625, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1.49 s per step
+step 140, t = 0.1750, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 1.50 s per step
+step 150, t = 0.1875, GN ratio 2.8e-01, discarded updates 0/2 (total 0), 1.52 s per step
+step 160, t = 0.2000, GN ratio 3.2e-01, discarded updates 0/2 (total 0), 1.53 s per step
+step 170, t = 0.2125, GN ratio 3.0e-01, discarded updates 0/2 (total 0), 1.54 s per step
+step 180, t = 0.2250, GN ratio 4.4e-01, discarded updates 0/2 (total 0), 1.56 s per step
+step 190, t = 0.2375, GN ratio 3.2e-01, discarded updates 0/2 (total 0), 1.58 s per step
+step 200, t = 0.2500, GN ratio 3.0e-01, discarded updates 0/2 (total 0), 1.59 s per step
+step 210, t = 0.2625, GN ratio 3.7e-01, discarded updates 0/2 (total 0), 1.59 s per step
+step 220, t = 0.2750, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 1.59 s per step
+step 230, t = 0.2875, GN ratio 3.7e-01, discarded updates 0/2 (total 0), 1.61 s per step
+step 240, t = 0.3000, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 1.62 s per step
+step 250, t = 0.3125, GN ratio 3.9e-01, discarded updates 0/2 (total 0), 1.63 s per step
+step 260, t = 0.3250, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 1.63 s per step
+step 270, t = 0.3375, GN ratio 3.5e-01, discarded updates 0/2 (total 0), 1.63 s per step
+step 280, t = 0.3500, GN ratio 3.6e-01, discarded updates 0/2 (total 0), 1.63 s per step
+step 290, t = 0.3625, GN ratio 3.8e-01, discarded updates 0/2 (total 0), 1.62 s per step
+step 300, t = 0.3750, GN ratio 4.1e-01, discarded updates 0/2 (total 0), 1.62 s per step
+step 310, t = 0.3875, GN ratio 4.4e-01, discarded updates 0/2 (total 0), 1.62 s per step
+step 320, t = 0.4000, GN ratio 4.3e-01, discarded updates 0/2 (total 0), 1.62 s per step
+step 330, t = 0.4125, GN ratio 4.8e-01, discarded updates 0/2 (total 0), 1.62 s per step
+step 340, t = 0.4250, GN ratio nan, discarded updates 2/2 (total 2), 1.62 s per step
+step 341, t = 0.4263, GN ratio nan, discarded updates 2/2 (total 4), 1.62 s per step
+step 342, t = 0.4275, GN ratio nan, discarded updates 2/2 (total 6), 1.62 s per step
+step 343, t = 0.4288, GN ratio nan, discarded updates 2/2 (total 8), 1.62 s per step
+step 344, t = 0.4300, GN ratio nan, discarded updates 2/2 (total 10), 1.62 s per step
+step 345, t = 0.4313, GN ratio nan, discarded updates 2/2 (total 12), 1.62 s per step
+step 346, t = 0.4325, GN ratio nan, discarded updates 2/2 (total 14), 1.62 s per step
+step 347, t = 0.4338, GN ratio nan, discarded updates 2/2 (total 16), 1.62 s per step
+step 348, t = 0.4350, GN ratio nan, discarded updates 2/2 (total 18), 1.62 s per step
+step 349, t = 0.4363, GN ratio nan, discarded updates 2/2 (total 20), 1.62 s per step
+step 350, t = 0.4375, GN ratio nan, discarded updates 2/2 (total 22), 1.62 s per step
+step 351, t = 0.4388, GN ratio nan, discarded updates 2/2 (total 24), 1.62 s per step
+step 352, t = 0.4400, GN ratio nan, discarded updates 2/2 (total 26), 1.62 s per step
+step 353, t = 0.4413, GN ratio nan, discarded updates 2/2 (total 28), 1.62 s per step
+step 354, t = 0.4425, GN ratio nan, discarded updates 2/2 (total 30), 1.62 s per step
+step 355, t = 0.4438, GN ratio nan, discarded updates 2/2 (total 32), 1.62 s per step
+step 356, t = 0.4450, GN ratio nan, discarded updates 2/2 (total 34), 1.62 s per step
+step 357, t = 0.4463, GN ratio nan, discarded updates 2/2 (total 36), 1.62 s per step
+step 358, t = 0.4475, GN ratio nan, discarded updates 2/2 (total 38), 1.62 s per step
+step 359, t = 0.4487, GN ratio nan, discarded updates 2/2 (total 40), 1.62 s per step
+step 360, t = 0.4500, GN ratio nan, discarded updates 2/2 (total 42), 1.62 s per step
+step 361, t = 0.4512, GN ratio nan, discarded updates 2/2 (total 44), 1.62 s per step
+step 362, t = 0.4525, GN ratio nan, discarded updates 2/2 (total 46), 1.62 s per step
+step 363, t = 0.4537, GN ratio nan, discarded updates 2/2 (total 48), 1.62 s per step
+step 364, t = 0.4550, GN ratio nan, discarded updates 2/2 (total 50), 1.62 s per step
+step 365, t = 0.4562, GN ratio nan, discarded updates 2/2 (total 52), 1.62 s per step
+step 366, t = 0.4575, GN ratio nan, discarded updates 2/2 (total 54), 1.62 s per step
+step 367, t = 0.4587, GN ratio nan, discarded updates 2/2 (total 56), 1.62 s per step
+step 368, t = 0.4600, GN ratio nan, discarded updates 2/2 (total 58), 1.62 s per step
+step 369, t = 0.4612, GN ratio nan, discarded updates 2/2 (total 60), 1.62 s per step
+step 370, t = 0.4625, GN ratio nan, discarded updates 2/2 (total 62), 1.62 s per step
+step 371, t = 0.4637, GN ratio nan, discarded updates 2/2 (total 64), 1.62 s per step
+step 372, t = 0.4650, GN ratio nan, discarded updates 2/2 (total 66), 1.62 s per step
+step 373, t = 0.4662, GN ratio nan, discarded updates 2/2 (total 68), 1.62 s per step
+step 374, t = 0.4675, GN ratio nan, discarded updates 2/2 (total 70), 1.62 s per step
+step 375, t = 0.4688, GN ratio nan, discarded updates 2/2 (total 72), 1.62 s per step
+step 376, t = 0.4700, GN ratio nan, discarded updates 2/2 (total 74), 1.62 s per step
+step 377, t = 0.4713, GN ratio nan, discarded updates 2/2 (total 76), 1.62 s per step
+step 378, t = 0.4725, GN ratio nan, discarded updates 2/2 (total 78), 1.62 s per step
+step 379, t = 0.4738, GN ratio nan, discarded updates 2/2 (total 80), 1.62 s per step
+stopped at step 379, t = 0.4738: 40 steps without a finite update
+  out.append((float(np.sqrt(np.sum(np.abs(u - reference) ** 2)) * 2 * h), estimate))
+ t    | error     | FD reference error (estimate) | mass in walls
+0.00 | 2.108e-05 | 0.0e+00                       | 3.26e-37
+0.05 | 1.067e-03 | 2.7e-05                       | 1.13e-08
+0.10 | 2.444e-03 | 1.0e-04                       | 4.24e-08
+0.15 | 3.553e-03 | 2.3e-04                       | 1.41e-07
+0.20 | 5.220e-03 | 4.2e-04                       | 1.19e-06
+0.25 | 2.508e-02 | 6.4e-04                       | 2.62e-04
+0.30 | 5.388e-02 | 9.0e-04                       | 6.27e-03
+0.35 | 7.969e-02 | 1.2e-03                       | 2.44e-02
+0.40 | 1.001e-01 | 1.7e-03                       | 4.13e-02
+0.45 | inf | 2.1e-03                       | nan
+0.50 | nan | 2.5e-03                       | nan
+integration: 615.6 s
+  density = [np.where(mask, np.abs(v) ** 2, np.nan) for v in u]
+  error = [np.where(mask, np.abs(v - references[f]) ** 2, np.nan) for v, f in zip(u, shown)]
+Traceback (most recent call last):
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/schroedinger_2d_slit_gauss_grid.py", line 183, in <module>
+    # discrete L2 norm on the points of Omega in window (grid h, subsampled from the reference grid), started at
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/schroedinger_2d_slit_gauss_grid.py", line 138, in run
+    f.write(json.dumps(metrics) + "\n")
+^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/schroedinger_2d_slit_gauss_grid.py", line 153, in plots
+    vol = r"$\mathbb{R}^2$ minus the walls" if VOLUME == "exterior" else r"$\mathbb{R}^2$"
+  File "/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/schroedinger_2d_smooth_slit.py", line 376, in solution_plot
+    fig.colorbar(im, ax=axes[i, :], shrink=0.85, pad=0.02)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/figure.py", line 1317, in colorbar
+    cb = cbar.Colorbar(cax, mappable, **{
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorbar.py", line 401, in __init__
+    self._reset_locator_formatter_scale()
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorbar.py", line 1185, in _reset_locator_formatter_scale
+    self._process_values()
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorbar.py", line 1121, in _process_values
+    self.norm.vmin, self.norm.vmax = mtransforms._nonsingular(
+    ^^^^^^^^^^^^^^
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colors.py", line 2471, in vmin
+    self._changed()
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colors.py", line 2391, in _changed
+    self.callbacks.process('changed')
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 395, in process
+    self.exception_handler(exc)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 114, in _exception_printer
+    raise exc
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 390, in process
+    func(*args, **kwargs)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorizer.py", line 288, in changed
+    self.callbacks.process('changed')
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 395, in process
+    self.exception_handler(exc)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 114, in _exception_printer
+    raise exc
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 390, in process
+    func(*args, **kwargs)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorizer.py", line 609, in changed
+    self.callbacks.process('changed', self)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 395, in process
+    self.exception_handler(exc)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 114, in _exception_printer
+    raise exc
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 390, in process
+    func(*args, **kwargs)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorbar.py", line 535, in update_normal
+    self._draw_all()
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorbar.py", line 562, in _draw_all
+    self._process_values()
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorbar.py", line 1121, in _process_values
+    self.norm.vmin, self.norm.vmax = mtransforms._nonsingular(
+                    ^^^^^^^^^^^^^^
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colors.py", line 2483, in vmax
+    self._changed()
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colors.py", line 2391, in _changed
+    self.callbacks.process('changed')
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 395, in process
+    self.exception_handler(exc)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 114, in _exception_printer
+    raise exc
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 390, in process
+    func(*args, **kwargs)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorizer.py", line 288, in changed
+    self.callbacks.process('changed')
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 395, in process
+    self.exception_handler(exc)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 114, in _exception_printer
+    raise exc
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 390, in process
+    func(*args, **kwargs)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorizer.py", line 609, in changed
+    self.callbacks.process('changed', self)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 395, in process
+    self.exception_handler(exc)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 114, in _exception_printer
+    raise exc
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/cbook.py", line 390, in process
+    func(*args, **kwargs)
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorbar.py", line 535, in update_normal
+    self._draw_all()
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorbar.py", line 562, in _draw_all
+    self._process_values()
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colorbar.py", line 1125, in _process_values
+    b = self.norm.inverse(b)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/j.a.nick/.venvs/regdyn_bvp/lib/python3.12/site-packages/matplotlib/colors.py", line 2970, in inverse
+    raise ValueError("Invalid vmin or vmax")
+ValueError: Invalid vmin or vmax

@@ -1,0 +1,140 @@
+02:00:39 start BN_ALPHA=0 eps 1.0 N 8
+02:00:40 start BN_ALPHA=0 eps 0.015625 N 8
+02:00:41 start BN_ALPHA=0 eps 0.0009765625 N 8
+02:02:05 end (exit 0, 86 s wall) BN_ALPHA=0 eps 1.0 N 8
+02:02:05 start BN_ALPHA=0 eps 1.0 N 24
+02:02:06 end (exit 0, 85 s wall) BN_ALPHA=0 eps 0.0009765625 N 8
+02:02:06 start BN_ALPHA=0 eps 0.015625 N 24
+02:02:10 end (exit 0, 90 s wall) BN_ALPHA=0 eps 0.015625 N 8
+02:02:10 start BN_ALPHA=0 eps 0.0009765625 N 24
+02:03:50 end (exit 0, 100 s wall) BN_ALPHA=0 eps 0.0009765625 N 24
+02:03:50 start BN_ALPHA=0 eps 1.0 N 80
+02:03:54 end (exit 0, 109 s wall) BN_ALPHA=0 eps 1.0 N 24
+02:03:54 start BN_ALPHA=0 eps 0.015625 N 80
+02:04:15 end (exit 0, 129 s wall) BN_ALPHA=0 eps 0.015625 N 24
+02:04:15 start BN_ALPHA=0 eps 0.0009765625 N 80
+02:09:22 end (exit 0, 332 s wall) BN_ALPHA=0 eps 1.0 N 80
+02:09:23 start BN_ALPHA=0 eps 0.0009765625 N 640
+02:11:31 end (exit 0, 457 s wall) BN_ALPHA=0 eps 0.015625 N 80
+02:11:32 start BN_ALPHA=0 eps 1.0 N 320
+02:15:13 end (exit 0, 658 s wall) BN_ALPHA=0 eps 0.0009765625 N 80
+02:15:14 start BN_ALPHA=0 eps 0.015625 N 320
+02:31:08 end (exit 0, 1176 s wall) BN_ALPHA=0 eps 1.0 N 320
+02:31:08 start BN_ALPHA=0 eps 0.0009765625 N 320
+02:43:39 end (exit 0, 1705 s wall) BN_ALPHA=0 eps 0.015625 N 320
+02:43:39 start BN_ALPHA=10 eps 1.0 N 24
+02:50:15 end (exit 0, 396 s wall) BN_ALPHA=10 eps 1.0 N 24
+02:50:15 start BN_ALPHA=10 eps 0.015625 N 24
+02:57:33 end (exit 0, 438 s wall) BN_ALPHA=10 eps 0.015625 N 24
+02:57:33 start BN_ALPHA=10 eps 0.0009765625 N 24
+03:22:26 end (exit 0, 1493 s wall) BN_ALPHA=10 eps 0.0009765625 N 24
+03:22:28 start BN_ALPHA=10 eps 1.0 N 80
+03:27:43 end (exit 0, 3394 s wall) BN_ALPHA=0 eps 0.0009765625 N 320
+03:27:45 start BN_ALPHA=10 eps 0.015625 N 80
+03:35:22 end (exit 0, 774 s wall) BN_ALPHA=10 eps 1.0 N 80
+03:35:24 start BN_ALPHA=10 eps 0.0009765625 N 80
+03:42:30 end (exit 0, 885 s wall) BN_ALPHA=10 eps 0.015625 N 80
+03:42:31 start BN_ALPHA=10 eps 0.0009765625 N 320
+03:49:36 end (exit 0, 6013 s wall) BN_ALPHA=0 eps 0.0009765625 N 640
+03:49:38 start BN_ALPHA=0 BN_BETA=17 eps 0.0009765625 N 80
+03:54:07 end (exit 0, 1124 s wall) BN_ALPHA=10 eps 0.0009765625 N 80
+03:54:11 start BN_ALPHA=0 BN_BETA=17 eps 0.015625 N 80
+04:12:00 end (exit 0, 1068 s wall) BN_ALPHA=0 BN_BETA=17 eps 0.015625 N 80
+04:12:01 start BN_ALPHA=1 BN_ALPHA_ENDS=0 eps 0.0009765625 N 80
+04:12:48 end (exit 0, 1390 s wall) BN_ALPHA=0 BN_BETA=17 eps 0.0009765625 N 80
+04:12:49 start BN_ALPHA=0 BN_ALPHA_ENDS=1 eps 0.0009765625 N 80
+04:29:43 end (exit 0, 1062 s wall) BN_ALPHA=1 BN_ALPHA_ENDS=0 eps 0.0009765625 N 80
+04:29:47 start BN_ALPHA=1 BN_ALPHA_ENDS=0 eps 0.015625 N 80
+04:29:58 end (exit 0, 1030 s wall) BN_ALPHA=0 BN_ALPHA_ENDS=1 eps 0.0009765625 N 80
+04:30:02 start BN_ALPHA=10 eps 0.015625 N 320
+04:38:45 start BN_ALPHA=0.001 eps 0.0009765625 N 80
+04:38:59 start BN_ALPHA=0.1 eps 0.0009765625 N 80
+04:41:17 end (exit 0, 689 s wall) BN_ALPHA=1 BN_ALPHA_ENDS=0 eps 0.015625 N 80
+04:41:18 start BN_ALPHA=0 BN_BETA=0.1 eps 0.0009765625 N 80
+04:43:48 end (exit 0, 3677 s wall) BN_ALPHA=10 eps 0.0009765625 N 320
+04:43:48 start BN_ALPHA=0 BN_BETA=17 eps 0.0009765625 N 320
+04:58:00 end (exit 0, 1155 s wall) BN_ALPHA=0.001 eps 0.0009765625 N 80
+04:58:31 end (exit 0, 1171 s wall) BN_ALPHA=0.1 eps 0.0009765625 N 80
+04:59:27 end (exit 0, 1089 s wall) BN_ALPHA=0 BN_BETA=0.1 eps 0.0009765625 N 80
+05:01:37 end (exit 0, 1894 s wall) BN_ALPHA=10 eps 0.015625 N 320
+05:03:13 start BN_ALPHA=0.1 eps 0.0009765625 N 320
+05:03:14 start BN_ALPHA=0.1 eps 0.015625 N 80
+05:10:01 end (exit 0, 407 s wall) BN_ALPHA=0.1 eps 0.015625 N 80
+05:10:01 start BN_ALPHA=0 BN_BETA=0.1 eps 0.015625 N 80
+05:18:24 end (exit 0, 503 s wall) BN_ALPHA=0 BN_BETA=0.1 eps 0.015625 N 80
+05:26:33 end (exit 0, 2565 s wall) BN_ALPHA=0 BN_BETA=17 eps 0.0009765625 N 320
+05:35:58 end (exit 0, 1965 s wall) BN_ALPHA=0.1 eps 0.0009765625 N 320
+17:59:10 start BN_ALPHA=0 eps 0.00390625 N 8
+17:59:12 start BN_ALPHA=0 eps 0.0625 N 8
+17:59:14 start BN_ALPHA=0 eps 0.25 N 8
+18:01:38 end (exit 0, 144 s wall) BN_ALPHA=0 eps 0.25 N 8
+18:01:38 end (exit 0, 146 s wall) BN_ALPHA=0 eps 0.0625 N 8
+18:01:38 start BN_ALPHA=0 eps 0.0009765625 N 16
+18:01:39 start BN_ALPHA=0 eps 0.00390625 N 16
+18:01:56 end (exit 0, 166 s wall) BN_ALPHA=0 eps 0.00390625 N 8
+18:01:56 start BN_ALPHA=0 eps 0.015625 N 16
+18:04:20 end (exit 0, 162 s wall) BN_ALPHA=0 eps 0.0009765625 N 16
+18:04:20 start BN_ALPHA=0 eps 0.0625 N 16
+18:04:33 end (exit 0, 174 s wall) BN_ALPHA=0 eps 0.00390625 N 16
+18:04:33 start BN_ALPHA=0 eps 0.25 N 16
+18:04:53 end (exit 0, 177 s wall) BN_ALPHA=0 eps 0.015625 N 16
+18:04:53 start BN_ALPHA=0 eps 1.0 N 16
+18:06:33 end (exit 0, 133 s wall) BN_ALPHA=0 eps 0.0625 N 16
+18:06:33 start BN_ALPHA=0 eps 0.00390625 N 24
+18:06:45 end (exit 0, 132 s wall) BN_ALPHA=0 eps 0.25 N 16
+18:06:45 start BN_ALPHA=0 eps 0.0625 N 24
+18:06:53 end (exit 0, 120 s wall) BN_ALPHA=0 eps 1.0 N 16
+18:06:53 start BN_ALPHA=0 eps 0.25 N 24
+18:09:05 end (exit 0, 140 s wall) BN_ALPHA=0 eps 0.0625 N 24
+18:09:06 start BN_ALPHA=0 eps 0.0009765625 N 40
+18:09:10 end (exit 0, 137 s wall) BN_ALPHA=0 eps 0.25 N 24
+18:09:10 start BN_ALPHA=0 eps 0.00390625 N 40
+18:09:26 end (exit 0, 173 s wall) BN_ALPHA=0 eps 0.00390625 N 24
+18:09:26 start BN_ALPHA=0 eps 0.015625 N 40
+18:11:44 end (exit 0, 158 s wall) BN_ALPHA=0 eps 0.0009765625 N 40
+18:11:44 start BN_ALPHA=0 eps 0.0625 N 40
+18:12:41 end (exit 0, 195 s wall) BN_ALPHA=0 eps 0.015625 N 40
+18:12:41 start BN_ALPHA=0 eps 0.25 N 40
+18:12:43 end (exit 0, 213 s wall) BN_ALPHA=0 eps 0.00390625 N 40
+18:12:43 start BN_ALPHA=0 eps 1.0 N 40
+18:14:19 end (exit 0, 155 s wall) BN_ALPHA=0 eps 0.0625 N 40
+18:14:19 start BN_ALPHA=0 eps 0.00390625 N 80
+18:15:03 end (exit 0, 140 s wall) BN_ALPHA=0 eps 1.0 N 40
+18:15:03 start BN_ALPHA=0 eps 0.0625 N 80
+18:15:07 end (exit 0, 146 s wall) BN_ALPHA=0 eps 0.25 N 40
+18:15:07 start BN_ALPHA=0 eps 0.25 N 80
+18:19:18 end (exit 0, 251 s wall) BN_ALPHA=0 eps 0.25 N 80
+18:19:18 start BN_ALPHA=0 eps 0.0009765625 N 160
+18:19:33 end (exit 0, 270 s wall) BN_ALPHA=0 eps 0.0625 N 80
+18:19:33 start BN_ALPHA=0 eps 0.00390625 N 160
+18:19:50 end (exit 0, 331 s wall) BN_ALPHA=0 eps 0.00390625 N 80
+18:19:50 start BN_ALPHA=0 eps 0.015625 N 160
+18:32:51 end (exit 0, 781 s wall) BN_ALPHA=0 eps 0.015625 N 160
+18:32:51 start BN_ALPHA=0 eps 0.0625 N 160
+18:37:13 end (exit 0, 1060 s wall) BN_ALPHA=0 eps 0.00390625 N 160
+18:37:13 start BN_ALPHA=0 eps 0.25 N 160
+18:40:54 end (exit 0, 1296 s wall) BN_ALPHA=0 eps 0.0009765625 N 160
+18:40:54 start BN_ALPHA=0 eps 1.0 N 160
+18:44:58 end (exit 0, 727 s wall) BN_ALPHA=0 eps 0.0625 N 160
+18:44:58 start BN_ALPHA=0 eps 0.00390625 N 320
+18:48:03 end (exit 0, 650 s wall) BN_ALPHA=0 eps 0.25 N 160
+18:48:03 start BN_ALPHA=0 eps 0.0625 N 320
+18:50:03 end (exit 0, 549 s wall) BN_ALPHA=0 eps 1.0 N 160
+18:50:03 start BN_ALPHA=0 eps 0.25 N 320
+19:10:03 end (exit 0, 1320 s wall) BN_ALPHA=0 eps 0.0625 N 320
+19:10:19 end (exit 0, 1216 s wall) BN_ALPHA=0 eps 0.25 N 320
+19:11:29 start BN_ALPHA=0 eps 0.00390625 N 640
+19:11:31 start BN_ALPHA=0 eps 0.015625 N 640
+19:17:28 end (exit 0, 1950 s wall) BN_ALPHA=0 eps 0.00390625 N 320
+19:17:28 start BN_ALPHA=0 eps 0.0625 N 640
+19:53:30 the three N = 640 runs started 19:11-19:17 were killed about 19:50 (session restart), restarted
+19:53:31 start BN_ALPHA=0 eps 0.00390625 N 640
+19:53:33 start BN_ALPHA=0 eps 0.015625 N 640
+19:53:35 start BN_ALPHA=0 eps 0.0625 N 640
+20:21:44 end (exit 0, 1689 s wall) BN_ALPHA=0 eps 0.0625 N 640
+20:21:44 start BN_ALPHA=0 eps 0.25 N 640
+20:25:10 end (exit 0, 1897 s wall) BN_ALPHA=0 eps 0.015625 N 640
+20:25:10 start BN_ALPHA=0 eps 1.0 N 640
+20:38:11 end (exit 0, 2680 s wall) BN_ALPHA=0 eps 0.00390625 N 640
+21:22:42 end (exit 0, 3452 s wall) BN_ALPHA=0 eps 1.0 N 640
+21:22:42 end (exit 0, 3658 s wall) BN_ALPHA=0 eps 0.25 N 640

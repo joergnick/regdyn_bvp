@@ -1,0 +1,320 @@
+  LM 70: relative L2 error 1.47e-04, 151 s
+  step 24/240, 55 s, GN 7 (0 rejected), defect 3.81e-03, on other nodes 4.37e-03
+  step 48/240, 107 s, GN 10 (0 rejected), defect 2.16e-02, on other nodes 2.20e-02
+  step 72/240, 167 s, GN 3 (5 rejected), defect 2.00e-01, on other nodes 2.04e-01
+  step 96/240, 231 s, GN 7 (6 rejected), defect 1.85e-01, on other nodes 1.92e-01
+  step 120/240, 291 s, GN 3 (4 rejected), defect 5.08e-01, on other nodes 5.09e-01
+  step 144/240, 352 s, GN 10 (3 rejected), defect 2.97e-01, on other nodes 3.08e-01
+  step 168/240, 412 s, GN 10 (3 rejected), defect 3.64e-01, on other nodes 3.75e-01
+  step 192/240, 471 s, GN 10 (3 rejected), defect 2.90e-01, on other nodes 3.04e-01
+  step 216/240, 521 s, GN 10 (3 rejected), defect 2.79e-01, on other nodes 2.95e-01
+  step 240/240, 566 s, GN 10 (3 rejected), defect 2.71e-01, on other nodes 2.87e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 0, "node_seed": 0, "alpha": 1} 
+  1947 parameters, fit 1.5e-04, 566 s, GN 8.0, rejected 3.0 | error rms 0.33 2.49 4.57 7.63 9.17 10.09 | worst 0.33 2.49 4.57 7.63 9.17 10.09 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 38 s, GN 7 (0 rejected), defect 3.65e-03, on other nodes 4.19e-03
+  step 48/240, 75 s, GN 8 (0 rejected), defect 9.51e-03, on other nodes 9.84e-03
+  step 72/240, 112 s, GN 9 (0 rejected), defect 8.02e-02, on other nodes 8.19e-02
+  step 96/240, 149 s, GN 8 (0 rejected), defect 5.17e-02, on other nodes 5.42e-02
+  step 120/240, 184 s, GN 7 (0 rejected), defect 9.94e-02, on other nodes 1.03e-01
+  step 144/240, 221 s, GN 7 (0 rejected), defect 1.08e-01, on other nodes 1.19e-01
+  step 168/240, 256 s, GN 7 (0 rejected), defect 1.10e-01, on other nodes 1.20e-01
+  step 192/240, 292 s, GN 8 (0 rejected), defect 1.39e-01, on other nodes 1.45e-01
+  step 216/240, 328 s, GN 7 (0 rejected), defect 1.42e-01, on other nodes 1.54e-01
+  step 240/240, 364 s, GN 7 (0 rejected), defect 1.49e-01, on other nodes 1.62e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 0, "node_seed": 0, "alpha": 0} 
+  1947 parameters, fit 1.5e-04, 364 s, GN 7.6, rejected 0.1 | error rms 0.31 1.89 3.43 5.73 7.99 9.93 | worst 0.31 1.89 3.43 5.73 7.99 9.93 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 41 s, GN 7 (0 rejected), defect 3.74e-03, on other nodes 4.29e-03
+  step 48/240, 81 s, GN 8 (0 rejected), defect 6.50e-03, on other nodes 7.15e-03
+  step 72/240, 121 s, GN 9 (0 rejected), defect 1.05e-02, on other nodes 1.09e-02
+  step 96/240, 163 s, GN 10 (0 rejected), defect 1.84e-02, on other nodes 1.93e-02
+  step 120/240, 208 s, GN 5 (5 rejected), defect 4.19e-02, on other nodes 4.31e-02
+  step 144/240, 253 s, GN 4 (6 rejected), defect 7.71e-02, on other nodes 8.01e-02
+  step 168/240, 299 s, GN 10 (3 rejected), defect 1.05e-01, on other nodes 1.10e-01
+  step 192/240, 344 s, GN 10 (3 rejected), defect 1.20e-01, on other nodes 1.26e-01
+  step 216/240, 390 s, GN 10 (3 rejected), defect 1.34e-01, on other nodes 1.44e-01
+  step 240/240, 434 s, GN 4 (5 rejected), defect 9.64e-02, on other nodes 1.02e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 2, "seed": 0, "node_seed": 0, "alpha": 1} 
+  1951 parameters, fit 1.5e-04, 434 s, GN 8.2, rejected 2.4 | error rms 0.31 0.59 1.16 2.56 4.50 5.61 | worst 0.31 0.59 1.16 2.56 4.50 5.61 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 37 s, GN 7 (0 rejected), defect 3.66e-03, on other nodes 4.20e-03
+  step 48/240, 73 s, GN 8 (0 rejected), defect 6.00e-03, on other nodes 6.42e-03
+  step 72/240, 110 s, GN 8 (0 rejected), defect 1.04e-02, on other nodes 1.07e-02
+  step 96/240, 147 s, GN 8 (0 rejected), defect 1.71e-02, on other nodes 1.72e-02
+  step 120/240, 184 s, GN 9 (0 rejected), defect 2.84e-02, on other nodes 2.91e-02
+  step 144/240, 222 s, GN 10 (0 rejected), defect 3.07e-02, on other nodes 3.22e-02
+  step 168/240, 258 s, GN 10 (0 rejected), defect 3.59e-02, on other nodes 4.00e-02
+  step 192/240, 298 s, GN 10 (0 rejected), defect 3.69e-02, on other nodes 4.01e-02
+  step 216/240, 337 s, GN 10 (2 rejected), defect 6.02e-02, on other nodes 7.04e-02
+  step 240/240, 380 s, GN 10 (2 rejected), defect 1.28e-01, on other nodes 1.31e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 2, "seed": 0, "node_seed": 0, "alpha": 0} 
+  1951 parameters, fit 1.5e-04, 380 s, GN 8.9, rejected 0.4 | error rms 0.31 0.57 0.96 1.44 1.97 2.88 | worst 0.31 0.57 0.96 1.44 1.97 2.88 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 48/480, 85 s, GN 6 (0 rejected), defect 4.15e-03, on other nodes 4.78e-03
+  step 96/480, 173 s, GN 10 (1 rejected), defect 2.37e-02, on other nodes 2.39e-02
+  step 144/480, 269 s, GN 6 (5 rejected), defect 2.47e-01, on other nodes 2.60e-01
+  step 192/480, 375 s, GN 4 (6 rejected), defect 2.69e-01, on other nodes 2.85e-01
+  step 240/480, 475 s, GN 3 (5 rejected), defect 6.54e-01, on other nodes 6.68e-01
+  step 288/480, 569 s, GN 3 (5 rejected), defect 5.05e-01, on other nodes 5.27e-01
+  step 336/480, 663 s, GN 10 (3 rejected), defect 4.85e-01, on other nodes 5.08e-01
+  step 384/480, 758 s, GN 7 (5 rejected), defect 4.37e-01, on other nodes 4.49e-01
+  step 432/480, 853 s, GN 6 (5 rejected), defect 4.18e-01, on other nodes 4.45e-01
+  step 480/480, 953 s, GN 10 (3 rejected), defect 4.22e-01, on other nodes 4.53e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 480, "corner_terms": 0, "seed": 0, "node_seed": 0, "alpha": 1} 
+  1947 parameters, fit 1.5e-04, 953 s, GN 5.7, rejected 3.5 | error rms 0.28 2.64 5.30 9.75 11.88 13.50 | worst 0.28 2.64 5.30 9.75 11.88 13.50 | time step 0.05 0.11 0.19 0.27 0.35 0.43 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 48/480, 75 s, GN 5 (0 rejected), defect 3.86e-03, on other nodes 4.47e-03
+  step 96/480, 145 s, GN 6 (0 rejected), defect 1.02e-02, on other nodes 1.04e-02
+  step 144/480, 220 s, GN 6 (0 rejected), defect 8.63e-02, on other nodes 8.69e-02
+  step 192/480, 294 s, GN 5 (0 rejected), defect 7.45e-02, on other nodes 7.79e-02
+  step 240/480, 366 s, GN 6 (1 rejected), defect 1.75e-01, on other nodes 1.86e-01
+  step 288/480, 439 s, GN 6 (1 rejected), defect 1.64e-01, on other nodes 1.77e-01
+  step 336/480, 510 s, GN 6 (1 rejected), defect 2.18e-01, on other nodes 2.24e-01
+  step 384/480, 583 s, GN 5 (1 rejected), defect 2.41e-01, on other nodes 2.48e-01
+  step 432/480, 655 s, GN 6 (1 rejected), defect 2.66e-01, on other nodes 2.88e-01
+  step 480/480, 727 s, GN 6 (0 rejected), defect 3.01e-01, on other nodes 3.13e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 480, "corner_terms": 0, "seed": 0, "node_seed": 0, "alpha": 0} 
+  1947 parameters, fit 1.5e-04, 727 s, GN 5.6, rejected 0.5 | error rms 0.24 1.77 3.24 5.42 7.43 9.82 | worst 0.24 1.77 3.24 5.42 7.43 9.82 | time step 0.05 0.11 0.19 0.27 0.35 0.43 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 48/480, 86 s, GN 6 (0 rejected), defect 4.11e-03, on other nodes 4.74e-03
+  step 96/480, 174 s, GN 6 (0 rejected), defect 6.94e-03, on other nodes 7.35e-03
+  step 144/480, 265 s, GN 9 (0 rejected), defect 1.14e-02, on other nodes 1.21e-02
+  step 192/480, 355 s, GN 10 (1 rejected), defect 2.77e-02, on other nodes 2.91e-02
+  step 240/480, 445 s, GN 10 (1 rejected), defect 7.15e-02, on other nodes 7.27e-02
+  step 288/480, 528 s, GN 6 (7 rejected), defect 8.58e-02, on other nodes 8.96e-02
+  step 336/480, 629 s, GN 4 (5 rejected), defect 1.07e-01, on other nodes 1.13e-01
+  step 384/480, 731 s, GN 4 (6 rejected), defect 1.21e-01, on other nodes 1.23e-01
+  step 432/480, 827 s, GN 10 (3 rejected), defect 1.59e-01, on other nodes 1.73e-01
+  step 480/480, 926 s, GN 10 (3 rejected), defect 1.71e-01, on other nodes 1.79e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 480, "corner_terms": 2, "seed": 0, "node_seed": 0, "alpha": 1} 
+  1951 parameters, fit 1.5e-04, 926 s, GN 7.3, rejected 2.7 | error rms 0.25 0.45 1.11 2.26 3.70 5.81 | worst 0.25 0.45 1.11 2.26 3.70 5.81 | time step 0.05 0.11 0.19 0.27 0.35 0.43 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 48/480, 75 s, GN 5 (0 rejected), defect 3.87e-03, on other nodes 4.47e-03
+  step 96/480, 149 s, GN 6 (0 rejected), defect 6.62e-03, on other nodes 7.04e-03
+  step 144/480, 226 s, GN 6 (0 rejected), defect 1.15e-02, on other nodes 1.19e-02
+  step 192/480, 303 s, GN 7 (0 rejected), defect 1.98e-02, on other nodes 2.05e-02
+  step 240/480, 380 s, GN 8 (0 rejected), defect 3.30e-02, on other nodes 3.39e-02
+  step 288/480, 458 s, GN 8 (0 rejected), defect 4.45e-02, on other nodes 4.80e-02
+  step 336/480, 537 s, GN 7 (0 rejected), defect 5.59e-02, on other nodes 6.14e-02
+  step 384/480, 615 s, GN 8 (1 rejected), defect 7.16e-02, on other nodes 7.91e-02
+  step 432/480, 692 s, GN 7 (0 rejected), defect 8.98e-02, on other nodes 9.90e-02
+  step 480/480, 771 s, GN 10 (1 rejected), defect 9.84e-02, on other nodes 1.13e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 480, "corner_terms": 2, "seed": 0, "node_seed": 0, "alpha": 0} 
+  1951 parameters, fit 1.5e-04, 771 s, GN 7.3, rejected 0.3 | error rms 0.24 0.42 0.73 1.30 2.12 3.20 | worst 0.24 0.42 0.73 1.30 2.12 3.20 | time step 0.05 0.11 0.19 0.27 0.35 0.43 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  LM 20: relative L2 error 7.12e-06, 150 s
+  step 24/240, 140 s, GN 8 (0 rejected), defect 2.80e-03, on other nodes 3.09e-03
+  step 48/240, 279 s, GN 9 (0 rejected), defect 4.94e-03, on other nodes 5.01e-03
+  step 72/240, 414 s, GN 10 (0 rejected), defect 7.58e-03, on other nodes 7.66e-03
+  step 96/240, 577 s, GN 10 (0 rejected), defect 9.29e-03, on other nodes 9.57e-03
+  step 120/240, 793 s, GN 8 (5 rejected), defect 2.94e-02, on other nodes 3.01e-02
+  step 144/240, 1012 s, GN 4 (6 rejected), defect 4.86e-02, on other nodes 4.98e-02
+  step 168/240, 1224 s, GN 4 (6 rejected), defect 5.13e-02, on other nodes 5.16e-02
+  step 192/240, 1432 s, GN 4 (6 rejected), defect 5.27e-02, on other nodes 5.38e-02
+  step 216/240, 1587 s, GN 4 (6 rejected), defect 5.07e-02, on other nodes 5.37e-02
+  step 240/240, 1742 s, GN 4 (6 rejected), defect 5.06e-02, on other nodes 5.38e-02
+{"m": 0, "sigma": 0.1, "compact": true, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "N": 240, "corner_terms": 2, "seed": 0, "node_seed": 0, "alpha": 1} 
+  3367 parameters, fit 7.1e-06, 1742 s, GN 7.2, rejected 3.0 | error rms 0.30 0.53 0.86 1.60 2.30 2.84 | worst 0.30 0.53 0.86 1.60 2.30 2.84 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 133 s, GN 8 (0 rejected), defect 2.66e-03, on other nodes 2.88e-03
+  step 48/240, 261 s, GN 8 (0 rejected), defect 4.77e-03, on other nodes 4.83e-03
+  step 72/240, 390 s, GN 7 (0 rejected), defect 8.80e-03, on other nodes 8.90e-03
+  step 96/240, 518 s, GN 8 (0 rejected), defect 1.31e-02, on other nodes 1.33e-02
+  step 120/240, 653 s, GN 10 (0 rejected), defect 1.34e-02, on other nodes 1.36e-02
+  step 144/240, 797 s, GN 10 (0 rejected), defect 1.21e-02, on other nodes 1.24e-02
+  step 168/240, 940 s, GN 10 (0 rejected), defect 1.38e-02, on other nodes 1.45e-02
+  step 192/240, 1083 s, GN 10 (1 rejected), defect 1.60e-02, on other nodes 1.62e-02
+  step 216/240, 1228 s, GN 10 (0 rejected), defect 1.62e-02, on other nodes 1.79e-02
+  step 240/240, 1375 s, GN 10 (0 rejected), defect 1.74e-02, on other nodes 2.03e-02
+{"m": 0, "sigma": 0.1, "compact": true, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "N": 240, "corner_terms": 2, "seed": 0, "node_seed": 0, "alpha": 0} 
+  3367 parameters, fit 7.1e-06, 1375 s, GN 9.1, rejected 0.1 | error rms 0.31 0.53 0.83 1.15 1.49 1.83 | worst 0.31 0.53 0.83 1.15 1.49 1.83 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 164 s, GN 8 (0 rejected), defect 2.83e-03, on other nodes 3.11e-03
+  step 48/240, 322 s, GN 10 (0 rejected), defect 1.70e-02, on other nodes 1.70e-02
+  step 72/240, 508 s, GN 4 (6 rejected), defect 1.45e-01, on other nodes 1.46e-01
+  step 96/240, 718 s, GN 5 (6 rejected), defect 1.13e-01, on other nodes 1.15e-01
+  step 120/240, 908 s, GN 3 (5 rejected), defect 3.27e-01, on other nodes 3.26e-01
+  step 144/240, 1084 s, GN 4 (5 rejected), defect 1.39e-01, on other nodes 1.43e-01
+  step 168/240, 1266 s, GN 4 (6 rejected), defect 1.50e-01, on other nodes 1.53e-01
+  step 192/240, 1449 s, GN 4 (6 rejected), defect 1.05e-01, on other nodes 1.10e-01
+  step 216/240, 1615 s, GN 4 (6 rejected), defect 1.02e-01, on other nodes 1.03e-01
+  step 240/240, 1787 s, GN 4 (6 rejected), defect 8.91e-02, on other nodes 9.16e-02
+{"m": 0, "sigma": 0.1, "compact": true, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 0, "node_seed": 0, "alpha": 1} 
+  3363 parameters, fit 7.1e-06, 1787 s, GN 5.6, rejected 4.2 | error rms 0.32 2.02 2.60 3.77 4.06 4.54 | worst 0.32 2.02 2.60 3.77 4.06 4.54 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 130 s, GN 7 (0 rejected), defect 2.67e-03, on other nodes 2.89e-03
+  step 48/240, 257 s, GN 6 (0 rejected), defect 9.22e-03, on other nodes 9.24e-03
+  step 72/240, 388 s, GN 9 (0 rejected), defect 5.45e-02, on other nodes 5.52e-02
+  step 96/240, 519 s, GN 7 (0 rejected), defect 3.76e-02, on other nodes 3.90e-02
+  step 120/240, 647 s, GN 10 (1 rejected), defect 8.19e-02, on other nodes 8.65e-02
+  step 144/240, 775 s, GN 8 (0 rejected), defect 7.74e-02, on other nodes 8.27e-02
+  step 168/240, 907 s, GN 8 (0 rejected), defect 6.86e-02, on other nodes 7.84e-02
+  step 192/240, 1041 s, GN 8 (0 rejected), defect 7.12e-02, on other nodes 7.54e-02
+  step 216/240, 1165 s, GN 8 (0 rejected), defect 8.13e-02, on other nodes 8.97e-02
+  step 240/240, 1293 s, GN 9 (0 rejected), defect 8.16e-02, on other nodes 9.22e-02
+{"m": 0, "sigma": 0.1, "compact": true, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 0, "node_seed": 0, "alpha": 0} 
+  3363 parameters, fit 7.1e-06, 1293 s, GN 8.1, rejected 0.1 | error rms 0.32 1.66 2.74 4.38 6.04 7.73 | worst 0.32 1.66 2.74 4.38 6.04 7.73 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  LM 70: relative L2 error 1.51e-05, 129 s
+  step 24/240, 42 s, GN 7 (0 rejected), defect 3.14e-03, on other nodes 3.86e-03
+  step 48/240, 84 s, GN 8 (0 rejected), defect 6.17e-03, on other nodes 6.54e-03
+  step 72/240, 127 s, GN 9 (0 rejected), defect 1.10e-02, on other nodes 1.14e-02
+  step 96/240, 169 s, GN 10 (0 rejected), defect 1.93e-02, on other nodes 2.07e-02
+  step 120/240, 215 s, GN 10 (2 rejected), defect 4.71e-02, on other nodes 4.93e-02
+  step 144/240, 253 s, GN 4 (6 rejected), defect 6.67e-02, on other nodes 6.98e-02
+  step 168/240, 303 s, GN 4 (5 rejected), defect 8.46e-02, on other nodes 8.79e-02
+  step 192/240, 354 s, GN 10 (3 rejected), defect 1.05e-01, on other nodes 1.09e-01
+  step 216/240, 409 s, GN 10 (3 rejected), defect 1.14e-01, on other nodes 1.19e-01
+  step 240/240, 461 s, GN 10 (3 rejected), defect 1.09e-01, on other nodes 1.30e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 2, "seed": 1, "node_seed": 1, "alpha": 1} 
+  1951 parameters, fit 1.5e-05, 461 s, GN 7.9, rejected 2.4 | error rms 0.33 0.60 1.13 2.39 3.91 5.21 | worst 0.33 0.60 1.13 2.39 3.91 5.21 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 42 s, GN 8 (0 rejected), defect 2.80e-03, on other nodes 3.54e-03
+  step 48/240, 78 s, GN 8 (0 rejected), defect 5.20e-03, on other nodes 5.54e-03
+  step 72/240, 114 s, GN 8 (0 rejected), defect 1.05e-02, on other nodes 1.08e-02
+  step 96/240, 152 s, GN 9 (0 rejected), defect 1.60e-02, on other nodes 1.64e-02
+  step 120/240, 189 s, GN 10 (0 rejected), defect 2.46e-02, on other nodes 2.57e-02
+  step 144/240, 229 s, GN 10 (0 rejected), defect 3.66e-02, on other nodes 3.87e-02
+  step 168/240, 268 s, GN 10 (0 rejected), defect 3.18e-02, on other nodes 4.28e-02
+  step 192/240, 305 s, GN 10 (0 rejected), defect 3.64e-02, on other nodes 4.08e-02
+  step 216/240, 344 s, GN 10 (2 rejected), defect 7.53e-02, on other nodes 8.22e-02
+  step 240/240, 387 s, GN 10 (1 rejected), defect 6.82e-02, on other nodes 8.55e-02
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 2, "seed": 1, "node_seed": 1, "alpha": 0} 
+  1951 parameters, fit 1.5e-05, 387 s, GN 9.0, rejected 0.3 | error rms 0.32 0.57 0.96 1.45 1.97 2.73 | worst 0.32 0.57 0.96 1.45 1.97 2.73 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 42 s, GN 7 (0 rejected), defect 3.10e-03, on other nodes 3.76e-03
+  step 48/240, 84 s, GN 10 (1 rejected), defect 2.02e-02, on other nodes 2.06e-02
+  step 72/240, 132 s, GN 4 (6 rejected), defect 1.63e-01, on other nodes 1.67e-01
+  step 96/240, 179 s, GN 4 (6 rejected), defect 1.53e-01, on other nodes 1.62e-01
+  step 120/240, 227 s, GN 10 (2 rejected), defect 4.22e-01, on other nodes 4.31e-01
+  step 144/240, 275 s, GN 3 (5 rejected), defect 3.00e-01, on other nodes 3.17e-01
+  step 168/240, 323 s, GN 9 (6 rejected), defect 2.69e-01, on other nodes 2.93e-01
+  step 192/240, 373 s, GN 10 (3 rejected), defect 2.73e-01, on other nodes 2.82e-01
+  step 216/240, 421 s, GN 10 (3 rejected), defect 2.68e-01, on other nodes 2.89e-01
+  step 240/240, 470 s, GN 10 (3 rejected), defect 2.84e-01, on other nodes 3.22e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 1, "node_seed": 1, "alpha": 1} 
+  1947 parameters, fit 1.5e-05, 470 s, GN 7.8, rejected 2.8 | error rms 0.35 1.98 3.97 6.88 8.34 10.13 | worst 0.35 1.98 3.97 6.88 8.34 10.13 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 33 s, GN 8 (0 rejected), defect 2.84e-03, on other nodes 3.60e-03
+  step 48/240, 63 s, GN 7 (0 rejected), defect 9.76e-03, on other nodes 9.96e-03
+  step 72/240, 102 s, GN 9 (0 rejected), defect 6.45e-02, on other nodes 6.53e-02
+  step 96/240, 140 s, GN 8 (0 rejected), defect 4.45e-02, on other nodes 4.62e-02
+  step 120/240, 176 s, GN 8 (0 rejected), defect 9.89e-02, on other nodes 1.07e-01
+  step 144/240, 213 s, GN 7 (0 rejected), defect 1.10e-01, on other nodes 1.18e-01
+  step 168/240, 250 s, GN 6 (0 rejected), defect 1.16e-01, on other nodes 1.25e-01
+  step 192/240, 286 s, GN 7 (0 rejected), defect 1.22e-01, on other nodes 1.38e-01
+  step 216/240, 323 s, GN 6 (0 rejected), defect 1.44e-01, on other nodes 1.53e-01
+  step 240/240, 360 s, GN 6 (0 rejected), defect 1.47e-01, on other nodes 1.67e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 1, "node_seed": 1, "alpha": 0} 
+  1947 parameters, fit 1.5e-05, 360 s, GN 6.9, rejected 0.1 | error rms 0.32 1.69 2.92 4.84 6.60 8.22 | worst 0.32 1.69 2.92 4.84 6.60 8.22 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  LM 70: relative L2 error 1.50e-04, 133 s
+  step 24/240, 46 s, GN 8 (0 rejected), defect 3.33e-03, on other nodes 4.20e-03
+  step 48/240, 87 s, GN 8 (0 rejected), defect 7.11e-03, on other nodes 7.68e-03
+  step 72/240, 130 s, GN 8 (0 rejected), defect 1.11e-02, on other nodes 1.16e-02
+  step 96/240, 174 s, GN 10 (0 rejected), defect 2.13e-02, on other nodes 2.29e-02
+  step 120/240, 219 s, GN 5 (6 rejected), defect 4.60e-02, on other nodes 4.80e-02
+  step 144/240, 268 s, GN 5 (6 rejected), defect 6.67e-02, on other nodes 6.96e-02
+  step 168/240, 316 s, GN 4 (5 rejected), defect 8.04e-02, on other nodes 8.39e-02
+  step 192/240, 364 s, GN 10 (4 rejected), defect 1.27e-01, on other nodes 1.32e-01
+  step 216/240, 414 s, GN 10 (3 rejected), defect 1.33e-01, on other nodes 1.40e-01
+  step 240/240, 464 s, GN 4 (6 rejected), defect 1.49e-01, on other nodes 1.60e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 2, "seed": 2, "node_seed": 2, "alpha": 1} 
+  1951 parameters, fit 1.5e-04, 464 s, GN 7.7, rejected 2.7 | error rms 0.33 0.62 1.19 2.39 4.36 6.00 | worst 0.33 0.62 1.19 2.39 4.36 6.00 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 33 s, GN 7 (0 rejected), defect 3.34e-03, on other nodes 4.23e-03
+  step 48/240, 71 s, GN 9 (0 rejected), defect 5.99e-03, on other nodes 6.39e-03
+  step 72/240, 107 s, GN 8 (0 rejected), defect 1.28e-02, on other nodes 1.32e-02
+  step 96/240, 144 s, GN 8 (0 rejected), defect 1.96e-02, on other nodes 2.02e-02
+  step 120/240, 183 s, GN 10 (0 rejected), defect 3.05e-02, on other nodes 3.13e-02
+  step 144/240, 230 s, GN 10 (0 rejected), defect 3.87e-02, on other nodes 4.03e-02
+  step 168/240, 280 s, GN 9 (0 rejected), defect 4.21e-02, on other nodes 4.96e-02
+  step 192/240, 325 s, GN 10 (0 rejected), defect 4.57e-02, on other nodes 5.16e-02
+  step 216/240, 367 s, GN 9 (0 rejected), defect 5.25e-02, on other nodes 6.29e-02
+  step 240/240, 416 s, GN 10 (0 rejected), defect 5.59e-02, on other nodes 6.41e-02
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 2, "seed": 2, "node_seed": 2, "alpha": 0} 
+  1951 parameters, fit 1.5e-04, 416 s, GN 9.0, rejected 0.3 | error rms 0.32 0.60 1.03 1.57 2.19 2.86 | worst 0.32 0.60 1.03 1.57 2.19 2.86 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 50 s, GN 8 (0 rejected), defect 3.43e-03, on other nodes 4.29e-03
+  step 48/240, 96 s, GN 10 (1 rejected), defect 2.25e-02, on other nodes 2.28e-02
+  step 72/240, 147 s, GN 10 (3 rejected), defect 1.90e-01, on other nodes 1.95e-01
+  step 96/240, 203 s, GN 10 (3 rejected), defect 1.45e-01, on other nodes 1.50e-01
+  step 120/240, 253 s, GN 4 (6 rejected), defect 3.51e-01, on other nodes 3.62e-01
+  step 144/240, 304 s, GN 5 (5 rejected), defect 2.10e-01, on other nodes 2.20e-01
+  step 168/240, 359 s, GN 10 (2 rejected), defect 2.70e-01, on other nodes 2.80e-01
+  step 192/240, 416 s, GN 6 (5 rejected), defect 2.01e-01, on other nodes 2.18e-01
+  step 216/240, 473 s, GN 10 (3 rejected), defect 2.28e-01, on other nodes 2.35e-01
+  step 240/240, 531 s, GN 10 (3 rejected), defect 2.52e-01, on other nodes 2.61e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 2, "node_seed": 2, "alpha": 1} 
+  1947 parameters, fit 1.5e-04, 531 s, GN 7.1, rejected 3.5 | error rms 0.36 2.01 3.36 5.15 6.58 8.40 | worst 0.36 2.01 3.36 5.15 6.58 8.40 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 41 s, GN 7 (0 rejected), defect 3.35e-03, on other nodes 4.24e-03
+  step 48/240, 80 s, GN 9 (0 rejected), defect 9.43e-03, on other nodes 9.68e-03
+  step 72/240, 118 s, GN 8 (0 rejected), defect 6.40e-02, on other nodes 6.55e-02
+  step 96/240, 155 s, GN 7 (0 rejected), defect 4.95e-02, on other nodes 5.11e-02
+  step 120/240, 195 s, GN 6 (0 rejected), defect 1.22e-01, on other nodes 1.29e-01
+  step 144/240, 232 s, GN 10 (1 rejected), defect 1.25e-01, on other nodes 1.38e-01
+  step 168/240, 256 s, GN 6 (0 rejected), defect 1.20e-01, on other nodes 1.32e-01
+  step 192/240, 288 s, GN 6 (0 rejected), defect 1.17e-01, on other nodes 1.31e-01
+  step 216/240, 324 s, GN 5 (0 rejected), defect 1.40e-01, on other nodes 1.50e-01
+  step 240/240, 361 s, GN 6 (0 rejected), defect 1.52e-01, on other nodes 1.68e-01
+{"m": 0, "sigma": 0.1, "compact": true, "width": 24, "n_interior": 4000, "n_boundary": 2000, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 2, "node_seed": 2, "alpha": 0} 
+  1947 parameters, fit 1.5e-04, 361 s, GN 7.4, rejected 0.2 | error rms 0.32 1.71 2.77 4.43 5.82 7.19 | worst 0.32 1.71 2.77 4.43 5.82 7.19 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  LM 70: relative L2 error 2.69e-05, 467 s
+  step 24/240, 140 s, GN 7 (0 rejected), defect 2.82e-03, on other nodes 2.90e-03
+  step 48/240, 276 s, GN 8 (0 rejected), defect 3.30e-03, on other nodes 3.34e-03
+  step 72/240, 414 s, GN 8 (0 rejected), defect 3.80e-03, on other nodes 3.93e-03
+  step 96/240, 555 s, GN 10 (0 rejected), defect 5.40e-03, on other nodes 5.40e-03
+  step 120/240, 700 s, GN 5 (6 rejected), defect 1.84e-02, on other nodes 1.86e-02
+  step 144/240, 848 s, GN 10 (0 rejected), defect 8.21e-03, on other nodes 9.05e-03
+  step 168/240, 985 s, GN 10 (0 rejected), defect 9.75e-03, on other nodes 1.01e-02
+  step 192/240, 1124 s, GN 10 (0 rejected), defect 1.21e-02, on other nodes 1.28e-02
+  step 216/240, 1282 s, GN 5 (6 rejected), defect 1.14e-02, on other nodes 1.22e-02
+  step 240/240, 1464 s, GN 6 (6 rejected), defect 1.81e-02, on other nodes 1.92e-02
+{"m": 0, "sigma": 0.1, "compact": true, "omega": 180, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 0, "node_seed": 0, "alpha": 1} 
+  3363 parameters, fit 2.7e-05, 1464 s, GN 8.9, rejected 1.0 | error rms 0.29 0.49 0.78 1.06 1.42 1.82 | worst 0.29 0.49 0.78 1.06 1.42 1.82 | time step 0.21 0.44 0.72 1.01 1.30 1.61 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 140 s, GN 7 (0 rejected), defect 2.81e-03, on other nodes 2.91e-03
+  step 48/240, 275 s, GN 8 (0 rejected), defect 3.81e-03, on other nodes 3.85e-03
+  step 72/240, 415 s, GN 8 (0 rejected), defect 3.87e-03, on other nodes 4.01e-03
+  step 96/240, 561 s, GN 9 (0 rejected), defect 4.17e-03, on other nodes 4.31e-03
+  step 120/240, 705 s, GN 9 (0 rejected), defect 5.87e-03, on other nodes 6.04e-03
+  step 144/240, 850 s, GN 10 (0 rejected), defect 6.89e-03, on other nodes 7.35e-03
+  step 168/240, 998 s, GN 10 (0 rejected), defect 7.14e-03, on other nodes 7.29e-03
+  step 192/240, 1149 s, GN 10 (0 rejected), defect 7.97e-03, on other nodes 8.41e-03
+  step 216/240, 1291 s, GN 10 (0 rejected), defect 8.98e-03, on other nodes 9.17e-03
+  step 240/240, 1440 s, GN 10 (0 rejected), defect 8.80e-03, on other nodes 9.15e-03
+{"m": 0, "sigma": 0.1, "compact": true, "omega": 180, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 0, "node_seed": 0, "alpha": 0} 
+  3363 parameters, fit 2.7e-05, 1440 s, GN 9.1, rejected 0.0 | error rms 0.29 0.49 0.76 1.04 1.38 1.76 | worst 0.29 0.49 0.76 1.04 1.38 1.76 | time step 0.21 0.44 0.72 1.01 1.30 1.61 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  LM 70: relative L2 error 2.30e-05, 523 s
+  step 24/240, 155 s, GN 7 (0 rejected), defect 2.89e-03, on other nodes 3.17e-03
+  step 48/240, 310 s, GN 10 (0 rejected), defect 1.62e-02, on other nodes 1.62e-02
+  step 72/240, 478 s, GN 4 (6 rejected), defect 1.06e-01, on other nodes 1.07e-01
+  step 96/240, 671 s, GN 10 (0 rejected), defect 5.62e-02, on other nodes 5.94e-02
+  step 120/240, 855 s, GN 3 (3 rejected), defect 2.44e-01, on other nodes 2.45e-01
+  step 144/240, 1048 s, GN 4 (6 rejected), defect 1.17e-01, on other nodes 1.22e-01
+  step 168/240, 1240 s, GN 4 (6 rejected), defect 1.29e-01, on other nodes 1.33e-01
+  step 192/240, 1429 s, GN 4 (6 rejected), defect 8.66e-02, on other nodes 8.99e-02
+  step 216/240, 1597 s, GN 4 (6 rejected), defect 7.60e-02, on other nodes 7.94e-02
+  step 240/240, 1764 s, GN 4 (6 rejected), defect 7.36e-02, on other nodes 7.66e-02
+{"m": 0, "sigma": 0.1, "compact": true, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 1, "node_seed": 1, "alpha": 1} 
+  3363 parameters, fit 2.3e-05, 1764 s, GN 6.0, rejected 4.0 | error rms 0.34 1.53 1.78 2.98 3.22 3.66 | worst 0.34 1.53 1.78 2.98 3.22 3.66 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 125 s, GN 7 (0 rejected), defect 2.66e-03, on other nodes 2.91e-03
+  step 48/240, 247 s, GN 8 (0 rejected), defect 8.86e-03, on other nodes 8.89e-03
+  step 72/240, 377 s, GN 9 (0 rejected), defect 4.67e-02, on other nodes 4.74e-02
+  step 96/240, 508 s, GN 8 (0 rejected), defect 3.30e-02, on other nodes 3.40e-02
+  step 120/240, 638 s, GN 8 (0 rejected), defect 6.26e-02, on other nodes 6.63e-02
+  step 144/240, 759 s, GN 7 (0 rejected), defect 6.72e-02, on other nodes 7.24e-02
+  step 168/240, 888 s, GN 7 (0 rejected), defect 6.66e-02, on other nodes 7.41e-02
+  step 192/240, 1024 s, GN 7 (0 rejected), defect 6.80e-02, on other nodes 7.37e-02
+  step 216/240, 1161 s, GN 8 (0 rejected), defect 6.90e-02, on other nodes 8.00e-02
+  step 240/240, 1284 s, GN 7 (0 rejected), defect 7.50e-02, on other nodes 8.38e-02
+{"m": 0, "sigma": 0.1, "compact": true, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 1, "node_seed": 1, "alpha": 0} 
+  3363 parameters, fit 2.3e-05, 1284 s, GN 7.9, rejected 0.1 | error rms 0.31 1.52 2.57 4.27 6.06 7.84 | worst 0.31 1.52 2.57 4.27 6.06 7.84 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  LM 70: relative L2 error 9.92e-05, 455 s
+  step 24/240, 133 s, GN 7 (0 rejected), defect 3.03e-03, on other nodes 3.04e-03
+  step 48/240, 265 s, GN 10 (1 rejected), defect 1.98e-02, on other nodes 1.99e-02
+  step 72/240, 405 s, GN 10 (0 rejected), defect 9.77e-02, on other nodes 9.86e-02
+  step 96/240, 546 s, GN 9 (0 rejected), defect 5.52e-02, on other nodes 5.75e-02
+  step 120/240, 705 s, GN 7 (6 rejected), defect 1.82e-01, on other nodes 1.81e-01
+  step 144/240, 910 s, GN 5 (5 rejected), defect 8.87e-02, on other nodes 9.18e-02
+  step 168/240, 1124 s, GN 5 (5 rejected), defect 8.01e-02, on other nodes 8.29e-02
+  step 192/240, 1342 s, GN 10 (1 rejected), defect 7.12e-02, on other nodes 7.34e-02
+  step 216/240, 1553 s, GN 5 (5 rejected), defect 5.58e-02, on other nodes 5.96e-02
+  step 240/240, 1785 s, GN 6 (5 rejected), defect 5.95e-02, on other nodes 6.31e-02
+{"m": 0, "sigma": 0.1, "compact": true, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 2, "node_seed": 2, "alpha": 1} 
+  3363 parameters, fit 9.9e-05, 1785 s, GN 7.2, rejected 2.6 | error rms 0.33 1.39 1.58 2.23 2.50 2.91 | worst 0.33 1.39 1.58 2.23 2.50 2.91 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+  step 24/240, 180 s, GN 7 (0 rejected), defect 2.74e-03, on other nodes 2.79e-03
+  step 48/240, 365 s, GN 6 (0 rejected), defect 8.90e-03, on other nodes 8.94e-03
+  step 72/240, 520 s, GN 9 (0 rejected), defect 3.80e-02, on other nodes 3.82e-02
+  step 96/240, 680 s, GN 7 (0 rejected), defect 3.02e-02, on other nodes 3.15e-02
+  step 120/240, 843 s, GN 10 (1 rejected), defect 5.73e-02, on other nodes 5.98e-02
+  step 144/240, 1007 s, GN 7 (0 rejected), defect 5.92e-02, on other nodes 6.39e-02
+  step 168/240, 1138 s, GN 8 (0 rejected), defect 5.69e-02, on other nodes 6.52e-02
+  step 192/240, 1267 s, GN 8 (0 rejected), defect 5.84e-02, on other nodes 6.40e-02
+  step 216/240, 1403 s, GN 8 (0 rejected), defect 5.62e-02, on other nodes 6.03e-02
+  step 240/240, 1539 s, GN 8 (0 rejected), defect 6.29e-02, on other nodes 6.94e-02
+{"m": 0, "sigma": 0.1, "compact": true, "width": 32, "n_interior": 7000, "n_boundary": 3500, "fit_iterations": 70, "N": 240, "corner_terms": 0, "seed": 2, "node_seed": 2, "alpha": 0} 
+  3363 parameters, fit 9.9e-05, 1539 s, GN 7.8, rejected 0.1 | error rms 0.30 1.45 2.65 4.33 6.07 7.89 | worst 0.30 1.45 2.65 4.33 6.07 7.89 | time step 0.21 0.44 0.72 1.02 1.33 1.63 | effect of a 0.00 0.00 0.00 0.00 0.00 0.00
+queue finished

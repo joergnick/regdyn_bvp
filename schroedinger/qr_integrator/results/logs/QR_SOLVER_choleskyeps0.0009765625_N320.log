@@ -1,0 +1,30 @@
+QR step: _cholesky_p10_cg4_ck8_tail12, results /Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Documents/Codes/regdyn_bvp/schroedinger/qr_integrator/results/results_cholesky_p10_cg4_ck8_tail12_rho0.05_T0.4.jsonl
+u_0 fitted by 9 packets (Levenberg-Marquardt, 400 iterations): L2 error 2.25e-05
+  [qr] step 10: 9200 nodes, 92 cells, 4.6 s per step
+step 10, t = 0.0125, GN ratio 1.0e-01, discarded updates 0/2 (total 0), 4.54 s per step
+  [qr] step 20: 12800 nodes, 128 cells, 5.2 s per step
+step 20, t = 0.0250, GN ratio 1.2e-01, discarded updates 0/2 (total 0), 4.89 s per step
+  [qr] step 30: 13000 nodes, 130 cells, 6.3 s per step
+step 30, t = 0.0375, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 5.39 s per step
+  [qr] step 40: 13600 nodes, 136 cells, 14876.8 s per step
+step 40, t = 0.0500, GN ratio 2.1e-01, discarded updates 0/2 (total 0), 3818.58 s per step
+  [qr] step 50: 13400 nodes, 134 cells, 5.4 s per step
+step 50, t = 0.0625, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 3040.38 s per step
+  [qr] step 60: 16800 nodes, 168 cells, 5.7 s per step
+step 60, t = 0.0750, GN ratio 1.8e-01, discarded updates 0/2 (total 0), 2526.02 s per step
+  [qr] step 70: 17600 nodes, 176 cells, 6.8 s per step
+step 70, t = 0.0875, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 2160.92 s per step
+  [qr] step 80: 17000 nodes, 170 cells, 7.4 s per step
+step 80, t = 0.1000, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 1888.32 s per step
+  [qr] step 90: 19600 nodes, 196 cells, 7.6 s per step
+step 90, t = 0.1125, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1677.01 s per step
+  [qr] step 100: 23400 nodes, 234 cells, 9.2 s per step
+step 100, t = 0.1250, GN ratio 1.7e-01, discarded updates 0/2 (total 0), 1508.54 s per step
+  [qr] step 110: 23800 nodes, 238 cells, 9.5 s per step
+step 110, t = 0.1375, GN ratio 1.9e-01, discarded updates 0/2 (total 0), 1371.02 s per step
+  [qr] step 120: 24000 nodes, 240 cells, 10.7 s per step
+step 120, t = 0.1500, GN ratio 2.0e-01, discarded updates 0/2 (total 0), 1256.70 s per step
+  [qr] step 130: 25200 nodes, 252 cells, 11.7 s per step
+step 130, t = 0.1625, GN ratio 2.2e-01, discarded updates 0/2 (total 0), 1160.19 s per step
+  [qr] step 140: 29400 nodes, 294 cells, 12.7 s per step
+step 140, t = 0.1750, GN ratio 2.7e-01, discarded updates 0/2 (total 0), 1077.64 s per step

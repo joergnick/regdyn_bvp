@@ -1,0 +1,8 @@
+eps = 1e-6
+  continued after step 160/240
+{"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "T": 0.6, "N": 240, "frames": 3, "eps": 1e-06} fit 1.2e-05, 835 s | error 0.05 nan nan | network part 0.02 nan nan | from the boundary values 0.00 nan nan | trace at T: L2 nan, H1/2 nan, H1 nan | defect interior 4.71e-02 boundary 4.60e-02
+eps = 1e-5, full Gauss-Newton
+  step 80/240, 1192 s, defect on other nodes 4.01e-03, GN 4.8, rejected 0.0
+  step 160/240, 2969 s, defect on other nodes 5.58e-02, GN 9.5, rejected 2.1
+  step 240/240, 4736 s, defect on other nodes 1.38e-01, GN 10.9, rejected 13.6
+{"omega": 270, "width": 32, "graded": true, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "T": 0.6, "N": 240, "frames": 3, "eps": 1e-05, "refresh": 40, "gauss_steps": 40, "max_rejections": 40} fit 1.2e-05, 4736 s | error 0.07 0.46 0.41 | network part 0.05 0.45 0.38 | from the boundary values 0.00 0.00 0.01 | trace at T: L2 7.27e-05, H1/2 1.57e-04, H1 2.49e-03 | defect interior 2.26e-01 boundary 2.33e-02

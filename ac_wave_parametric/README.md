@@ -26,6 +26,10 @@ The results are in `results.pdf`.
 | `corner_plateau.py` | what limits the H1(Gamma) error at the corner: variants of the run N = 480, eps = 1e-4 up to t = 0.6 (nodes, eps, solver, width); `python corner_plateau.py "<variant>" ...`, a claim file per variant lets several processes share the list (`plots.py corner_plateau`) |
 | `semilinear.py` | semilinear equation with many bumps in the wave speed at the 270 degree corner, one network for all of them, L2(Gamma) or H1(Gamma) |
 | `semilinear_plots.py` | figures for `semilinear.py`: `solution`, `study` (error over the width, t and the effect of a), `effect` (change of p by the bumps), `convergence_eps` (error over tau, one line per eps, one panel per norm), `norms` (L2(Gamma) against H1(Gamma)) |
+| `semilinear_corner.py` | semilinear equation, pulse running into the 270 degree corner, any parametrization, L2(Gamma) or H1(Gamma): `convergence` = the runs of `corner_convergence_gn5` for this equation, `jobs list.json out.jsonl` = list of configurations, `traces` = norms of p and of its time integral on Gamma of finished runs. Several processes share the work, runs continue after an interruption |
+| `semilinear_networks.py` | parametrizations for `semilinear_corner.py` (class `Flexible`, options at the top of the file): log-polar inputs, learned lenses and coordinates, refinement levels, v = -grad psi, local basis functions, ... None of them satisfies p = 0 on Gamma by construction |
+| `semilinear_pretrained.py` | pretrained low-rank network (CoLoRA, trained on `pod_semilinear.py` solutions for other pulses), alone or together with a free network (`Enriched`) |
+| `free_space.py` | the semilinear equation in the whole plane (Fourier spectral method): check of the reference, and initial values that also represent later times (option `ahead`) |
 | `worker.sh` | runs many configurations one after the other |
 
 ## Usage
@@ -63,8 +67,80 @@ numerically indefinite (eps <= 1e-5), the damping is increased, and after too ma
 half as much per step as 5, with about the same defect); `mixed` = normal equations in single precision, Cholesky in double
 (larger defect, not faster over complete steps, therefore off); `pool` > 1 = nodes drawn by leverage scores from a larger
 set (larger defect than nodes concentrated at the corner with weights, `graded`, therefore off).
+`order` = 3 adds the second and third derivative of the defect along the update to every Gauss-Newton update (geodesic acceleration, formula in
+`MidpointWave.step`): one directional derivative and one solution with the same Cholesky factor per order. With `gauss_steps` = 8 and `refresh` = 3
+(at most 3 Jacobians per step) the defects are within 4 % of those with 5 Jacobians. `scaled` = damping mu diag(J^T J) instead of mu I.
 
 `worker.sh jobs.txt` works through a list of lines `name {configuration}` and writes to `results/name.jsonl`.
+
+## Semilinear wave at the corner: L2(Gamma) or H1(Gamma)
+
+Runs of 24 December 2026 (`semilinear_corner.py`). Equation with c = 1:
+
+    d_t p + div v = -kappa p^3 / (p_s^2 + p^2),   d_t v + grad p = 0,   p = 0 on Gamma,   kappa = 2, p_s = 0.3
+
+on the sector of 270 degrees with radius 1.2; a pulse of width 0.1 starts 0.6 away from the corner on the bisector, T = 1.2. No parametrization
+satisfies p = 0 on Gamma by construction, only the boundary term of the integrator imposes it. Every entry of the tables has four relative errors at T in %:
+
+    total / without the time step part (against the midpoint rule with the same tau) / caused by the wrong boundary values alone / v in |x| < 0.1
+
+**Study of `corner_convergence_gn5` for this equation**: sine network with 3363 parameters, at most 5 Gauss-Newton iterations per step, Jacobian renewed after
+every update, one random start. `results/semilinear_corner_gn5.jsonl` (18 of 20 runs), figures `plots/semilinear_corner_gn5` (dotted: linear equation) and
+`plots/semilinear_corner_errors` (solution and errors with both norms).
+
+| tau | eps | time step alone | L2(Gamma) | H1(Gamma) |
+| --- | --- | --- | --- | --- |
+| 0.04 | 1e-4 | 57.87 | 74.0 / 50.1 / 46.3 / 37.7 | 56.7 / 14.8 / 1.05 / 0.72 |
+| 0.04 | 1e-5 | 57.87 | 59.5 / 21.4 / 12.9 / 7.76 | 60.8 / 26.5 / 0.95 / 1.28 |
+| 0.02 | 1e-4 | 18.31 | 27.3 / 20.7 / 17.9 / 15.7 | 18.4 / 4.33 / 1.20 / 0.65 |
+| 0.02 | 1e-5 | 18.31 | 31.3 / 25.3 / 21.0 / 17.2 | 20.2 / 7.06 / 1.96 / 1.61 |
+| 0.01 | 1e-4 | 5.59 | 10.6 / 9.09 / 9.12 / 8.86 | 6.12 / 2.68 / 0.52 / 0.42 |
+| 0.01 | 1e-5 | 5.59 | 19.3 / 18.4 / 10.5 / 8.00 | 6.20 / 2.75 / 0.76 / 0.40 |
+| 0.005 | 1e-4 | 1.67 | 9.50 / 9.34 / 9.95 / 9.15 | 3.18 / 2.56 / 0.45 / 0.32 |
+| 0.005 | 1e-5 | 1.67 | 3.90 / 3.52 / 2.86 / 1.59 | 2.77 / 2.10 / 0.41 / 0.29 |
+| 0.0025 | 1e-4 | 0.46 | 9.29 / 9.26 / 10.1 / 8.80 | 4.45 / 4.37 / 0.38 / 0.50 |
+| 0.0025 | 1e-5 | 0.46 | missing | missing |
+
+With L2(Gamma) and eps = 1e-4 the error levels off at 9 to 10 %; it comes from the wrong boundary values and is almost entirely an error of v at the corner, which
+appears when the pulse arrives (t = 0.3 to 0.4) and stays. With H1(Gamma) the boundary values alone cause at most 2 %, and less than 0.8 % for tau <= 0.01.
+L2(Gamma) depends strongly on eps (tau = 0.005: 9.5 and 3.9 %). With H1(Gamma) and eps = 1e-4 the total error follows the time step down to tau = 0.005 and
+rises again at tau = 0.0025 (3.18 to 4.45 %), although the part from the boundary values falls (0.45 to 0.38 %): almost every step ends at the limit of 5
+iterations and with about 4 rejections, the defect is 1.5 to 2 times that with tau = 0.005 for t > 0.4.
+
+**Other parametrizations**: at most 3 Jacobians per step, `order` = 3, eps = 1e-4. `results/semilinear_parametrizations.jsonl` (the file also contains tests with
+the old solver, `order` = 1, and with 5 Jacobians), list of runs `results/semilinear_parametrizations_jobs3.json`, figures `plots/semilinear_parametrizations`,
+`plots/semilinear_norms_convergence`. The formulas are at the top of `semilinear_networks.py`; "knows the corner" = centres start at the corner. d = length in
+log sqrt(|x - c|^2 + d^2).
+
+| parametrization | n | knows the corner | tau = 0.01, L2(Gamma) | tau = 0.01, H1(Gamma) | tau = 0.005, L2(Gamma) | tau = 0.005, H1(Gamma) |
+| --- | --- | --- | --- | --- | --- | --- |
+| sine network | 1947 | no | 10.2 / 8.56 / 9.12 / 8.06 (2 seeds, second value 8.45 to 8.68) | 6.52 / 3.25 / 0.25 / 0.47 (2 seeds, second value 3.09 to 3.40) | 12.2 / 12.0 / 13.1 / 11.0 | 5.42 / 4.97 / 0.30 / 0.67 |
+| log-polar inputs, d >= 0.01, random start | 1869 | no | 8.13 / 5.97 / 5.71 / 5.68 | 5.73 / 1.62 / 0.07 / 0.28 | 6.59 / 6.34 / 6.34 / 5.81 | 3.04 / 2.45 / 0.07 / 0.55 |
+| log-polar inputs, d >= 0.01 | 1869 | yes | 6.54 / 3.50 / 3.14 / 3.09 (2 seeds, second value 3.36 to 3.64) | 5.77 / 1.85 / 0.06 / 0.35 (2 seeds, second value 1.84 to 1.87) | 4.25 / 3.86 / 3.69 / 2.74 | 3.18 / 2.62 / 0.05 / 0.47 |
+| log-polar inputs, d >= 0.003 | 1869 | yes | 5.97 / 2.28 / 2.24 / 1.79 | 5.76 / 1.74 / 0.03 / 0.22 | missing | missing |
+| log-polar inputs, d free | 1869 | yes | missing | 6.46 / 3.33 / 0.15 / 1.49 | missing | missing |
+| log-polar inputs, 3 centres, d = 0.1, 0.02, 0.004 at t = 0 | 1860 | yes | 5.77 / 1.65 / 1.36 / 1.03 | 5.69 / 1.58 / 0.04 / 0.31 | 3.04 / 2.44 / 1.51 / 0.98 | 2.68 / 2.00 / 0.07 / 0.25 |
+| the same, random start | 1860 | no | 10.1 / 8.41 / 8.28 / 8.26 | 5.73 / 1.75 / 0.07 / 0.18 | missing | missing |
+| 3 learned lenses | 1959 | yes | 6.11 / 2.63 / 2.39 / 2.18 | 5.70 / 1.53 / 0.04 / 0.24 | 3.58 / 3.12 / 2.56 / 2.10 | 2.70 / 2.02 / 0.05 / 0.22 |
+| v = -grad psi | 1922 | no | 11.1 / 9.63 / 8.48 / 7.95 | 5.93 / 1.97 / 0.23 / 0.38 | missing | missing |
+| 4 learned powers added | 1869 | yes | 6.71 / 3.77 / 2.78 / 1.92 | 7.08 / 4.36 / 0.14 / 0.68 | missing | missing |
+| 3 refinement levels of Gaussians added | 1883 | yes | 13.0 / 11.8 / 12.5 / 11.5 | 6.21 / 2.72 / 0.19 / 1.79 | missing | missing |
+| local basis functions, finer at x_i = 0 | 1863 | yes | 8.61 / 6.52 / 6.88 / 5.92 | 6.65 / 3.29 / 0.23 / 0.30 | missing | missing |
+| local basis functions, uniform | 1863 | no | 9.00 / 7.00 / 6.98 / 5.60 | 7.09 / 4.43 / 0.27 / 0.49 | missing | missing |
+| pretrained and free network | 1877 | yes | 10.1 / 8.54 / 2.66 / 1.03 | missing | missing | missing |
+| sine network | 3363 | no | missing | missing | 8.65 / 8.46 / 9.16 / 8.22 | 2.59 / 1.84 / 0.12 / 0.23 |
+
+Without the time step part H1(Gamma) is better in 13 of 14 pairs with tau = 0.01 (1.65 to 11.8 % with L2(Gamma), 1.53 to 4.43 % with H1(Gamma)) and in 6 of 6 pairs with tau = 0.005
+(2.44 to 12.0 % with L2(Gamma), 1.84 to 4.97 % with H1(Gamma)). With H1(Gamma) the start of the centres hardly matters, with L2(Gamma) it does. A centre that starts at a random
+point moves to the corner by itself while the pulse arrives there and stays within 0.01 of it (figure `plots/semilinear_centers`).
+
+**Which norm of the boundary values measures the error**: with G(t) = int_0^t p ds on Gamma, |G|_{H^{1/2}(Gamma)} is a lower bound for the error of v up to the defect
+in Omega (`corner.py`). `results/semilinear_traces.jsonl` (figure `plots/semilinear_traces`): error caused by the boundary values divided by |G(T)|_{H^{1/2}(Gamma)}: 0.99 to 1.07 (median 1.00) in the
+runs with L2(Gamma), 1.01 to 5.42 (median 1.51) with H1(Gamma). Divided by the L2(Gamma) norm of G(T): 3.3 to 19.0, in the study above with eps = 1e-4
+4.8 / 4.6 / 11.1 / 12.9 / 12.7 for tau = 0.04 to 0.0025: it grows and then stays, so these runs do not show that the error is unbounded relative to the L2(Gamma) norm.
+
+Not useful: pretrained low-rank networks (`semilinear_pretrained.py`; 80 or 275 evolving parameters, old solver): 7 to 8 % with L2(Gamma) in two runs, above 100 % in all
+others, both norms; refitting the stored states to the same function with a last layer that also represents time derivatives (defect 0.076 to 0.070).
 
 ## Results folders
 
@@ -107,8 +183,8 @@ set (larger defect than nodes concentrated at the corner with weights, `graded`,
   t = 1.2, network without knowledge of the domain; the time step alone causes 1.6 %. Flat wall (180 degrees), width 32: 1.8 %
   with both norms (one seed). Corner of 270 degrees, three seeds: width 24: L2(Gamma) 7.2 to 9.9 %, H1(Gamma) 8.4 to 10.1 %;
   width 32: L2(Gamma) 7.7 to 7.9 %, H1(Gamma) 2.9 to 4.5 %. The wrong boundary values alone cause 6.7 to 8.8 % with
-  L2(Gamma) and at most 0.7 % with H1(Gamma). So L2(Gamma) is not enough at the corner, and H1(Gamma) pays off once the network is
-  large enough. The file also holds runs with singular functions (`corner_terms` = 2, not in the figure): there L2(Gamma) is
+  L2(Gamma) and at most 0.7 % with H1(Gamma). So in these runs L2(Gamma) is worse at the corner once the
+  network has width 32; with the later solver (`order` = 3, section above) H1(Gamma) is better with width 24, too. The file also holds runs with singular functions (`corner_terms` = 2, not in the figure): there L2(Gamma) is
   enough (width 24: 2.7 to 2.9 % against 5.2 to 6.0 %), but such a network has to know the domain
 - `results/semilinear.jsonl` (figures `plots/semilinear_study`, `semilinear_effect`, `semilinear_solution`): 16 bumps of at
   most 1.5 % each in the wave speed (about 5 % where they overlap), one network for all of them, sigma = 0.15, T = 1; tested at

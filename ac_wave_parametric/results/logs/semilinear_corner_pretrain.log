@@ -1,0 +1,30 @@
+paused 4749, Thu Dec 24 02:20:53 CET 2026
+  step 100 relative error of the training: u 9.99e-01, d_t u 1.07e+01 (absolute), 5 s
+  step 500 relative error of the training: u 5.03e-01, d_t u 6.35e+00 (absolute), 16 s
+  step 1000 relative error of the training: u 2.97e-01, d_t u 4.34e+00 (absolute), 29 s
+  step 2500 relative error of the training: u 2.21e-01, d_t u 3.46e+00 (absolute), 71 s
+  step 5000 relative error of the training: u 1.94e-01, d_t u 3.09e+00 (absolute), 140 s
+  step 7500 relative error of the training: u 1.84e-01, d_t u 2.92e+00 (absolute), 205 s
+  step 10000 relative error of the training: u 1.73e-01, d_t u 2.75e+00 (absolute), 271 s
+  step 12500 relative error of the training: u 1.59e-01, d_t u 2.53e+00 (absolute), 338 s
+  step 15000 relative error of the training: u 1.46e-01, d_t u 2.31e+00 (absolute), 405 s
+  step 17500 relative error of the training: u 1.38e-01, d_t u 2.19e+00 (absolute), 474 s
+  step 20000 relative error of the training: u 1.25e-01, d_t u 1.97e+00 (absolute), 543 s
+  step 22500 relative error of the training: u 1.16e-01, d_t u 1.86e+00 (absolute), 611 s
+  step 25000 relative error of the training: u 1.05e-01, d_t u 1.66e+00 (absolute), 680 s
+  step 27500 relative error of the training: u 9.35e-02, d_t u 1.48e+00 (absolute), 749 s
+  step 30000 relative error of the training: u 8.38e-02, d_t u 1.34e+00 (absolute), 818 s
+  step 32500 relative error of the training: u 7.24e-02, d_t u 1.15e+00 (absolute), 887 s
+  step 35000 relative error of the training: u 6.34e-02, d_t u 1.01e+00 (absolute), 955 s
+  step 37500 relative error of the training: u 5.45e-02, d_t u 8.79e-01 (absolute), 1025 s
+  step 40000 relative error of the training: u 4.45e-02, d_t u 7.21e-01 (absolute), 1094 s
+  step 42500 relative error of the training: u 3.65e-02, d_t u 6.05e-01 (absolute), 1163 s
+  step 45000 relative error of the training: u 2.87e-02, d_t u 4.86e-01 (absolute), 1231 s
+  step 47500 relative error of the training: u 2.24e-02, d_t u 3.96e-01 (absolute), 1300 s
+  step 50000 relative error of the training: u 1.75e-02, d_t u 3.28e-01 (absolute), 1369 s
+  step 52500 relative error of the training: u 1.41e-02, d_t u 2.82e-01 (absolute), 1437 s
+  step 55000 relative error of the training: u 1.21e-02, d_t u 2.56e-01 (absolute), 1507 s
+  step 57500 relative error of the training: u 1.13e-02, d_t u 2.46e-01 (absolute), 1579 s
+  step 60000 relative error of the training: u 1.11e-02, d_t u 2.43e-01 (absolute), 1675 s
+{"steps": 60000} training error u 1.11e-02, d_t u 2.43e-01, 1675 s
+end of training Thu Dec 24 02:48:50 CET 2026

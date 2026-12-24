@@ -1,0 +1,781 @@
+{"N": 120, "alpha": 1, "depth": 4, "eps": 0.0001, "kind": "flexible", "net": {"potential": true}, "width": 24}
+  step 5/120, 29 s, defect on other nodes 7.30e-03, GN 5.0, rejected 0.0
+  step 10/120, 57 s, defect on other nodes 3.54e-03, GN 5.0, rejected 0.0
+  step 15/120, 83 s, defect on other nodes 5.61e-03, GN 5.0, rejected 0.0
+  step 20/120, 111 s, defect on other nodes 1.13e-02, GN 5.0, rejected 0.0
+  step 25/120, 138 s, defect on other nodes 5.14e-02, GN 5.0, rejected 0.0
+{"N": 120, "alpha": 1, "depth": 4, "eps": 0.0001, "kind": "flexible", "net": {"potential": true}, "width": 24}
+  continued after step 25
+  step 30/120, 169 s, defect on other nodes 2.32e-01, GN 5.0, rejected 2.8
+  step 35/120, 197 s, defect on other nodes 1.24e-01, GN 5.0, rejected 5.0
+  step 40/120, 225 s, defect on other nodes 2.20e-01, GN 5.0, rejected 4.6
+  step 45/120, 254 s, defect on other nodes 1.44e-01, GN 5.0, rejected 4.0
+  step 50/120, 281 s, defect on other nodes 1.04e-01, GN 5.0, rejected 4.4
+  step 55/120, 310 s, defect on other nodes 2.38e-01, GN 5.0, rejected 4.6
+  step 60/120, 388 s, defect on other nodes 3.38e-01, GN 5.0, rejected 3.2
+  step 65/120, 2107 s, defect on other nodes 2.40e-01, GN 5.0, rejected 4.8
+  step 70/120, 2149 s, defect on other nodes 1.77e-01, GN 5.0, rejected 3.6
+  step 75/120, 2179 s, defect on other nodes 2.12e-01, GN 5.0, rejected 4.8
+  step 80/120, 2216 s, defect on other nodes 2.43e-01, GN 5.0, rejected 4.4
+{"N": 120, "alpha": 1, "eps": 0.0001, "kind": "pretrained", "n_boundary": 2000, "n_interior": 4000, "net": {"evolve": "output", "steps": 60000}, "width": 64}
+  step 5/120, 36 s, defect on other nodes 1.04e-01, GN 4.2, rejected 0.0
+{"N": 120, "alpha": 1, "eps": 0.0001, "kind": "pretrained", "n_boundary": 2000, "n_interior": 4000, "net": {"evolve": "output", "steps": 60000}, "width": 64}
+  continued after step 5
+  step 10/120, 45 s, defect on other nodes 1.37e-01, GN 4.2, rejected 0.0
+  step 15/120, 50 s, defect on other nodes 2.14e-01, GN 3.0, rejected 0.0
+  step 20/120, 55 s, defect on other nodes 2.85e-01, GN 2.8, rejected 0.0
+  step 25/120, 59 s, defect on other nodes 3.76e-01, GN 2.2, rejected 0.0
+  step 30/120, 63 s, defect on other nodes 5.46e-01, GN 2.0, rejected 0.0
+  step 35/120, 68 s, defect on other nodes 7.71e-01, GN 2.8, rejected 0.0
+  step 40/120, 73 s, defect on other nodes 9.83e-01, GN 2.2, rejected 0.0
+  step 45/120, 78 s, defect on other nodes 1.13e+00, GN 2.4, rejected 0.6
+  step 50/120, 82 s, defect on other nodes 1.41e+00, GN 2.0, rejected 0.4
+  step 55/120, 87 s, defect on other nodes 1.50e+00, GN 2.2, rejected 1.0
+  step 60/120, 92 s, defect on other nodes 1.51e+00, GN 2.0, rejected 1.2
+  step 65/120, 98 s, defect on other nodes 1.58e+00, GN 3.2, rejected 1.2
+  step 70/120, 104 s, defect on other nodes 1.66e+00, GN 3.2, rejected 1.0
+  step 75/120, 110 s, defect on other nodes 1.66e+00, GN 3.2, rejected 1.0
+  step 80/120, 115 s, defect on other nodes 1.64e+00, GN 3.0, rejected 1.6
+  step 85/120, 121 s, defect on other nodes 1.75e+00, GN 3.0, rejected 0.8
+  step 90/120, 127 s, defect on other nodes 1.76e+00, GN 3.2, rejected 1.2
+  step 95/120, 131 s, defect on other nodes 1.73e+00, GN 2.2, rejected 0.2
+  step 100/120, 137 s, defect on other nodes 1.63e+00, GN 2.0, rejected 0.8
+  step 105/120, 141 s, defect on other nodes 1.53e+00, GN 2.2, rejected 1.0
+  step 110/120, 144 s, defect on other nodes 1.36e+00, GN 2.0, rejected 0.0
+  step 115/120, 149 s, defect on other nodes 1.31e+00, GN 2.2, rejected 1.4
+  step 120/120, 153 s, defect on other nodes 1.33e+00, GN 2.0, rejected 1.0
+RESULT {"kind": "pretrained", "width": 64, "net": {"steps": 60000, "evolve": "output"}, "n_interior": 4000, "n_boundary": 2000, "N": 120, "eps": 0.0001, "alpha": 1}
+  275 parameters, fit 6.0e-03, 153 s, GN 2.6, rejected 0.6 | error 4.48 23.33 60.14 88.56 108.71 111.29 | network part 4.34 22.97 59.12 87.80 108.42 111.33 | boundary values alone 0.14 0.56 2.62 5.12 6.19 7.48 | v at the corner 0.29 6.24 13.32 10.25 8.10 5.77
+{"N": 240, "alpha": 1, "eps": 0.0001, "kind": "pretrained", "n_boundary": 2000, "n_interior": 4000, "net": {"evolve": "output", "steps": 60000}, "width": 64}
+  step 10/240, 13 s, defect on other nodes 1.33e-01, GN 3.1, rejected 0.0
+  step 20/240, 23 s, defect on other nodes 2.08e-01, GN 2.7, rejected 0.0
+  step 30/240, 32 s, defect on other nodes 3.20e-01, GN 2.1, rejected 0.0
+  step 40/240, 40 s, defect on other nodes 4.03e-01, GN 2.0, rejected 0.0
+  step 50/240, 48 s, defect on other nodes 4.86e-01, GN 2.0, rejected 0.0
+  step 60/240, 56 s, defect on other nodes 6.23e-01, GN 2.0, rejected 0.0
+  step 70/240, 64 s, defect on other nodes 7.45e-01, GN 2.0, rejected 0.0
+  step 80/240, 72 s, defect on other nodes 9.40e-01, GN 2.0, rejected 0.0
+  step 90/240, 80 s, defect on other nodes 1.34e+00, GN 2.0, rejected 0.0
+  step 100/240, 89 s, defect on other nodes 1.72e+00, GN 2.0, rejected 0.0
+  step 110/240, 97 s, defect on other nodes 1.92e+00, GN 2.0, rejected 0.0
+  step 120/240, 106 s, defect on other nodes 2.05e+00, GN 2.2, rejected 0.6
+  step 130/240, 114 s, defect on other nodes 2.00e+00, GN 2.0, rejected 0.1
+  step 140/240, 122 s, defect on other nodes 2.09e+00, GN 2.0, rejected 0.0
+  step 150/240, 130 s, defect on other nodes 2.16e+00, GN 2.0, rejected 0.0
+  step 160/240, 139 s, defect on other nodes 2.34e+00, GN 2.2, rejected 0.6
+  step 170/240, 147 s, defect on other nodes 2.26e+00, GN 2.0, rejected 0.0
+  step 180/240, 156 s, defect on other nodes 2.07e+00, GN 2.0, rejected 0.0
+  step 190/240, 164 s, defect on other nodes 1.91e+00, GN 2.0, rejected 0.0
+  step 200/240, 172 s, defect on other nodes 1.82e+00, GN 2.0, rejected 0.0
+  step 210/240, 179 s, defect on other nodes 1.77e+00, GN 2.0, rejected 0.0
+  step 220/240, 186 s, defect on other nodes 1.76e+00, GN 2.0, rejected 0.0
+  step 230/240, 193 s, defect on other nodes 1.69e+00, GN 2.0, rejected 0.0
+  step 240/240, 200 s, defect on other nodes 1.61e+00, GN 2.0, rejected 0.0
+RESULT {"kind": "pretrained", "width": 64, "net": {"steps": 60000, "evolve": "output"}, "n_interior": 4000, "n_boundary": 2000, "N": 240, "eps": 0.0001, "alpha": 1}
+  275 parameters, fit 6.0e-03, 200 s, GN 2.1, rejected 0.1 | error 5.81 21.28 67.26 97.97 115.97 115.73 | network part 5.79 21.20 66.99 97.82 115.95 115.75 | boundary values alone 0.15 0.76 3.42 6.60 7.93 9.41 | v at the corner 0.16 5.97 15.72 11.20 12.55 10.49
+{"N": 240, "alpha": 1, "eps": 0.0001, "kind": "pretrained", "n_boundary": 2000, "n_interior": 4000, "net": {"evolve": "q", "steps": 60000}, "width": 64}
+  step 10/240, 10 s, defect on other nodes 1.15e-01, GN 2.0, rejected 0.0
+  step 20/240, 18 s, defect on other nodes 1.05e-01, GN 2.0, rejected 0.0
+  step 30/240, 25 s, defect on other nodes 9.77e-02, GN 2.0, rejected 0.0
+  step 40/240, 33 s, defect on other nodes 1.32e-01, GN 2.0, rejected 0.0
+  step 50/240, 41 s, defect on other nodes 1.69e-01, GN 2.0, rejected 0.0
+  step 60/240, 50 s, defect on other nodes 2.48e-01, GN 2.0, rejected 0.0
+  step 70/240, 58 s, defect on other nodes 3.57e-01, GN 2.0, rejected 0.0
+  step 80/240, 66 s, defect on other nodes 5.35e-01, GN 2.0, rejected 0.0
+  step 90/240, 73 s, defect on other nodes 7.18e-01, GN 2.0, rejected 0.0
+  step 100/240, 81 s, defect on other nodes 9.18e-01, GN 2.0, rejected 0.0
+  step 110/240, 90 s, defect on other nodes 1.13e+00, GN 2.3, rejected 0.6
+  step 120/240, 98 s, defect on other nodes 1.30e+00, GN 2.0, rejected 0.0
+  step 130/240, 106 s, defect on other nodes 1.67e+00, GN 2.0, rejected 0.5
+  step 140/240, 114 s, defect on other nodes 1.59e+00, GN 2.0, rejected 0.0
+  step 150/240, 122 s, defect on other nodes 1.55e+00, GN 2.0, rejected 0.0
+  step 160/240, 129 s, defect on other nodes 1.53e+00, GN 2.0, rejected 0.0
+  step 170/240, 137 s, defect on other nodes 1.56e+00, GN 2.0, rejected 0.0
+  step 180/240, 145 s, defect on other nodes 1.60e+00, GN 2.0, rejected 0.0
+  step 190/240, 150 s, defect on other nodes 1.61e+00, GN 1.1, rejected 0.0
+  step 200/240, 156 s, defect on other nodes 1.67e+00, GN 1.0, rejected 0.0
+  step 210/240, 160 s, defect on other nodes 1.71e+00, GN 1.0, rejected 0.0
+  step 220/240, 165 s, defect on other nodes 1.71e+00, GN 1.0, rejected 0.0
+  step 230/240, 170 s, defect on other nodes 1.76e+00, GN 1.0, rejected 0.0
+  step 240/240, 175 s, defect on other nodes 1.76e+00, GN 1.0, rejected 0.0
+RESULT {"kind": "pretrained", "width": 64, "net": {"steps": 60000, "evolve": "q"}, "n_interior": 4000, "n_boundary": 2000, "N": 240, "eps": 0.0001, "alpha": 1}
+  80 parameters, fit 5.9e-03, 175 s, GN 1.8, rejected 0.0 | error 2.29 12.86 44.98 112.67 138.24 132.20 | network part 2.25 12.75 44.65 112.50 138.27 132.21 | boundary values alone 0.10 0.34 2.27 4.88 8.29 12.43 | v at the corner 0.08 4.85 10.18 12.74 8.05 8.39
+{"N": 120, "alpha": 1, "depth": 4, "eps": 0.0001, "kind": "flexible", "net": {"floor": 0.01, "polar": 1}, "width": 23}
+  LM 70: relative L2 error 2.09e-04, 204 s
+  step 5/120, 46 s, defect on other nodes 6.72e-03, GN 5.0, rejected 0.2
+  step 10/120, 68 s, defect on other nodes 4.92e-03, GN 5.0, rejected 0.0
+  step 15/120, 96 s, defect on other nodes 4.11e-03, GN 5.0, rejected 0.0
+  step 20/120, 119 s, defect on other nodes 4.52e-03, GN 5.0, rejected 0.0
+  step 25/120, 152 s, defect on other nodes 1.31e-02, GN 5.0, rejected 0.0
+  step 30/120, 181 s, defect on other nodes 3.55e-02, GN 5.0, rejected 0.2
+  step 35/120, 217 s, defect on other nodes 3.43e-02, GN 5.0, rejected 2.4
+  step 40/120, 251 s, defect on other nodes 1.26e-01, GN 5.0, rejected 3.0
+  step 45/120, 277 s, defect on other nodes 8.89e-02, GN 5.0, rejected 3.4
+  step 50/120, 301 s, defect on other nodes 7.14e-02, GN 5.0, rejected 3.4
+  step 55/120, 341 s, defect on other nodes 7.85e-02, GN 5.0, rejected 4.2
+  step 60/120, 377 s, defect on other nodes 1.85e-01, GN 5.0, rejected 4.2
+  step 65/120, 402 s, defect on other nodes 1.84e-01, GN 5.0, rejected 4.0
+  step 70/120, 427 s, defect on other nodes 1.65e-01, GN 5.0, rejected 4.2
+  step 75/120, 456 s, defect on other nodes 3.32e-01, GN 5.0, rejected 4.6
+  step 80/120, 486 s, defect on other nodes 2.03e-01, GN 5.0, rejected 4.8
+  step 85/120, 523 s, defect on other nodes 2.08e-01, GN 5.0, rejected 4.2
+  step 90/120, 571 s, defect on other nodes 2.14e-01, GN 4.8, rejected 7.4
+  step 95/120, 606 s, defect on other nodes 1.94e-01, GN 5.0, rejected 4.8
+  step 100/120, 637 s, defect on other nodes 1.89e-01, GN 5.0, rejected 4.8
+  step 105/120, 666 s, defect on other nodes 1.85e-01, GN 5.0, rejected 4.4
+  step 110/120, 697 s, defect on other nodes 1.92e-01, GN 5.0, rejected 4.8
+  step 115/120, 724 s, defect on other nodes 1.84e-01, GN 5.0, rejected 4.6
+  step 120/120, 749 s, defect on other nodes 1.54e-01, GN 5.0, rejected 4.2
+RESULT {"kind": "flexible", "width": 23, "depth": 4, "net": {"polar": 1, "floor": 0.01}, "N": 120, "eps": 0.0001, "alpha": 1}
+  1869 parameters, fit 2.1e-04, 749 s, GN 5.0, rejected 3.2 | error 0.85 1.82 3.46 6.49 8.59 10.09 | network part 0.19 0.66 1.87 5.12 6.90 8.02 | boundary values alone 0.00 0.02 0.07 0.13 0.22 0.37 | v at the corner 0.02 0.53 0.97 2.21 1.94 1.80
+finished
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "kind": "flexible", "net": {"polar": 1}, "order": 3, "width": 23}
+  step 5/120, 41 s, defect on other nodes 6.80e-03, GN 4.4, rejected 0.0
+  step 10/120, 76 s, defect on other nodes 4.56e-03, GN 4.0, rejected 0.0
+  step 15/120, 101 s, defect on other nodes 4.07e-03, GN 3.4, rejected 0.0
+  step 20/120, 122 s, defect on other nodes 5.02e-03, GN 3.2, rejected 0.0
+  step 25/120, 145 s, defect on other nodes 6.51e-03, GN 3.6, rejected 0.0
+  step 30/120, 166 s, defect on other nodes 7.35e-03, GN 3.2, rejected 0.0
+  step 35/120, 192 s, defect on other nodes 8.51e-03, GN 3.2, rejected 0.0
+  step 40/120, 214 s, defect on other nodes 9.58e-03, GN 3.0, rejected 0.0
+  step 45/120, 240 s, defect on other nodes 1.01e-02, GN 3.2, rejected 0.0
+  step 50/120, 269 s, defect on other nodes 1.15e-02, GN 3.0, rejected 0.0
+  step 55/120, 306 s, defect on other nodes 2.00e-02, GN 3.8, rejected 0.0
+  step 60/120, 337 s, defect on other nodes 1.83e-02, GN 4.4, rejected 0.0
+  step 65/120, 367 s, defect on other nodes 2.18e-02, GN 4.2, rejected 0.0
+  step 70/120, 397 s, defect on other nodes 2.37e-02, GN 3.8, rejected 0.0
+  step 75/120, 428 s, defect on other nodes 3.02e-02, GN 4.0, rejected 0.0
+  step 80/120, 458 s, defect on other nodes 4.01e-02, GN 4.0, rejected 0.0
+  step 85/120, 488 s, defect on other nodes 3.43e-02, GN 4.0, rejected 0.0
+  step 90/120, 521 s, defect on other nodes 3.34e-02, GN 4.0, rejected 0.0
+  step 95/120, 547 s, defect on other nodes 4.13e-02, GN 3.0, rejected 0.0
+  step 100/120, 576 s, defect on other nodes 4.43e-02, GN 3.4, rejected 0.0
+  step 105/120, 606 s, defect on other nodes 4.52e-02, GN 4.2, rejected 0.0
+  step 110/120, 631 s, defect on other nodes 8.54e-02, GN 3.8, rejected 0.0
+  step 115/120, 662 s, defect on other nodes 6.32e-02, GN 4.0, rejected 0.2
+  step 120/120, 690 s, defect on other nodes 1.00e-01, GN 3.8, rejected 0.0
+RESULT {"kind": "flexible", "width": 23, "depth": 4, "net": {"polar": 1}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3}
+  1869 parameters, fit 2.1e-04, 690 s, GN 3.7, rejected 0.0 | error 0.84 1.79 2.82 3.86 4.88 5.93 | network part 0.16 0.48 0.81 1.20 1.60 2.09 | boundary values alone 0.01 0.31 0.75 1.12 1.46 1.84 | v at the corner 0.02 0.43 0.75 1.05 1.28 1.56
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "enriched", "net": {"start": "fit"}, "order": 3, "refresh": 3, "width": 23}
+  step 5/120, 45 s, defect on other nodes 4.08e-02, GN 3.6, rejected 2.6
+  step 10/120, 70 s, defect on other nodes 3.92e-02, GN 3.0, rejected 0.2
+  step 15/120, 93 s, defect on other nodes 5.16e-02, GN 3.0, rejected 0.0
+  step 20/120, 120 s, defect on other nodes 4.01e-02, GN 3.0, rejected 0.0
+  step 25/120, 145 s, defect on other nodes 4.25e-02, GN 3.0, rejected 0.0
+  step 30/120, 171 s, defect on other nodes 4.89e-02, GN 3.0, rejected 0.0
+  step 35/120, 201 s, defect on other nodes 8.19e-02, GN 3.2, rejected 0.6
+  step 40/120, 238 s, defect on other nodes 1.35e-01, GN 4.0, rejected 2.4
+  step 45/120, 283 s, defect on other nodes 1.57e-01, GN 4.0, rejected 3.8
+  step 50/120, 326 s, defect on other nodes 1.93e-01, GN 4.0, rejected 3.4
+  step 55/120, 370 s, defect on other nodes 2.21e-01, GN 4.0, rejected 4.4
+  step 60/120, 420 s, defect on other nodes 3.13e-01, GN 4.0, rejected 5.8
+  step 65/120, 469 s, defect on other nodes 4.99e-01, GN 4.2, rejected 5.8
+  step 70/120, 519 s, defect on other nodes 3.64e-01, GN 4.2, rejected 5.8
+  step 75/120, 571 s, defect on other nodes 3.46e-01, GN 4.6, rejected 6.0
+  step 80/120, 620 s, defect on other nodes 3.33e-01, GN 4.0, rejected 5.2
+  step 85/120, 670 s, defect on other nodes 2.87e-01, GN 4.2, rejected 5.6
+  step 90/120, 713 s, defect on other nodes 2.49e-01, GN 4.0, rejected 4.2
+  step 95/120, 759 s, defect on other nodes 2.24e-01, GN 4.0, rejected 5.0
+  step 100/120, 807 s, defect on other nodes 2.21e-01, GN 4.0, rejected 4.6
+  step 105/120, 847 s, defect on other nodes 2.21e-01, GN 4.0, rejected 3.0
+  step 110/120, 885 s, defect on other nodes 2.17e-01, GN 3.8, rejected 2.4
+  step 115/120, 930 s, defect on other nodes 2.25e-01, GN 4.0, rejected 3.2
+  step 120/120, 971 s, defect on other nodes 2.22e-01, GN 3.8, rejected 2.6
+RESULT {"kind": "enriched", "width": 23, "depth": 4, "net": {"start": "fit"}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1877 parameters, fit 3.0e-03, 971 s, GN 3.8, rejected 3.2 | error 1.17 2.79 5.52 8.53 9.63 10.14 | network part 0.78 2.14 4.72 7.65 8.44 8.54 | boundary values alone 0.03 0.57 1.29 1.69 2.14 2.66 | v at the corner 0.03 1.45 1.26 1.64 1.18 1.03
+{"N": 240, "alpha": 0, "eps": 0.01, "kind": "pretrained", "n_boundary": 2000, "n_interior": 4000, "net": {"evolve": "output", "steps": 60000}, "width": 64}
+  step 10/240, 12 s, defect on other nodes 1.81e-01, GN 2.0, rejected 0.0
+  step 20/240, 21 s, defect on other nodes 2.45e-01, GN 2.5, rejected 0.0
+  step 30/240, 31 s, defect on other nodes 2.93e-01, GN 2.9, rejected 0.0
+  step 40/240, 40 s, defect on other nodes 3.13e-01, GN 2.1, rejected 0.0
+  step 50/240, 50 s, defect on other nodes 4.16e-01, GN 2.1, rejected 0.0
+  step 60/240, 61 s, defect on other nodes 5.26e-01, GN 2.3, rejected 0.0
+  step 70/240, 71 s, defect on other nodes 6.26e-01, GN 2.3, rejected 0.0
+  step 80/240, 80 s, defect on other nodes 7.11e-01, GN 2.0, rejected 0.0
+  step 90/240, 89 s, defect on other nodes 8.63e-01, GN 2.0, rejected 0.0
+  step 100/240, 98 s, defect on other nodes 9.95e-01, GN 2.0, rejected 0.0
+  step 110/240, 107 s, defect on other nodes 1.12e+00, GN 2.0, rejected 0.0
+  step 120/240, 116 s, defect on other nodes 1.27e+00, GN 2.0, rejected 0.0
+  step 130/240, 125 s, defect on other nodes 1.41e+00, GN 2.0, rejected 0.0
+  step 140/240, 134 s, defect on other nodes 1.43e+00, GN 2.0, rejected 0.0
+  step 150/240, 143 s, defect on other nodes 1.49e+00, GN 2.0, rejected 0.0
+  step 160/240, 152 s, defect on other nodes 1.61e+00, GN 2.0, rejected 0.0
+  step 170/240, 162 s, defect on other nodes 1.73e+00, GN 2.0, rejected 0.0
+  step 180/240, 171 s, defect on other nodes 1.85e+00, GN 2.0, rejected 0.0
+  step 190/240, 181 s, defect on other nodes 1.81e+00, GN 2.0, rejected 0.0
+  step 200/240, 190 s, defect on other nodes 1.87e+00, GN 2.0, rejected 0.0
+  step 210/240, 198 s, defect on other nodes 1.94e+00, GN 1.8, rejected 0.0
+  step 220/240, 204 s, defect on other nodes 1.90e+00, GN 1.0, rejected 0.0
+  step 230/240, 212 s, defect on other nodes 1.81e+00, GN 1.7, rejected 0.0
+  step 240/240, 221 s, defect on other nodes 1.71e+00, GN 2.0, rejected 0.0
+RESULT {"kind": "pretrained", "width": 64, "net": {"steps": 60000, "evolve": "output"}, "n_interior": 4000, "n_boundary": 2000, "N": 240, "eps": 0.01, "alpha": 0}
+  275 parameters, fit 6.0e-03, 221 s, GN 2.0, rejected 0.0 | error 7.82 22.62 45.80 77.63 106.14 114.94 | network part 7.74 22.46 45.55 77.34 106.01 114.93 | boundary values alone 0.41 3.05 11.27 22.37 48.11 59.48 | v at the corner 0.18 3.95 9.28 9.63 9.48 11.81
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"potential": true}, "order": 3, "refresh": 3, "width": 24}
+  step 5/120, 36 s, defect on other nodes 8.06e-03, GN 3.2, rejected 1.2
+  step 10/120, 62 s, defect on other nodes 3.69e-03, GN 3.0, rejected 0.2
+  step 15/120, 87 s, defect on other nodes 5.06e-03, GN 3.0, rejected 0.0
+  step 20/120, 111 s, defect on other nodes 6.02e-03, GN 3.0, rejected 0.0
+  step 25/120, 136 s, defect on other nodes 1.30e-02, GN 3.0, rejected 0.0
+  step 30/120, 163 s, defect on other nodes 3.08e-02, GN 3.2, rejected 0.4
+  step 35/120, 195 s, defect on other nodes 4.87e-02, GN 3.4, rejected 1.8
+  step 40/120, 224 s, defect on other nodes 4.11e-02, GN 3.2, rejected 0.8
+  step 45/120, 247 s, defect on other nodes 4.09e-02, GN 3.0, rejected 0.0
+  step 50/120, 272 s, defect on other nodes 4.79e-02, GN 3.0, rejected 0.0
+  step 55/120, 301 s, defect on other nodes 1.28e-01, GN 3.2, rejected 0.8
+  step 60/120, 346 s, defect on other nodes 1.40e-01, GN 4.6, rejected 6.0
+  step 65/120, 391 s, defect on other nodes 1.67e-01, GN 4.8, rejected 4.6
+  step 70/120, 438 s, defect on other nodes 2.03e-01, GN 6.6, rejected 4.6
+  step 75/120, 484 s, defect on other nodes 5.63e-01, GN 6.4, rejected 5.0
+  step 80/120, 531 s, defect on other nodes 4.70e-01, GN 7.0, rejected 5.0
+  step 85/120, 582 s, defect on other nodes 2.58e-01, GN 5.4, rejected 6.4
+  step 90/120, 628 s, defect on other nodes 2.58e-01, GN 5.0, rejected 6.2
+  step 95/120, 678 s, defect on other nodes 2.85e-01, GN 4.6, rejected 6.8
+  step 100/120, 725 s, defect on other nodes 4.09e-01, GN 4.8, rejected 6.4
+  step 105/120, 774 s, defect on other nodes 3.49e-01, GN 5.0, rejected 6.4
+  step 110/120, 819 s, defect on other nodes 5.77e-01, GN 6.6, rejected 4.8
+  step 115/120, 869 s, defect on other nodes 3.94e-01, GN 4.0, rejected 6.8
+  step 120/120, 918 s, defect on other nodes 4.79e-01, GN 5.0, rejected 6.2
+RESULT {"kind": "flexible", "width": 24, "depth": 4, "net": {"potential": true}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1922 parameters, fit 3.8e-04, 918 s, GN 4.3, rejected 3.4 | error 0.85 2.39 4.13 6.47 8.74 11.08 | network part 0.18 1.66 3.10 5.25 7.41 9.63 | boundary values alone 0.01 1.09 3.02 4.82 6.63 8.48 | v at the corner 0.02 1.60 2.97 4.98 6.53 7.95
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"K": 3, "warp": "lens"}, "order": 3, "refresh": 3, "width": 24}
+  step 5/120, 30 s, defect on other nodes 6.60e-03, GN 3.2, rejected 1.0
+  step 10/120, 50 s, defect on other nodes 4.55e-03, GN 3.0, rejected 0.0
+  step 15/120, 71 s, defect on other nodes 4.56e-03, GN 3.0, rejected 0.2
+  step 20/120, 93 s, defect on other nodes 4.54e-03, GN 3.0, rejected 0.0
+  step 25/120, 114 s, defect on other nodes 7.90e-03, GN 3.0, rejected 0.0
+  step 30/120, 134 s, defect on other nodes 1.17e-02, GN 3.0, rejected 0.0
+  step 35/120, 156 s, defect on other nodes 1.31e-02, GN 3.0, rejected 0.0
+  step 40/120, 175 s, defect on other nodes 1.64e-02, GN 3.0, rejected 0.0
+  step 45/120, 197 s, defect on other nodes 1.18e-02, GN 3.0, rejected 0.0
+  step 50/120, 219 s, defect on other nodes 1.34e-02, GN 3.0, rejected 0.0
+  step 55/120, 241 s, defect on other nodes 2.51e-02, GN 3.2, rejected 0.8
+  step 60/120, 260 s, defect on other nodes 2.60e-02, GN 3.0, rejected 0.0
+  step 65/120, 283 s, defect on other nodes 3.00e-02, GN 3.0, rejected 0.0
+  step 70/120, 305 s, defect on other nodes 2.93e-02, GN 3.0, rejected 0.0
+  step 75/120, 326 s, defect on other nodes 3.17e-02, GN 3.0, rejected 0.0
+  step 80/120, 349 s, defect on other nodes 3.87e-02, GN 3.0, rejected 0.0
+  step 85/120, 372 s, defect on other nodes 3.25e-02, GN 3.0, rejected 0.0
+  step 90/120, 392 s, defect on other nodes 3.33e-02, GN 3.0, rejected 0.0
+  step 95/120, 413 s, defect on other nodes 3.46e-02, GN 3.0, rejected 0.0
+  step 100/120, 435 s, defect on other nodes 3.82e-02, GN 3.0, rejected 0.0
+  step 105/120, 457 s, defect on other nodes 4.30e-02, GN 3.0, rejected 0.0
+  step 110/120, 481 s, defect on other nodes 4.50e-02, GN 3.0, rejected 0.0
+  step 115/120, 501 s, defect on other nodes 4.89e-02, GN 3.0, rejected 0.0
+  step 120/120, 524 s, defect on other nodes 4.99e-02, GN 3.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 24, "depth": 4, "net": {"warp": "lens", "K": 3}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1959 parameters, fit 1.5e-04, 524 s, GN 3.0, rejected 0.1 | error 0.84 1.86 2.92 3.99 5.06 6.11 | network part 0.16 0.70 1.08 1.58 2.12 2.63 | boundary values alone 0.01 0.40 0.94 1.53 1.95 2.39 | v at the corner 0.02 0.65 1.01 1.44 1.85 2.18
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"K": 4, "enrich": "power"}, "order": 3, "refresh": 3, "width": 23}
+  LM 70: relative L2 error 1.71e-04, 230 s
+  step 5/120, 30 s, defect on other nodes 7.53e-03, GN 3.2, rejected 1.2
+  step 10/120, 49 s, defect on other nodes 5.58e-03, GN 3.0, rejected 0.0
+  step 15/120, 70 s, defect on other nodes 4.87e-03, GN 3.0, rejected 0.0
+  step 20/120, 87 s, defect on other nodes 4.91e-03, GN 3.0, rejected 0.0
+  step 25/120, 107 s, defect on other nodes 6.46e-03, GN 3.0, rejected 0.0
+  step 30/120, 127 s, defect on other nodes 9.65e-03, GN 3.0, rejected 0.0
+  step 35/120, 147 s, defect on other nodes 1.87e-02, GN 2.8, rejected 0.0
+  step 40/120, 167 s, defect on other nodes 3.19e-02, GN 2.2, rejected 0.0
+  step 45/120, 187 s, defect on other nodes 3.19e-02, GN 2.8, rejected 0.0
+  step 50/120, 204 s, defect on other nodes 2.83e-02, GN 2.0, rejected 0.0
+  step 55/120, 224 s, defect on other nodes 4.77e-02, GN 2.0, rejected 0.0
+  step 60/120, 253 s, defect on other nodes 5.05e-02, GN 4.0, rejected 4.0
+  Cholesky failed after 3 accepted updates, mu 1.0e-05, defect 3.84e-02: iterate kept
+  step 65/120, 283 s, defect on other nodes 4.89e-02, GN 3.6, rejected 8.8
+  Cholesky failed after 3 accepted updates, mu 1.0e-05, defect 5.03e-02: iterate kept
+  step 70/120, 316 s, defect on other nodes 5.77e-02, GN 3.8, rejected 10.6
+  Cholesky failed after 2 accepted updates, mu 1.0e-04, defect 6.46e-02: iterate kept
+  step 75/120, 348 s, defect on other nodes 4.92e-02, GN 4.0, rejected 10.6
+  step 80/120, 379 s, defect on other nodes 5.56e-02, GN 4.8, rejected 8.2
+  step 85/120, 409 s, defect on other nodes 5.35e-02, GN 6.4, rejected 6.4
+  Cholesky failed after 2 accepted updates, mu 1.0e-04, defect 7.52e-02: iterate kept
+  step 90/120, 443 s, defect on other nodes 7.76e-02, GN 5.2, rejected 12.6
+  step 95/120, 473 s, defect on other nodes 8.17e-02, GN 5.6, rejected 8.0
+  step 100/120, 504 s, defect on other nodes 8.25e-02, GN 8.0, rejected 6.4
+  step 105/120, 536 s, defect on other nodes 8.49e-02, GN 7.6, rejected 5.2
+  Cholesky failed after 2 accepted updates, mu 1.0e-04, defect 7.81e-02: iterate kept
+  step 110/120, 568 s, defect on other nodes 8.58e-02, GN 4.8, rejected 11.6
+  step 115/120, 603 s, defect on other nodes 8.11e-02, GN 6.8, rejected 9.6
+  step 120/120, 641 s, defect on other nodes 7.66e-02, GN 6.8, rejected 9.6
+RESULT {"kind": "flexible", "width": 23, "depth": 4, "net": {"enrich": "power", "K": 4}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1869 parameters, fit 1.7e-04, 641 s, GN 4.2, rejected 4.7 | error 0.86 1.93 2.85 4.04 5.54 6.71 | network part 0.19 0.87 0.82 1.62 2.98 3.77 | boundary values alone 0.01 0.46 0.59 1.56 2.00 2.78 | v at the corner 0.01 0.82 0.67 1.17 1.60 1.92
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"activation": "tanh", "features": 14, "first": "basis"}, "order": 3, "refresh": 3, "width": 19}
+  LM 70: relative L2 error 1.63e-03, 183 s
+  step 5/120, 22 s, defect on other nodes 8.15e-03, GN 3.2, rejected 0.8
+  step 10/120, 36 s, defect on other nodes 7.33e-03, GN 3.0, rejected 0.0
+  step 15/120, 51 s, defect on other nodes 6.69e-03, GN 3.0, rejected 0.0
+  step 20/120, 64 s, defect on other nodes 7.65e-03, GN 3.0, rejected 0.0
+  step 25/120, 78 s, defect on other nodes 1.28e-02, GN 3.0, rejected 0.0
+  step 30/120, 95 s, defect on other nodes 2.74e-02, GN 3.2, rejected 1.0
+  step 35/120, 118 s, defect on other nodes 4.52e-02, GN 5.0, rejected 4.0
+  step 40/120, 133 s, defect on other nodes 3.39e-02, GN 3.0, rejected 0.2
+  step 45/120, 146 s, defect on other nodes 3.01e-02, GN 3.0, rejected 0.0
+  step 50/120, 160 s, defect on other nodes 3.48e-02, GN 3.0, rejected 0.0
+  step 55/120, 176 s, defect on other nodes 6.17e-02, GN 3.0, rejected 0.0
+  step 60/120, 191 s, defect on other nodes 6.49e-02, GN 3.0, rejected 0.0
+  step 65/120, 207 s, defect on other nodes 6.33e-02, GN 3.0, rejected 0.0
+  step 70/120, 223 s, defect on other nodes 7.39e-02, GN 3.0, rejected 0.0
+  step 75/120, 236 s, defect on other nodes 7.23e-02, GN 3.0, rejected 0.0
+  step 80/120, 249 s, defect on other nodes 6.97e-02, GN 3.0, rejected 0.0
+  step 85/120, 263 s, defect on other nodes 6.54e-02, GN 3.0, rejected 0.0
+  step 90/120, 279 s, defect on other nodes 7.91e-02, GN 3.0, rejected 0.0
+  step 95/120, 294 s, defect on other nodes 7.02e-02, GN 3.0, rejected 0.0
+  step 100/120, 310 s, defect on other nodes 7.55e-02, GN 3.0, rejected 0.0
+  step 105/120, 325 s, defect on other nodes 8.55e-02, GN 2.8, rejected 0.0
+  step 110/120, 342 s, defect on other nodes 7.55e-02, GN 3.0, rejected 0.0
+  step 115/120, 360 s, defect on other nodes 8.08e-02, GN 3.0, rejected 0.0
+  step 120/120, 377 s, defect on other nodes 8.73e-02, GN 3.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 19, "depth": 4, "net": {"first": "basis", "activation": "tanh", "features": 14}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1863 parameters, fit 1.6e-03, 377 s, GN 3.1, rejected 0.2 | error 0.89 2.31 3.70 5.39 7.00 8.61 | network part 0.28 1.54 2.46 3.86 5.18 6.52 | boundary values alone 0.03 0.86 2.36 4.03 5.43 6.88 | v at the corner 0.02 1.44 2.28 3.56 4.73 5.92
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"K": 3, "enrich": "levels"}, "order": 3, "refresh": 3, "width": 22}
+  LM 70: relative L2 error 2.44e-04, 289 s
+  step 5/120, 28 s, defect on other nodes 8.25e-03, GN 3.2, rejected 0.4
+  step 10/120, 49 s, defect on other nodes 6.64e-03, GN 3.0, rejected 0.0
+  step 15/120, 67 s, defect on other nodes 6.67e-03, GN 3.0, rejected 0.0
+  step 20/120, 86 s, defect on other nodes 1.38e-02, GN 3.0, rejected 0.0
+  step 25/120, 106 s, defect on other nodes 1.56e-02, GN 3.0, rejected 0.0
+  step 30/120, 125 s, defect on other nodes 3.49e-02, GN 3.0, rejected 0.0
+  step 35/120, 145 s, defect on other nodes 6.19e-02, GN 3.0, rejected 0.0
+  step 40/120, 166 s, defect on other nodes 3.91e-02, GN 3.0, rejected 0.0
+  step 45/120, 185 s, defect on other nodes 3.02e-02, GN 3.0, rejected 0.0
+  step 50/120, 206 s, defect on other nodes 4.60e-02, GN 2.8, rejected 0.0
+  step 55/120, 225 s, defect on other nodes 6.37e-02, GN 3.0, rejected 0.0
+  step 60/120, 249 s, defect on other nodes 6.19e-02, GN 3.0, rejected 0.0
+  step 65/120, 269 s, defect on other nodes 6.71e-02, GN 2.8, rejected 0.0
+  step 70/120, 292 s, defect on other nodes 7.80e-02, GN 3.0, rejected 0.0
+  step 75/120, 316 s, defect on other nodes 7.06e-02, GN 2.8, rejected 0.0
+  step 80/120, 336 s, defect on other nodes 9.05e-02, GN 3.0, rejected 0.0
+  step 85/120, 357 s, defect on other nodes 1.01e-01, GN 3.0, rejected 0.0
+  step 90/120, 378 s, defect on other nodes 8.35e-02, GN 3.0, rejected 0.0
+  step 95/120, 397 s, defect on other nodes 8.44e-02, GN 3.0, rejected 0.0
+  step 100/120, 420 s, defect on other nodes 7.65e-02, GN 3.0, rejected 0.0
+  step 105/120, 441 s, defect on other nodes 8.63e-02, GN 3.0, rejected 0.0
+  step 110/120, 462 s, defect on other nodes 8.10e-02, GN 3.0, rejected 0.0
+  step 115/120, 485 s, defect on other nodes 8.47e-02, GN 3.0, rejected 0.0
+  step 120/120, 506 s, defect on other nodes 8.25e-02, GN 3.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 22, "depth": 4, "net": {"enrich": "levels", "K": 3}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1883 parameters, fit 2.4e-04, 506 s, GN 3.0, rejected 0.0 | error 0.86 2.52 4.68 7.42 10.16 13.04 | network part 0.22 1.84 3.80 6.41 9.05 11.82 | boundary values alone 0.01 1.12 3.59 6.38 9.41 12.50 | v at the corner 0.02 1.77 3.70 6.27 8.83 11.54
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"activation": "tanh", "centers": "random", "features": 14, "first": "basis"}, "order": 3, "refresh": 3, "width": 19}
+  LM 70: relative L2 error 2.09e-03, 181 s
+  step 5/120, 23 s, defect on other nodes 8.18e-03, GN 3.2, rejected 1.6
+  step 10/120, 42 s, defect on other nodes 6.54e-03, GN 3.0, rejected 0.0
+  step 15/120, 57 s, defect on other nodes 6.56e-03, GN 3.0, rejected 0.0
+  step 20/120, 72 s, defect on other nodes 7.16e-03, GN 3.0, rejected 0.0
+  step 25/120, 89 s, defect on other nodes 1.36e-02, GN 3.0, rejected 0.0
+  step 30/120, 106 s, defect on other nodes 3.00e-02, GN 3.0, rejected 0.0
+  step 35/120, 121 s, defect on other nodes 3.73e-02, GN 3.0, rejected 0.0
+  step 40/120, 136 s, defect on other nodes 3.36e-02, GN 3.0, rejected 0.0
+  step 45/120, 150 s, defect on other nodes 3.85e-02, GN 3.0, rejected 0.0
+  step 50/120, 166 s, defect on other nodes 4.30e-02, GN 3.0, rejected 0.0
+  step 55/120, 181 s, defect on other nodes 6.86e-02, GN 3.0, rejected 0.0
+  step 60/120, 197 s, defect on other nodes 7.57e-02, GN 3.0, rejected 0.0
+  step 65/120, 210 s, defect on other nodes 8.47e-02, GN 3.0, rejected 0.0
+  step 70/120, 222 s, defect on other nodes 9.42e-02, GN 3.0, rejected 0.0
+  step 75/120, 239 s, defect on other nodes 9.32e-02, GN 3.0, rejected 0.0
+  step 80/120, 256 s, defect on other nodes 9.34e-02, GN 3.0, rejected 0.0
+  step 85/120, 277 s, defect on other nodes 1.02e-01, GN 4.6, rejected 2.8
+  step 90/120, 293 s, defect on other nodes 1.46e-01, GN 3.0, rejected 0.0
+  step 95/120, 313 s, defect on other nodes 1.94e-01, GN 3.6, rejected 3.2
+  step 100/120, 336 s, defect on other nodes 1.49e-01, GN 4.4, rejected 4.6
+  step 105/120, 352 s, defect on other nodes 1.20e-01, GN 3.4, rejected 1.6
+  step 110/120, 367 s, defect on other nodes 1.42e-01, GN 3.0, rejected 0.0
+  step 115/120, 383 s, defect on other nodes 1.49e-01, GN 3.2, rejected 0.4
+  step 120/120, 400 s, defect on other nodes 1.43e-01, GN 3.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 19, "depth": 4, "net": {"first": "basis", "activation": "tanh", "features": 14, "centers": "random"}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1863 parameters, fit 2.1e-03, 400 s, GN 3.2, rejected 0.6 | error 0.87 2.27 3.67 5.49 7.42 9.00 | network part 0.30 1.49 2.46 4.01 5.77 7.00 | boundary values alone 0.03 0.99 2.55 4.15 5.57 6.98 | v at the corner 0.03 1.37 2.22 3.54 4.64 5.60
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"centers": "random", "floor": 0.01, "polar": 1}, "order": 3, "refresh": 3, "width": 23}
+  LM 70: relative L2 error 2.09e-04, 216 s
+  step 5/120, 25 s, defect on other nodes 7.30e-03, GN 3.2, rejected 1.4
+  step 10/120, 46 s, defect on other nodes 4.51e-03, GN 3.0, rejected 0.4
+  step 15/120, 67 s, defect on other nodes 4.33e-03, GN 3.0, rejected 0.0
+  step 20/120, 86 s, defect on other nodes 5.36e-03, GN 3.0, rejected 0.0
+  step 25/120, 104 s, defect on other nodes 1.28e-02, GN 3.0, rejected 0.0
+  step 30/120, 128 s, defect on other nodes 2.37e-02, GN 3.2, rejected 0.8
+  step 35/120, 149 s, defect on other nodes 1.36e-02, GN 3.2, rejected 1.2
+  step 40/120, 169 s, defect on other nodes 1.41e-02, GN 3.0, rejected 0.0
+  step 45/120, 188 s, defect on other nodes 1.33e-02, GN 3.0, rejected 0.0
+  step 50/120, 208 s, defect on other nodes 1.50e-02, GN 3.0, rejected 0.0
+  step 55/120, 230 s, defect on other nodes 2.70e-02, GN 3.2, rejected 0.8
+  step 60/120, 249 s, defect on other nodes 2.30e-02, GN 3.0, rejected 0.0
+  step 65/120, 270 s, defect on other nodes 2.31e-02, GN 3.0, rejected 0.0
+  step 70/120, 290 s, defect on other nodes 3.06e-02, GN 3.0, rejected 0.0
+  step 75/120, 311 s, defect on other nodes 3.87e-02, GN 3.0, rejected 0.0
+  step 80/120, 330 s, defect on other nodes 6.11e-02, GN 3.0, rejected 0.0
+  step 85/120, 354 s, defect on other nodes 5.01e-02, GN 3.2, rejected 0.8
+  step 90/120, 372 s, defect on other nodes 4.61e-02, GN 3.0, rejected 0.0
+  step 95/120, 392 s, defect on other nodes 4.90e-02, GN 3.0, rejected 0.0
+  step 100/120, 412 s, defect on other nodes 5.55e-02, GN 3.0, rejected 0.0
+  step 105/120, 433 s, defect on other nodes 5.21e-02, GN 3.0, rejected 0.0
+  step 110/120, 453 s, defect on other nodes 6.56e-02, GN 3.0, rejected 0.0
+  step 115/120, 472 s, defect on other nodes 6.37e-02, GN 3.0, rejected 0.0
+  step 120/120, 495 s, defect on other nodes 6.17e-02, GN 3.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 23, "depth": 4, "net": {"polar": 1, "floor": 0.01, "centers": "random"}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1869 parameters, fit 2.1e-04, 495 s, GN 3.0, rejected 0.2 | error 0.85 2.02 3.39 4.96 6.55 8.13 | network part 0.17 1.06 2.04 3.31 4.65 5.97 | boundary values alone 0.01 0.76 1.95 3.16 4.41 5.71 | v at the corner 0.02 0.99 1.98 3.22 4.47 5.68
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {}, "order": 3, "refresh": 3, "width": 24}
+  step 5/120, 27 s, defect on other nodes 7.31e-03, GN 3.2, rejected 1.0
+  step 10/120, 45 s, defect on other nodes 5.48e-03, GN 3.0, rejected 0.0
+  step 15/120, 65 s, defect on other nodes 4.23e-03, GN 3.0, rejected 0.0
+  step 20/120, 83 s, defect on other nodes 4.70e-03, GN 3.0, rejected 0.0
+  step 25/120, 101 s, defect on other nodes 1.27e-02, GN 3.0, rejected 0.0
+  step 30/120, 118 s, defect on other nodes 3.32e-02, GN 3.0, rejected 0.0
+  step 35/120, 137 s, defect on other nodes 5.18e-02, GN 3.0, rejected 0.2
+  step 40/120, 156 s, defect on other nodes 3.11e-02, GN 3.0, rejected 0.0
+  step 45/120, 175 s, defect on other nodes 2.74e-02, GN 3.0, rejected 0.0
+  step 50/120, 192 s, defect on other nodes 4.35e-02, GN 3.0, rejected 0.0
+  step 55/120, 217 s, defect on other nodes 8.87e-02, GN 3.4, rejected 1.2
+  step 60/120, 243 s, defect on other nodes 6.58e-02, GN 3.8, rejected 3.2
+  step 65/120, 262 s, defect on other nodes 6.64e-02, GN 3.0, rejected 0.0
+  step 70/120, 282 s, defect on other nodes 7.18e-02, GN 3.0, rejected 0.0
+  step 75/120, 300 s, defect on other nodes 7.72e-02, GN 3.0, rejected 0.0
+  step 80/120, 319 s, defect on other nodes 7.00e-02, GN 3.0, rejected 0.0
+  step 85/120, 339 s, defect on other nodes 7.01e-02, GN 3.0, rejected 0.0
+  step 90/120, 360 s, defect on other nodes 6.51e-02, GN 3.0, rejected 0.0
+  step 95/120, 380 s, defect on other nodes 6.78e-02, GN 3.0, rejected 0.0
+  step 100/120, 398 s, defect on other nodes 7.25e-02, GN 3.0, rejected 0.0
+  step 105/120, 417 s, defect on other nodes 7.68e-02, GN 3.0, rejected 0.0
+  step 110/120, 435 s, defect on other nodes 8.14e-02, GN 3.0, rejected 0.0
+  step 115/120, 453 s, defect on other nodes 8.67e-02, GN 3.0, rejected 0.0
+  step 120/120, 474 s, defect on other nodes 8.50e-02, GN 3.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 24, "depth": 4, "net": {}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1947 parameters, fit 1.2e-04, 474 s, GN 3.1, rejected 0.2 | error 0.85 2.46 4.04 6.08 8.15 10.32 | network part 0.18 1.75 2.97 4.81 6.71 8.68 | boundary values alone 0.01 1.15 3.14 5.13 7.18 9.27 | v at the corner 0.02 1.67 2.81 4.62 6.44 8.31
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"floor": 0.01, "polar": 1}, "order": 3, "refresh": 3, "width": 23}
+  step 5/120, 28 s, defect on other nodes 7.28e-03, GN 3.2, rejected 1.4
+  step 10/120, 48 s, defect on other nodes 4.52e-03, GN 3.0, rejected 0.4
+  step 15/120, 68 s, defect on other nodes 4.11e-03, GN 3.0, rejected 0.0
+  step 20/120, 89 s, defect on other nodes 4.24e-03, GN 3.0, rejected 0.0
+  step 25/120, 111 s, defect on other nodes 6.93e-03, GN 3.0, rejected 0.0
+  step 30/120, 131 s, defect on other nodes 1.30e-02, GN 3.0, rejected 0.0
+  step 35/120, 152 s, defect on other nodes 1.31e-02, GN 3.0, rejected 0.0
+  step 40/120, 175 s, defect on other nodes 1.17e-02, GN 3.0, rejected 0.0
+  step 45/120, 196 s, defect on other nodes 1.17e-02, GN 3.0, rejected 0.0
+  step 50/120, 216 s, defect on other nodes 1.38e-02, GN 3.0, rejected 0.0
+  step 55/120, 236 s, defect on other nodes 2.62e-02, GN 3.0, rejected 0.0
+  step 60/120, 255 s, defect on other nodes 2.26e-02, GN 3.0, rejected 0.0
+  step 65/120, 276 s, defect on other nodes 2.64e-02, GN 3.0, rejected 0.0
+  step 70/120, 297 s, defect on other nodes 3.60e-02, GN 3.0, rejected 0.0
+  step 75/120, 320 s, defect on other nodes 3.92e-02, GN 3.0, rejected 0.0
+  step 80/120, 347 s, defect on other nodes 6.04e-02, GN 3.4, rejected 1.6
+  step 85/120, 371 s, defect on other nodes 4.13e-02, GN 3.4, rejected 1.6
+  step 90/120, 397 s, defect on other nodes 4.67e-02, GN 3.4, rejected 1.6
+  step 95/120, 423 s, defect on other nodes 5.14e-02, GN 3.4, rejected 1.6
+  step 100/120, 459 s, defect on other nodes 5.83e-02, GN 4.0, rejected 4.4
+  step 105/120, 480 s, defect on other nodes 8.25e-02, GN 3.0, rejected 0.0
+  step 110/120, 499 s, defect on other nodes 7.96e-02, GN 3.0, rejected 0.0
+  step 115/120, 526 s, defect on other nodes 1.09e-01, GN 3.6, rejected 1.6
+  step 120/120, 556 s, defect on other nodes 9.12e-02, GN 4.0, rejected 4.4
+RESULT {"kind": "flexible", "width": 23, "depth": 4, "net": {"polar": 1, "floor": 0.01}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1869 parameters, fit 2.1e-04, 556 s, GN 3.2, rejected 0.8 | error 0.85 1.88 2.95 4.15 5.27 6.61 | network part 0.17 0.77 1.19 1.92 2.56 3.64 | boundary values alone 0.01 0.45 1.12 1.85 2.45 3.07 | v at the corner 0.02 0.73 1.14 1.81 2.32 3.28
+{"N": 120, "alpha": 1, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"floor": 0.01, "polar": 1}, "order": 3, "refresh": 3, "width": 23}
+  step 5/120, 31 s, defect on other nodes 7.42e-03, GN 3.2, rejected 1.4
+  step 10/120, 51 s, defect on other nodes 4.61e-03, GN 3.0, rejected 0.0
+  step 15/120, 73 s, defect on other nodes 4.11e-03, GN 3.0, rejected 0.0
+  step 20/120, 95 s, defect on other nodes 4.89e-03, GN 3.0, rejected 0.0
+  step 25/120, 116 s, defect on other nodes 1.20e-02, GN 3.0, rejected 0.0
+  step 30/120, 145 s, defect on other nodes 2.61e-02, GN 3.4, rejected 1.8
+  step 35/120, 173 s, defect on other nodes 3.41e-02, GN 3.4, rejected 1.6
+  step 40/120, 201 s, defect on other nodes 3.53e-02, GN 3.6, rejected 1.8
+  step 45/120, 224 s, defect on other nodes 2.80e-02, GN 3.0, rejected 0.4
+  step 50/120, 249 s, defect on other nodes 1.57e-02, GN 3.2, rejected 0.6
+  step 55/120, 277 s, defect on other nodes 5.36e-02, GN 3.4, rejected 1.6
+  step 60/120, 312 s, defect on other nodes 5.84e-02, GN 4.0, rejected 5.2
+  step 65/120, 350 s, defect on other nodes 4.75e-02, GN 4.0, rejected 6.0
+  step 70/120, 386 s, defect on other nodes 5.18e-02, GN 4.2, rejected 5.8
+  step 75/120, 420 s, defect on other nodes 6.32e-02, GN 4.0, rejected 6.2
+  step 80/120, 455 s, defect on other nodes 6.59e-02, GN 4.0, rejected 5.6
+  step 85/120, 494 s, defect on other nodes 6.12e-02, GN 4.0, rejected 6.2
+  step 90/120, 530 s, defect on other nodes 5.12e-02, GN 4.0, rejected 5.6
+  step 95/120, 566 s, defect on other nodes 4.15e-02, GN 4.0, rejected 4.4
+  step 100/120, 594 s, defect on other nodes 4.24e-02, GN 3.6, rejected 2.0
+  step 105/120, 628 s, defect on other nodes 4.28e-02, GN 4.0, rejected 3.0
+  step 110/120, 659 s, defect on other nodes 4.35e-02, GN 4.0, rejected 3.0
+  step 115/120, 692 s, defect on other nodes 5.24e-02, GN 4.0, rejected 3.4
+  step 120/120, 728 s, defect on other nodes 4.61e-02, GN 4.0, rejected 3.8
+RESULT {"kind": "flexible", "width": 23, "depth": 4, "net": {"polar": 1, "floor": 0.01}, "N": 120, "eps": 0.0001, "alpha": 1, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1869 parameters, fit 2.1e-04, 728 s, GN 3.6, rejected 2.9 | error 0.85 1.85 2.78 3.88 4.83 5.76 | network part 0.17 0.69 0.59 1.18 1.56 1.84 | boundary values alone 0.00 0.01 0.02 0.02 0.03 0.05 | v at the corner 0.02 0.64 0.44 0.54 0.42 0.37
+{"N": 240, "alpha": 1, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {}, "order": 3, "refresh": 3, "width": 24}
+  step 10/240, 53 s, defect on other nodes 6.03e-03, GN 3.0, rejected 0.1
+  step 20/240, 104 s, defect on other nodes 6.70e-03, GN 3.0, rejected 0.0
+  step 30/240, 156 s, defect on other nodes 5.05e-03, GN 3.0, rejected 0.0
+  step 40/240, 211 s, defect on other nodes 1.22e-02, GN 3.0, rejected 0.0
+  step 50/240, 260 s, defect on other nodes 3.26e-02, GN 3.0, rejected 0.0
+  step 60/240, 313 s, defect on other nodes 7.28e-02, GN 3.0, rejected 0.0
+  step 70/240, 388 s, defect on other nodes 1.80e-01, GN 3.9, rejected 3.2
+  step 80/240, 442 s, defect on other nodes 1.70e-01, GN 2.9, rejected 0.0
+  step 90/240, 486 s, defect on other nodes 1.57e-01, GN 2.1, rejected 0.0
+  step 100/240, 524 s, defect on other nodes 1.18e-01, GN 2.3, rejected 0.0
+  step 110/240, 566 s, defect on other nodes 2.53e-01, GN 2.6, rejected 0.0
+  step 120/240, 610 s, defect on other nodes 3.00e-01, GN 2.3, rejected 0.1
+  step 130/240, 648 s, defect on other nodes 1.91e-01, GN 2.1, rejected 0.0
+  step 140/240, 687 s, defect on other nodes 1.80e-01, GN 2.0, rejected 0.0
+  step 150/240, 728 s, defect on other nodes 1.85e-01, GN 2.0, rejected 0.0
+  step 160/240, 770 s, defect on other nodes 1.98e-01, GN 2.0, rejected 0.0
+  step 170/240, 811 s, defect on other nodes 1.71e-01, GN 2.1, rejected 0.0
+  step 180/240, 853 s, defect on other nodes 1.69e-01, GN 2.0, rejected 0.0
+  step 190/240, 901 s, defect on other nodes 1.64e-01, GN 2.1, rejected 0.0
+  step 200/240, 943 s, defect on other nodes 1.52e-01, GN 2.0, rejected 0.0
+  step 210/240, 986 s, defect on other nodes 1.49e-01, GN 2.0, rejected 0.0
+  step 220/240, 1028 s, defect on other nodes 1.57e-01, GN 2.0, rejected 0.0
+  step 230/240, 1065 s, defect on other nodes 1.53e-01, GN 2.0, rejected 0.0
+  step 240/240, 1105 s, defect on other nodes 1.51e-01, GN 2.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 24, "depth": 4, "net": {}, "N": 240, "eps": 0.0001, "alpha": 1, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1947 parameters, fit 1.2e-04, 1105 s, GN 2.4, rejected 0.1 | error 0.33 1.95 2.61 3.69 4.59 5.42 | network part 0.26 1.89 2.42 3.40 4.22 4.97 | boundary values alone 0.00 0.05 0.13 0.18 0.25 0.30 | v at the corner 0.05 1.47 1.23 1.35 0.89 0.67
+{"N": 240, "alpha": 1, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"floor": 0.01, "polar": 1}, "order": 3, "refresh": 3, "width": 23}
+{"N": 240, "alpha": 1, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"floor": 0.01, "polar": 1}, "order": 3, "refresh": 3, "width": 23}
+  step 10/240, 50 s, defect on other nodes 6.19e-03, GN 3.3, rejected 0.6
+  step 20/240, 91 s, defect on other nodes 5.65e-03, GN 3.0, rejected 0.0
+  step 30/240, 131 s, defect on other nodes 4.65e-03, GN 3.0, rejected 0.0
+  step 40/240, 172 s, defect on other nodes 6.09e-03, GN 3.0, rejected 0.0
+  step 50/240, 215 s, defect on other nodes 1.78e-02, GN 2.6, rejected 0.0
+  step 60/240, 252 s, defect on other nodes 4.50e-02, GN 2.4, rejected 0.0
+  step 70/240, 292 s, defect on other nodes 5.10e-02, GN 2.5, rejected 0.3
+  step 80/240, 336 s, defect on other nodes 5.25e-02, GN 2.6, rejected 0.0
+  step 90/240, 378 s, defect on other nodes 3.65e-02, GN 2.5, rejected 0.0
+  step 100/240, 418 s, defect on other nodes 2.36e-02, GN 2.3, rejected 0.0
+  step 110/240, 460 s, defect on other nodes 7.21e-02, GN 2.8, rejected 0.0
+  step 120/240, 507 s, defect on other nodes 6.97e-02, GN 3.3, rejected 1.2
+  step 130/240, 555 s, defect on other nodes 5.24e-02, GN 3.2, rejected 0.8
+  step 140/240, 615 s, defect on other nodes 5.95e-02, GN 3.5, rejected 2.1
+  step 150/240, 663 s, defect on other nodes 7.18e-02, GN 3.2, rejected 1.0
+  step 160/240, 724 s, defect on other nodes 7.80e-02, GN 3.8, rejected 3.3
+  step 170/240, 778 s, defect on other nodes 6.81e-02, GN 3.4, rejected 1.6
+  step 180/240, 822 s, defect on other nodes 7.42e-02, GN 3.0, rejected 0.4
+  step 190/240, 879 s, defect on other nodes 8.33e-02, GN 3.4, rejected 2.5
+  step 200/240, 927 s, defect on other nodes 7.51e-02, GN 2.7, rejected 0.8
+  step 210/240, 968 s, defect on other nodes 7.21e-02, GN 2.4, rejected 0.1
+  step 220/240, 1011 s, defect on other nodes 8.25e-02, GN 2.1, rejected 0.0
+  step 230/240, 1052 s, defect on other nodes 8.02e-02, GN 2.6, rejected 0.2
+  step 240/240, 1094 s, defect on other nodes 7.63e-02, GN 2.3, rejected 0.0
+RESULT {"kind": "flexible", "width": 23, "depth": 4, "net": {"polar": 1, "floor": 0.01}, "N": 240, "eps": 0.0001, "alpha": 1, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1869 parameters, fit 2.1e-04, 1094 s, GN 2.9, rejected 0.6 | error 0.29 0.87 1.06 1.69 2.43 3.18 | network part 0.20 0.74 0.70 1.25 1.93 2.62 | boundary values alone 0.00 0.01 0.02 0.03 0.04 0.05 | v at the corner 0.03 0.66 0.47 0.54 0.52 0.47
+{"N": 240, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"K": 3, "warp": "lens"}, "order": 3, "refresh": 3, "width": 24}
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"floor": 0.002, "lengths": [0.1, 0.02, 0.004], "polar": 3}, "order": 3, "refresh": 3, "width": 22}
+  LM 70: relative L2 error 1.96e-04, 213 s
+  step 5/120, 26 s, defect on other nodes 8.02e-03, GN 3.2, rejected 0.8
+  step 10/120, 44 s, defect on other nodes 5.77e-03, GN 3.0, rejected 0.0
+  step 15/120, 61 s, defect on other nodes 3.88e-03, GN 3.0, rejected 0.0
+  step 20/120, 79 s, defect on other nodes 4.23e-03, GN 3.0, rejected 0.0
+  step 25/120, 99 s, defect on other nodes 5.58e-03, GN 3.0, rejected 0.0
+  step 30/120, 119 s, defect on other nodes 8.72e-03, GN 3.0, rejected 0.0
+  step 35/120, 138 s, defect on other nodes 9.36e-03, GN 3.0, rejected 0.0
+  step 40/120, 156 s, defect on other nodes 9.95e-03, GN 3.0, rejected 0.0
+  step 45/120, 173 s, defect on other nodes 1.01e-02, GN 3.0, rejected 0.0
+  step 50/120, 193 s, defect on other nodes 1.04e-02, GN 3.0, rejected 0.0
+  step 55/120, 213 s, defect on other nodes 2.12e-02, GN 2.8, rejected 0.0
+  step 60/120, 230 s, defect on other nodes 1.76e-02, GN 3.2, rejected 1.0
+  step 65/120, 246 s, defect on other nodes 1.85e-02, GN 3.0, rejected 0.0
+  step 70/120, 267 s, defect on other nodes 2.42e-02, GN 3.0, rejected 0.0
+  step 75/120, 288 s, defect on other nodes 2.88e-02, GN 3.0, rejected 0.0
+  step 80/120, 304 s, defect on other nodes 4.10e-02, GN 3.0, rejected 0.0
+  step 85/120, 321 s, defect on other nodes 3.09e-02, GN 3.0, rejected 0.0
+  step 90/120, 341 s, defect on other nodes 2.93e-02, GN 3.0, rejected 0.0
+  step 95/120, 360 s, defect on other nodes 3.74e-02, GN 3.0, rejected 0.0
+  step 100/120, 380 s, defect on other nodes 3.59e-02, GN 3.0, rejected 0.0
+  step 105/120, 398 s, defect on other nodes 3.82e-02, GN 3.0, rejected 0.0
+  step 110/120, 416 s, defect on other nodes 3.83e-02, GN 3.0, rejected 0.0
+  step 115/120, 436 s, defect on other nodes 4.86e-02, GN 3.0, rejected 0.0
+  step 120/120, 453 s, defect on other nodes 4.44e-02, GN 3.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 22, "depth": 4, "net": {"polar": 3, "floor": 0.002, "lengths": [0.1, 0.02, 0.004]}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1860 parameters, fit 2.0e-04, 453 s, GN 3.0, rejected 0.1 | error 0.85 1.78 2.75 3.78 4.78 5.77 | network part 0.18 0.50 0.60 0.96 1.28 1.65 | boundary values alone 0.01 0.28 0.56 0.94 1.07 1.36 | v at the corner 0.02 0.45 0.51 0.79 0.92 1.03
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"floor": 0.003, "polar": 1}, "order": 3, "refresh": 3, "width": 23}
+  LM 70: relative L2 error 2.09e-04, 211 s
+  step 5/120, 29 s, defect on other nodes 7.28e-03, GN 3.2, rejected 1.4
+  step 10/120, 48 s, defect on other nodes 4.52e-03, GN 3.0, rejected 0.4
+  step 15/120, 68 s, defect on other nodes 4.12e-03, GN 3.0, rejected 0.0
+  step 20/120, 88 s, defect on other nodes 4.23e-03, GN 3.0, rejected 0.0
+  step 25/120, 107 s, defect on other nodes 6.42e-03, GN 3.0, rejected 0.0
+  step 30/120, 130 s, defect on other nodes 1.01e-02, GN 3.0, rejected 0.0
+  step 35/120, 155 s, defect on other nodes 1.18e-02, GN 3.0, rejected 0.0
+  step 40/120, 173 s, defect on other nodes 1.17e-02, GN 3.0, rejected 0.0
+  step 45/120, 193 s, defect on other nodes 1.01e-02, GN 3.0, rejected 0.0
+  step 50/120, 211 s, defect on other nodes 1.14e-02, GN 3.0, rejected 0.0
+  step 55/120, 231 s, defect on other nodes 2.53e-02, GN 3.0, rejected 0.2
+  step 60/120, 254 s, defect on other nodes 1.84e-02, GN 3.4, rejected 1.6
+  step 65/120, 271 s, defect on other nodes 2.46e-02, GN 3.0, rejected 0.0
+  step 70/120, 291 s, defect on other nodes 3.02e-02, GN 3.0, rejected 0.0
+  step 75/120, 310 s, defect on other nodes 4.84e-02, GN 3.0, rejected 0.0
+  step 80/120, 329 s, defect on other nodes 5.14e-02, GN 3.0, rejected 0.0
+  step 85/120, 356 s, defect on other nodes 6.01e-02, GN 3.6, rejected 2.4
+  step 90/120, 383 s, defect on other nodes 4.91e-02, GN 3.6, rejected 2.6
+  step 95/120, 417 s, defect on other nodes 2.02e-01, GN 4.2, rejected 5.0
+  step 100/120, 449 s, defect on other nodes 1.55e-01, GN 5.0, rejected 5.2
+  step 105/120, 481 s, defect on other nodes 5.27e-02, GN 4.0, rejected 4.6
+  step 110/120, 511 s, defect on other nodes 8.83e-02, GN 3.8, rejected 3.6
+  step 115/120, 543 s, defect on other nodes 1.32e-01, GN 4.0, rejected 4.4
+  step 120/120, 577 s, defect on other nodes 8.38e-02, GN 4.0, rejected 4.8
+RESULT {"kind": "flexible", "width": 23, "depth": 4, "net": {"polar": 1, "floor": 0.003}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1869 parameters, fit 2.1e-04, 577 s, GN 3.4, rejected 1.5 | error 0.85 1.82 2.83 3.91 4.95 5.97 | network part 0.17 0.61 0.83 1.34 1.78 2.28 | boundary values alone 0.01 0.37 0.83 1.29 1.67 2.24 | v at the corner 0.02 0.56 0.76 1.20 1.42 1.79
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"centers": "random", "floor": 0.002, "lengths": [0.1, 0.02, 0.004], "polar": 3}, "order": 3, "refresh": 3, "width": 22}
+  LM 70: relative L2 error 1.96e-04, 219 s
+  step 5/120, 25 s, defect on other nodes 8.14e-03, GN 3.2, rejected 0.8
+  step 10/120, 42 s, defect on other nodes 5.22e-03, GN 3.0, rejected 0.0
+  step 15/120, 61 s, defect on other nodes 4.00e-03, GN 3.0, rejected 0.0
+  step 20/120, 80 s, defect on other nodes 5.15e-03, GN 3.0, rejected 0.0
+  step 25/120, 100 s, defect on other nodes 1.27e-02, GN 3.0, rejected 0.0
+  step 30/120, 122 s, defect on other nodes 3.19e-02, GN 3.4, rejected 1.6
+  step 35/120, 148 s, defect on other nodes 2.40e-02, GN 3.6, rejected 2.4
+  step 40/120, 167 s, defect on other nodes 9.77e-03, GN 3.2, rejected 1.0
+  step 45/120, 187 s, defect on other nodes 1.29e-02, GN 3.2, rejected 0.8
+  step 50/120, 211 s, defect on other nodes 1.75e-02, GN 3.0, rejected 0.0
+  step 55/120, 243 s, defect on other nodes 1.76e-02, GN 3.2, rejected 0.8
+  step 60/120, 271 s, defect on other nodes 2.26e-02, GN 3.0, rejected 0.0
+  step 65/120, 293 s, defect on other nodes 2.61e-02, GN 3.0, rejected 0.0
+  step 70/120, 313 s, defect on other nodes 2.92e-02, GN 3.0, rejected 0.0
+  step 75/120, 332 s, defect on other nodes 3.25e-02, GN 3.0, rejected 0.0
+  step 80/120, 353 s, defect on other nodes 4.81e-02, GN 3.0, rejected 0.0
+  step 85/120, 372 s, defect on other nodes 4.51e-02, GN 3.0, rejected 0.0
+  step 90/120, 392 s, defect on other nodes 4.34e-02, GN 3.2, rejected 0.8
+  step 95/120, 412 s, defect on other nodes 1.22e-01, GN 3.0, rejected 0.0
+  step 100/120, 432 s, defect on other nodes 9.34e-02, GN 3.0, rejected 0.0
+  step 105/120, 451 s, defect on other nodes 5.04e-02, GN 3.0, rejected 0.0
+  step 110/120, 475 s, defect on other nodes 7.16e-02, GN 3.4, rejected 1.6
+  step 115/120, 493 s, defect on other nodes 7.76e-02, GN 3.0, rejected 0.0
+  step 120/120, 513 s, defect on other nodes 6.46e-02, GN 3.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 22, "depth": 4, "net": {"polar": 3, "floor": 0.002, "lengths": [0.1, 0.02, 0.004], "centers": "random"}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1860 parameters, fit 2.0e-04, 513 s, GN 3.1, rejected 0.4 | error 0.85 2.11 3.83 5.83 7.90 10.07 | network part 0.18 1.23 2.73 4.53 6.43 8.41 | boundary values alone 0.01 0.90 2.58 4.42 6.30 8.28 | v at the corner 0.02 1.18 2.68 4.45 6.33 8.26
+{"N": 240, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"floor": 0.002, "lengths": [0.1, 0.02, 0.004], "polar": 3}, "order": 3, "refresh": 3, "width": 22}
+  step 10/240, 44 s, defect on other nodes 6.47e-03, GN 3.1, rejected 0.4
+  step 20/240, 81 s, defect on other nodes 6.45e-03, GN 3.0, rejected 0.0
+  step 30/240, 116 s, defect on other nodes 4.24e-03, GN 3.0, rejected 0.0
+  step 40/240, 151 s, defect on other nodes 4.55e-03, GN 3.0, rejected 0.0
+  step 50/240, 187 s, defect on other nodes 6.65e-03, GN 3.0, rejected 0.0
+  step 60/240, 223 s, defect on other nodes 1.12e-02, GN 3.0, rejected 0.0
+  step 70/240, 258 s, defect on other nodes 1.26e-02, GN 3.0, rejected 0.0
+  step 80/240, 295 s, defect on other nodes 1.57e-02, GN 3.0, rejected 0.0
+  step 90/240, 332 s, defect on other nodes 1.34e-02, GN 3.0, rejected 0.0
+  step 100/240, 369 s, defect on other nodes 1.42e-02, GN 3.0, rejected 0.0
+  step 110/240, 404 s, defect on other nodes 2.57e-02, GN 2.6, rejected 0.0
+  step 120/240, 442 s, defect on other nodes 2.68e-02, GN 3.0, rejected 0.0
+  step 130/240, 480 s, defect on other nodes 3.22e-02, GN 3.0, rejected 0.0
+  step 140/240, 513 s, defect on other nodes 3.56e-02, GN 3.0, rejected 0.0
+  step 150/240, 549 s, defect on other nodes 3.88e-02, GN 2.5, rejected 0.0
+  step 160/240, 586 s, defect on other nodes 4.22e-02, GN 2.4, rejected 0.0
+  step 170/240, 622 s, defect on other nodes 4.55e-02, GN 2.5, rejected 0.0
+  step 180/240, 659 s, defect on other nodes 4.95e-02, GN 2.0, rejected 0.0
+  step 190/240, 694 s, defect on other nodes 5.51e-02, GN 2.0, rejected 0.0
+  step 200/240, 731 s, defect on other nodes 5.79e-02, GN 2.0, rejected 0.0
+  step 210/240, 767 s, defect on other nodes 6.47e-02, GN 2.0, rejected 0.0
+  step 220/240, 802 s, defect on other nodes 8.57e-02, GN 2.0, rejected 0.0
+  step 230/240, 837 s, defect on other nodes 8.29e-02, GN 2.0, rejected 0.0
+  step 240/240, 874 s, defect on other nodes 7.76e-02, GN 2.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 22, "depth": 4, "net": {"polar": 3, "floor": 0.002, "lengths": [0.1, 0.02, 0.004]}, "N": 240, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3}
+  1860 parameters, fit 2.0e-04, 874 s, GN 2.6, rejected 0.0 | error 0.29 0.71 1.03 1.62 2.28 3.04 | network part 0.20 0.56 0.70 1.19 1.74 2.44 | boundary values alone 0.01 0.32 0.71 1.00 1.25 1.51 | v at the corner 0.02 0.48 0.56 0.85 0.98 0.98
+{"N": 240, "alpha": 1, "eps": 0.0001, "gauss_steps": 8, "kind": "mlp", "n_boundary": 3500, "n_interior": 7000, "order": 3, "refresh": 3, "width": 32}
+  step 10/240, 130 s, defect on other nodes 4.93e-03, GN 3.0, rejected 0.1
+  step 20/240, 259 s, defect on other nodes 3.67e-03, GN 3.0, rejected 0.0
+  step 30/240, 387 s, defect on other nodes 4.04e-03, GN 3.0, rejected 0.0
+  step 40/240, 516 s, defect on other nodes 1.01e-02, GN 3.0, rejected 0.0
+  step 50/240, 642 s, defect on other nodes 2.36e-02, GN 3.0, rejected 0.0
+  step 60/240, 809 s, defect on other nodes 7.47e-02, GN 3.4, rejected 1.7
+  step 70/240, 965 s, defect on other nodes 1.04e-01, GN 3.1, rejected 0.6
+  step 80/240, 1111 s, defect on other nodes 1.01e-01, GN 2.4, rejected 0.0
+  step 90/240, 1249 s, defect on other nodes 8.82e-02, GN 2.0, rejected 0.0
+  step 100/240, 1422 s, defect on other nodes 5.47e-02, GN 2.0, rejected 0.0
+  step 110/240, 1575 s, defect on other nodes 1.65e-01, GN 2.0, rejected 0.0
+  step 120/240, 1736 s, defect on other nodes 1.74e-01, GN 2.5, rejected 0.0
+  step 130/240, 1893 s, defect on other nodes 1.01e-01, GN 2.0, rejected 0.0
+  step 140/240, 2043 s, defect on other nodes 7.41e-02, GN 2.0, rejected 0.0
+  step 150/240, 2196 s, defect on other nodes 9.48e-02, GN 2.0, rejected 0.0
+  step 160/240, 2355 s, defect on other nodes 1.01e-01, GN 2.2, rejected 0.2
+  step 170/240, 2504 s, defect on other nodes 7.59e-02, GN 2.0, rejected 0.0
+  step 180/240, 2662 s, defect on other nodes 6.30e-02, GN 2.0, rejected 0.0
+  step 190/240, 2819 s, defect on other nodes 5.78e-02, GN 2.0, rejected 0.0
+  step 200/240, 2983 s, defect on other nodes 5.84e-02, GN 2.0, rejected 0.0
+  step 210/240, 3133 s, defect on other nodes 5.54e-02, GN 2.2, rejected 0.0
+  step 220/240, 3286 s, defect on other nodes 5.53e-02, GN 2.1, rejected 0.0
+  step 230/240, 3447 s, defect on other nodes 5.83e-02, GN 2.1, rejected 0.0
+  step 240/240, 3605 s, defect on other nodes 5.76e-02, GN 2.2, rejected 0.2
+RESULT {"kind": "mlp", "width": 32, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "N": 240, "eps": 0.0001, "order": 3, "gauss_steps": 8, "refresh": 3}
+  3363 parameters, fit 7.1e-06, 3605 s, GN 2.4, rejected 0.1 | error 0.28 1.34 1.34 1.88 2.14 2.59 | network part 0.19 1.26 1.05 1.48 1.54 1.84 | boundary values alone 0.00 0.03 0.06 0.08 0.10 0.12 | v at the corner 0.06 1.13 0.58 0.79 0.40 0.23
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {}, "node_seed": 1, "order": 3, "refresh": 3, "seed": 1, "width": 24}
+  LM 70: relative L2 error 8.20e-05, 264 s
+  step 5/120, 27 s, defect on other nodes 6.98e-03, GN 3.2, rejected 1.0
+  step 10/120, 50 s, defect on other nodes 5.61e-03, GN 3.0, rejected 0.0
+  step 15/120, 74 s, defect on other nodes 4.28e-03, GN 3.0, rejected 0.0
+  step 20/120, 99 s, defect on other nodes 4.77e-03, GN 3.0, rejected 0.0
+  step 25/120, 123 s, defect on other nodes 1.15e-02, GN 3.0, rejected 0.0
+  step 30/120, 144 s, defect on other nodes 3.19e-02, GN 3.0, rejected 0.0
+  step 35/120, 165 s, defect on other nodes 5.31e-02, GN 3.0, rejected 0.2
+  step 40/120, 184 s, defect on other nodes 3.53e-02, GN 3.0, rejected 0.0
+  step 45/120, 206 s, defect on other nodes 3.20e-02, GN 3.0, rejected 0.0
+  step 50/120, 228 s, defect on other nodes 4.82e-02, GN 3.0, rejected 0.0
+  step 55/120, 250 s, defect on other nodes 8.60e-02, GN 3.0, rejected 0.0
+  step 60/120, 273 s, defect on other nodes 8.59e-02, GN 3.2, rejected 0.4
+  step 65/120, 297 s, defect on other nodes 7.80e-02, GN 3.0, rejected 0.0
+  step 70/120, 318 s, defect on other nodes 8.03e-02, GN 3.0, rejected 0.0
+  step 75/120, 342 s, defect on other nodes 7.78e-02, GN 3.0, rejected 0.0
+  step 80/120, 363 s, defect on other nodes 7.96e-02, GN 3.0, rejected 0.0
+  step 85/120, 383 s, defect on other nodes 8.01e-02, GN 3.0, rejected 0.0
+  step 90/120, 406 s, defect on other nodes 8.88e-02, GN 3.0, rejected 0.0
+  step 95/120, 430 s, defect on other nodes 9.13e-02, GN 3.0, rejected 0.0
+  step 100/120, 454 s, defect on other nodes 9.09e-02, GN 3.2, rejected 0.4
+  step 105/120, 473 s, defect on other nodes 9.61e-02, GN 3.0, rejected 0.0
+  step 110/120, 492 s, defect on other nodes 9.28e-02, GN 3.0, rejected 0.0
+  step 115/120, 512 s, defect on other nodes 1.06e-01, GN 3.0, rejected 0.0
+  step 120/120, 535 s, defect on other nodes 1.10e-01, GN 3.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 24, "depth": 4, "net": {}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3, "seed": 1, "node_seed": 1}
+  1947 parameters, fit 8.2e-05, 535 s, GN 3.0, rejected 0.1 | error 0.85 2.47 4.11 6.09 8.08 10.13 | network part 0.18 1.76 3.04 4.79 6.60 8.45 | boundary values alone 0.01 1.14 3.16 5.09 7.04 8.97 | v at the corner 0.02 1.68 2.84 4.51 6.17 7.82
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"floor": 0.01, "polar": 1}, "node_seed": 1, "order": 3, "refresh": 3, "seed": 1, "width": 23}
+  LM 70: relative L2 error 4.11e-04, 249 s
+  step 5/120, 33 s, defect on other nodes 7.06e-03, GN 3.2, rejected 1.2
+  step 10/120, 55 s, defect on other nodes 6.26e-03, GN 3.0, rejected 0.0
+  step 15/120, 77 s, defect on other nodes 4.89e-03, GN 3.0, rejected 0.0
+  step 20/120, 99 s, defect on other nodes 4.43e-03, GN 3.0, rejected 0.0
+  step 25/120, 120 s, defect on other nodes 7.66e-03, GN 3.0, rejected 0.0
+  step 30/120, 146 s, defect on other nodes 1.28e-02, GN 3.0, rejected 0.0
+  step 35/120, 172 s, defect on other nodes 1.41e-02, GN 3.0, rejected 0.0
+  step 40/120, 198 s, defect on other nodes 1.36e-02, GN 3.0, rejected 0.0
+  step 45/120, 223 s, defect on other nodes 1.26e-02, GN 3.0, rejected 0.0
+  step 50/120, 245 s, defect on other nodes 1.50e-02, GN 3.0, rejected 0.0
+  step 55/120, 273 s, defect on other nodes 3.00e-02, GN 3.0, rejected 0.8
+  step 60/120, 298 s, defect on other nodes 2.52e-02, GN 3.0, rejected 0.0
+  step 65/120, 323 s, defect on other nodes 3.53e-02, GN 3.0, rejected 0.0
+  step 70/120, 350 s, defect on other nodes 4.54e-02, GN 3.0, rejected 0.0
+  step 75/120, 375 s, defect on other nodes 4.01e-02, GN 3.0, rejected 0.0
+  step 80/120, 404 s, defect on other nodes 4.50e-02, GN 3.4, rejected 1.6
+  step 85/120, 439 s, defect on other nodes 8.23e-02, GN 3.6, rejected 2.4
+  step 90/120, 482 s, defect on other nodes 5.42e-02, GN 4.0, rejected 4.6
+  step 95/120, 526 s, defect on other nodes 5.73e-02, GN 3.8, rejected 3.4
+  step 100/120, 554 s, defect on other nodes 5.32e-02, GN 3.0, rejected 0.0
+  step 105/120, 582 s, defect on other nodes 5.84e-02, GN 3.0, rejected 0.2
+  step 110/120, 610 s, defect on other nodes 5.90e-02, GN 3.0, rejected 0.0
+  step 115/120, 639 s, defect on other nodes 6.20e-02, GN 3.0, rejected 0.0
+  step 120/120, 662 s, defect on other nodes 9.27e-02, GN 3.0, rejected 0.0
+RESULT {"kind": "flexible", "width": 23, "depth": 4, "net": {"polar": 1, "floor": 0.01}, "N": 120, "eps": 0.0001, "alpha": 0, "order": 3, "gauss_steps": 8, "refresh": 3, "seed": 1, "node_seed": 1}
+  1869 parameters, fit 4.1e-04, 662 s, GN 3.1, rejected 0.6 | error 0.86 1.91 2.95 4.15 5.29 6.47 | network part 0.19 0.83 1.19 1.94 2.65 3.36 | boundary values alone 0.01 0.46 1.16 1.91 2.55 3.21 | v at the corner 0.02 0.78 1.12 1.80 2.38 2.90
+{"N": 120, "alpha": 1, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"floor": 0.01, "polar": 1}, "node_seed": 1, "order": 3, "refresh": 3, "seed": 1, "width": 23}
+  step 5/120, 35 s, defect on other nodes 7.20e-03, GN 3.2, rejected 1.2
+  step 10/120, 64 s, defect on other nodes 6.48e-03, GN 3.0, rejected 0.0
+  step 15/120, 94 s, defect on other nodes 4.93e-03, GN 3.0, rejected 0.0
+  step 20/120, 120 s, defect on other nodes 5.84e-03, GN 3.0, rejected 0.0
+  step 25/120, 146 s, defect on other nodes 1.28e-02, GN 3.0, rejected 0.0
+  step 30/120, 172 s, defect on other nodes 2.69e-02, GN 3.0, rejected 0.0
+  step 35/120, 205 s, defect on other nodes 3.59e-02, GN 3.6, rejected 1.8
+  step 40/120, 243 s, defect on other nodes 3.78e-02, GN 3.8, rejected 2.2
+  step 45/120, 274 s, defect on other nodes 2.73e-02, GN 3.2, rejected 0.6
+  step 50/120, 303 s, defect on other nodes 1.68e-02, GN 3.2, rejected 1.4
+  step 55/120, 336 s, defect on other nodes 5.22e-02, GN 3.6, rejected 2.0
+  step 60/120, 378 s, defect on other nodes 6.53e-02, GN 4.0, rejected 5.6
+  step 65/120, 426 s, defect on other nodes 5.07e-02, GN 4.0, rejected 6.0
+  step 70/120, 469 s, defect on other nodes 4.68e-02, GN 4.0, rejected 5.6
+  step 75/120, 515 s, defect on other nodes 4.97e-02, GN 4.0, rejected 6.0
+  step 80/120, 557 s, defect on other nodes 5.11e-02, GN 4.0, rejected 6.0
+  step 85/120, 600 s, defect on other nodes 4.55e-02, GN 4.0, rejected 5.6
+  step 90/120, 645 s, defect on other nodes 6.30e-02, GN 4.0, rejected 5.8
+  step 95/120, 688 s, defect on other nodes 4.47e-02, GN 4.0, rejected 6.0
+  step 100/120, 731 s, defect on other nodes 4.75e-02, GN 4.0, rejected 5.6
+  step 105/120, 778 s, defect on other nodes 4.41e-02, GN 4.0, rejected 5.0
+  step 110/120, 823 s, defect on other nodes 5.76e-02, GN 4.0, rejected 5.8
+  step 115/120, 868 s, defect on other nodes 4.86e-02, GN 4.0, rejected 4.0
+  step 120/120, 913 s, defect on other nodes 5.16e-02, GN 4.0, rejected 3.6
+RESULT {"kind": "flexible", "width": 23, "depth": 4, "net": {"polar": 1, "floor": 0.01}, "N": 120, "eps": 0.0001, "alpha": 1, "order": 3, "gauss_steps": 8, "refresh": 3, "seed": 1, "node_seed": 1}
+  1869 parameters, fit 4.1e-04, 913 s, GN 3.6, rejected 3.3 | error 0.86 1.85 2.78 3.83 4.83 5.78 | network part 0.21 0.68 0.59 1.11 1.57 1.87 | boundary values alone 0.00 0.01 0.02 0.03 0.05 0.07 | v at the corner 0.03 0.61 0.36 0.55 0.43 0.34
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "flexible", "net": {"centers": "random", "floor": 0.01, "polar": 1}, "order": 3, "refresh": 3, "seed": 1, "width": 23}
+  LM 70: relative L2 error 4.11e-04, 253 s
+  step 5/120, 37 s, defect on other nodes 7.34e-03, GN 3.2, rejected 1.0
+  step 10/120, 66 s, defect on other nodes 5.63e-03, GN 3.0, rejected 0.0
+  step 15/120, 92 s, defect on other nodes 4.87e-03, GN 3.0, rejected 0.0
+  step 20/120, 119 s, defect on other nodes 5.33e-03, GN 3.0, rejected 0.0
+  step 25/120, 144 s, defect on other nodes 1.28e-02, GN 3.0, rejected 0.0
+  step 30/120, 170 s, defect on other nodes 3.28e-02, GN 3.0, rejected 0.0
+  step 35/120, 195 s, defect on other nodes 4.63e-02, GN 3.0, rejected 0.0
+  step 40/120, 221 s, defect on other nodes 2.69e-02, GN 3.0, rejected 0.0
+  step 45/120, 250 s, defect on other nodes 2.44e-02, GN 3.0, rejected 0.0
+  step 50/120, 277 s, defect on other nodes 3.82e-02, GN 3.0, rejected 0.0

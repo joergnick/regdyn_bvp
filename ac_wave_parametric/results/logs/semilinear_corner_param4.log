@@ -1,0 +1,1 @@
+{"N": 120, "alpha": 0, "depth": 4, "eps": 0.0001, "gauss_steps": 8, "kind": "enriched", "net": {"start": "fit"}, "order": 3, "refresh": 3, "width": 23}

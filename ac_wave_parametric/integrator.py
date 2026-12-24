@@ -1,3 +1,4 @@
+from math import factorial
 import time
 
 import jax
@@ -115,7 +116,11 @@ class MidpointWave:
     def __init__(self, network, params, speed, sampler, eps, gauss_steps=10, refresh=None, alpha=1.0,
                  lambda_dampening=1.0, tol_gain=1e-2, resample=True, max_rejections=20, max_refresh=4, beta=1.0,
                  defect_tol=None, max_evolved=None, memory=6, tol_power=2, mixed=False,
-                 nonlinearity=None, relax=10, split=0, split_factor=3.0, persist=False, search=False):
+                 nonlinearity=None, relax=10, split=0, split_factor=3.0, persist=False, search=False, scaled=False, order=1):
+        # order: 2 or 3 adds higher-order terms to the Gauss-Newton updates ("geodesic acceleration", Transtrum, Sethna 2012), see step
+        self.order = order
+        # scaled: Marquardt damping mu diag(J^T J) instead of mu I, for parameters of very different sensitivity (learned coordinates)
+        self.scaled = scaled
         # persist: if an update is rejected and no further Jacobian is allowed, go on with more damping (at most
         #          max_rejections in total) instead of ending the step
         self.persist = persist
@@ -128,6 +133,7 @@ class MidpointWave:
         # mixed: single precision for the Gram matrix, see MixedSolver
         self.mixed = mixed
         self.network, self.params, self.speed, self.sampler = network, params, speed, sampler
+        assert not (scaled and (mixed or search)) and not (order > 1 and (mixed or search or defect_tol is not None))
         assert alpha in (0, 1), "alpha = 0: L2(Gamma), alpha = 1: H1(Gamma)"
         assert beta == "balance" or (not isinstance(beta, str) and beta >= 0)
         self.balance, self.beta = beta == "balance", 1.0 if beta == "balance" else float(beta)
@@ -195,6 +201,15 @@ class MidpointWave:
             return jnp.concatenate([inner.ravel(), outer.ravel()])
 
         @jax.jit
+        def curve_derivative(params, params0, terms, *args):
+            # derivative of order k = len(terms) + 1 with respect to s of r(theta(s)) at s = 0, theta(s) = params + sum_{j < k} s^j / j! w_j
+            def along(s):
+                return residual(params + sum(s ** (j + 1) / factorial(j + 1) * w for j, w in enumerate(terms)), params0, *args)
+            for _ in range(len(terms) + 1):
+                along = (lambda f: lambda s: jax.jvp(f, (s,), (1.0,))[1])(along)
+            return along(0.0)
+
+        @jax.jit
         def scores(params, V, z, w, t, tau):
             # sum over the rows of every node of |J V|^2 / k, V (n, k), by forward differentiation
             al, be = interior_coefficients(z, w, tau) if t is None else boundary_coefficients(z, w, t, tau)
@@ -204,7 +219,7 @@ class MidpointWave:
                 return jnp.sum(functional(al, be, du, dg) ** 2, axis=0)
             return jnp.mean(jax.vmap(directional, in_axes=1)(V), axis=0)
 
-        self._jacobian, self._residual, self._scores = jax.jit(jacobian), residual, scores
+        self._jacobian, self._residual, self._scores, self._curve_derivative = jax.jit(jacobian), residual, scores, curve_derivative
         self._jacobian_subset = jax.jit(lambda params, basis, *args: jacobian(params, *args, basis))
         self.factor, self.rng = None, np.random.default_rng(1)
 
@@ -240,6 +255,10 @@ class MidpointWave:
         # fail occasionally). basis = (S, Q): the update is sought in the span of the unit vectors e_i, i in S,
         # and of the columns of Q, which are orthonormal (or zero) and vanish on S (None: all parameters). start: first
         # iterate (default: theta_n)
+        # order > 1: the update is theta(1) - theta on the curve theta(s) = theta + s w_1 + s^2 / 2 w_2 + s^3 / 6 w_3 along which
+        # r(theta(s)) = r + s J w_1 up to terms of order s^(order + 1) in the tangent space: w_1 is the usual update and
+        #     w_k = -(J^T J + (3/2 shift + mu) I)^{-1} J^T d^k/ds^k r(theta + s w_1 + ... + s^(k-1) / (k-1)! w_(k-1)) at s = 0,
+        # i.e. one directional derivative and one solution with the same Cholesky factor for each further order
         beta, (zi, wi, zb, wb, tb) = self.beta, points
         points = (zi, wi, zb, beta * wb, tb)
         p0 = np.asarray(params)
@@ -253,11 +272,12 @@ class MidpointWave:
                 J = np.asarray(self._jacobian(p, *points, tau) if basis is None else
                                self._jacobian_subset(p, basis, *points, tau))
                 G, factor, fresh, renew, refreshes = MixedSolver(J) if self.mixed else gram(J), None, True, False, refreshes + 1
+                D = np.diag(G).copy() if self.scaled else 1.0
             if factor is None and self.mixed:
                 factor = G.factorize(1.5 * shift + mu)
             elif factor is None:
                 A = G.copy(order="F")
-                A[np.diag_indices_from(A)] += 1.5 * shift + mu
+                A[np.diag_indices_from(A)] += 1.5 * shift + mu * D
                 try:
                     factor = scipy.linalg.cho_factor(A, overwrite_a=True)
                 except np.linalg.LinAlgError:  # numerically indefinite (tiny eps): more damping instead of giving up
@@ -281,6 +301,12 @@ class MidpointWave:
                     break
                 mu, factor = mu / 100, None  # converged only for the damped problem
                 continue
+            if self.order > 1:
+                terms = [update]
+                for k in range(2, self.order + 1):
+                    terms.append(-scipy.linalg.cho_solve(factor, J.T @ np.asarray(self._curve_derivative(p, p0, terms, *points, tau)), check_finite=False))
+                p_new = p + sum(w / factorial(k + 1) for k, w in enumerate(terms))
+                distance = 0.5 * shift * np.sum((p_new - p0) ** 2)
             r_new = np.asarray(self._residual(p_new, p0, *points, tau))
             F_new = r_new @ r_new + distance
             quality = (F - F_new) / predicted if np.isfinite(F_new) else -1.0

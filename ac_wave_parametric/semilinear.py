@@ -161,7 +161,8 @@ class SemilinearReference:
     # spectral elements in polar coordinates (corner.Sector), implicit midpoint rule for
     #     c^-2 d_tt psi = Laplace psi + g(d_t psi),  p = d_t psi, v = -grad psi,  psi = 0 on Gamma;
     # the nonlinear equation for the midpoint value is solved by fixed-point iteration (contraction factor of order tau)
-    def __init__(self, c, fine=0.6):  # fine = 0.6 and 1 differ by 2e-5 in the norms
+    def __init__(self, c, fine=0.6):  # fine = 0.6 and 1 differ by 2e-5 in the norms;
+        # error (against free_space.py, sigma = 0.1, t = 0.2, relative): 2.0e-3 (0.6), 0.9e-3 (1)
         self.omega, self.psi0, self.u0 = initial_pulse(c)
         self.domain = Sector(self.omega, radial_mesh(c["R"], 0.004, 0.15 / fine), int(np.ceil(fine * self.omega * c["R"] / 0.15)))
         self.speed, self.g, self.c = WaveSpeed(None, bump_centers(c), c["chi_width"], c["a_max"]), nonlinearity(c), c
@@ -203,7 +204,7 @@ class SemilinearReference:
 
 def reference(c, steps, parameters):
     # solutions (K, frames, nodes, 3) for the given parameters (m, K), cached
-    ref = SemilinearReference(c)
+    ref = SemilinearReference(c, c.get("fine", 0.6))  # the key contains the number of nodes
     key = json.dumps([c[k] for k in ("omega", "R", "sigma", "distance", "T", "frames", "m", "a_max", "chi_width", "kappa", "p_s")]
                      + [steps, len(ref.domain.mass), np.round(parameters, 10).tolist()] + (["compact"] if c["compact"] else []))
     file = os.path.join(CACHE, f"reference_semilinear_{hashlib.md5(key.encode()).hexdigest()[:10]}.npy")

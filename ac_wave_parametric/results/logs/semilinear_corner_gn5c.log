@@ -1,0 +1,35 @@
+{"N": 120, "alpha": 1, "eps": 1e-05, "kind": "mlp", "n_boundary": 3500, "n_interior": 7000, "width": 32}
+{"N": 480, "alpha": 1, "eps": 0.0001, "kind": "mlp", "n_boundary": 3500, "n_interior": 7000, "width": 32}
+  step 20/480, 375 s, defect on other nodes 5.28e-03, GN 4.0, rejected 0.0
+  step 40/480, 751 s, defect on other nodes 3.56e-03, GN 4.0, rejected 0.0
+  step 60/480, 1119 s, defect on other nodes 4.22e-03, GN 3.6, rejected 0.0
+  step 80/480, 1468 s, defect on other nodes 1.08e-02, GN 3.4, rejected 0.0
+  step 100/480, 1852 s, defect on other nodes 2.46e-02, GN 4.0, rejected 0.0
+  step 120/480, 2261 s, defect on other nodes 1.41e-01, GN 5.0, rejected 1.2
+  step 140/480, 2703 s, defect on other nodes 1.88e-01, GN 5.0, rejected 4.2
+  step 160/480, 3123 s, defect on other nodes 2.30e-01, GN 5.0, rejected 4.5
+  step 180/480, 3518 s, defect on other nodes 1.93e-01, GN 5.0, rejected 4.8
+  step 200/480, 3929 s, defect on other nodes 1.25e-01, GN 5.0, rejected 4.5
+  step 220/480, 4321 s, defect on other nodes 2.87e-01, GN 5.0, rejected 4.4
+  step 240/480, 4744 s, defect on other nodes 3.46e-01, GN 5.0, rejected 4.6
+  step 260/480, 5186 s, defect on other nodes 2.57e-01, GN 5.0, rejected 4.7
+  step 280/480, 5589 s, defect on other nodes 2.13e-01, GN 5.0, rejected 4.5
+  step 300/480, 5975 s, defect on other nodes 2.43e-01, GN 5.0, rejected 4.8
+  step 320/480, 6384 s, defect on other nodes 2.42e-01, GN 5.0, rejected 4.8
+  step 340/480, 6827 s, defect on other nodes 2.11e-01, GN 5.0, rejected 5.0
+  step 360/480, 7327 s, defect on other nodes 1.89e-01, GN 5.0, rejected 4.8
+  step 380/480, 7906 s, defect on other nodes 1.86e-01, GN 5.0, rejected 4.7
+  step 400/480, 8428 s, defect on other nodes 1.71e-01, GN 5.0, rejected 5.0
+  step 420/480, 8993 s, defect on other nodes 1.61e-01, GN 5.0, rejected 5.0
+  step 440/480, 9510 s, defect on other nodes 1.66e-01, GN 5.0, rejected 5.0
+  step 460/480, 10026 s, defect on other nodes 1.68e-01, GN 5.0, rejected 5.0
+  step 480/480, 10486 s, defect on other nodes 1.78e-01, GN 5.0, rejected 5.0
+RESULT {"kind": "mlp", "width": 32, "n_interior": 7000, "n_boundary": 3500, "alpha": 1, "N": 480, "eps": 0.0001}
+  3363 parameters, fit 7.1e-06, 10486 s, GN 4.7, rejected 3.6 | error 0.20 1.66 2.30 3.43 3.90 4.45 | network part 0.19 1.65 2.27 3.38 3.83 4.37 | boundary values alone 0.00 0.04 0.11 0.18 0.28 0.38 | v at the corner 0.06 1.29 1.01 1.08 0.61 0.50
+/Users/j.a.nick/Library/CloudStorage/OneDrive-UniversityofBirmingham/Desktop/Codes/regdyn_bvp/ac_wave_parametric/plots/semilinear_corner_gn5.png
+{"N": 480, "alpha": 1, "eps": 1e-05, "kind": "mlp", "n_boundary": 3500, "n_interior": 7000, "width": 32}
+  step 20/480, 423 s, defect on other nodes 1.17e-03, GN 5.0, rejected 0.0
+  step 40/480, 886 s, defect on other nodes 8.89e-04, GN 5.0, rejected 0.0
+  step 60/480, 1347 s, defect on other nodes 1.59e-03, GN 5.0, rejected 0.0
+  step 80/480, 1805 s, defect on other nodes 4.88e-03, GN 5.0, rejected 0.0
+  step 100/480, 2306 s, defect on other nodes 4.30e-02, GN 5.0, rejected 0.8

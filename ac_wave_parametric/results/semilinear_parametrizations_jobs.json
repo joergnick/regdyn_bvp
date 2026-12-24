@@ -1,0 +1,155 @@
+[
+ {
+  "kind": "flexible",
+  "width": 24,
+  "depth": 4,
+  "net": {},
+  "N": 120,
+  "eps": 0.0001,
+  "alpha": 0
+ },
+ {
+  "kind": "flexible",
+  "width": 24,
+  "depth": 4,
+  "net": {},
+  "N": 120,
+  "eps": 0.0001,
+  "alpha": 1
+ },
+ {
+  "kind": "flexible",
+  "width": 24,
+  "depth": 4,
+  "net": {
+   "potential": true
+  },
+  "N": 120,
+  "eps": 0.0001,
+  "alpha": 0
+ },
+ {
+  "kind": "flexible",
+  "width": 23,
+  "depth": 4,
+  "net": {
+   "polar": 1
+  },
+  "N": 120,
+  "eps": 0.0001,
+  "alpha": 0
+ },
+ {
+  "kind": "flexible",
+  "width": 23,
+  "depth": 4,
+  "net": {
+   "polar": 1
+  },
+  "N": 120,
+  "eps": 0.0001,
+  "alpha": 1
+ },
+ {
+  "kind": "pretrained",
+  "width": 64,
+  "net": {
+   "steps": 60000,
+   "evolve": "output"
+  },
+  "n_interior": 4000,
+  "n_boundary": 2000,
+  "N": 120,
+  "eps": 0.0001,
+  "alpha": 0
+ },
+ {
+  "kind": "pretrained",
+  "width": 64,
+  "net": {
+   "steps": 60000,
+   "evolve": "output"
+  },
+  "n_interior": 4000,
+  "n_boundary": 2000,
+  "N": 120,
+  "eps": 0.0001,
+  "alpha": 1
+ },
+ {
+  "kind": "pretrained",
+  "width": 64,
+  "net": {
+   "steps": 60000,
+   "evolve": "output"
+  },
+  "n_interior": 4000,
+  "n_boundary": 2000,
+  "N": 240,
+  "eps": 0.0001,
+  "alpha": 0
+ },
+ {
+  "kind": "pretrained",
+  "width": 64,
+  "net": {
+   "steps": 60000,
+   "evolve": "output"
+  },
+  "n_interior": 4000,
+  "n_boundary": 2000,
+  "N": 240,
+  "eps": 0.0001,
+  "alpha": 1
+ },
+ {
+  "kind": "pretrained",
+  "width": 64,
+  "net": {
+   "steps": 60000,
+   "evolve": "q"
+  },
+  "n_interior": 4000,
+  "n_boundary": 2000,
+  "N": 240,
+  "eps": 0.0001,
+  "alpha": 0
+ },
+ {
+  "kind": "pretrained",
+  "width": 64,
+  "net": {
+   "steps": 60000,
+   "evolve": "q"
+  },
+  "n_interior": 4000,
+  "n_boundary": 2000,
+  "N": 240,
+  "eps": 0.0001,
+  "alpha": 1
+ },
+ {
+  "kind": "flexible",
+  "width": 23,
+  "depth": 4,
+  "net": {
+   "polar": 1,
+   "floor": 0.01
+  },
+  "N": 120,
+  "eps": 0.0001,
+  "alpha": 0
+ },
+ {
+  "kind": "flexible",
+  "width": 23,
+  "depth": 4,
+  "net": {
+   "polar": 1,
+   "floor": 0.01
+  },
+  "N": 120,
+  "eps": 0.0001,
+  "alpha": 1
+ }
+]

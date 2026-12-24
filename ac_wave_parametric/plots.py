@@ -36,6 +36,14 @@ from experiment import HERE, Evaluation, setup
 #        python plots.py corner_convergence runs.jsonl name [more.jsonl]   error over the time step and over eps
 #        python plots.py corner_convergence runs.jsonl name [more.jsonl] t=0.6   the same at t = 0.6
 #        python plots.py corner_convergence runs.jsonl name [more.jsonl] main=full   lines: full Gauss-Newton (or main=gn5, gn10)
+#        python plots.py semilinear_gn5 runs.jsonl name                    the same for the semilinear equation (semilinear_corner.py)
+#        python plots.py parametrizations runs.jsonl name                  L2(Gamma) against H1(Gamma) for all parametrizations in this file
+#        python plots.py norms_convergence runs.jsonl name                 error over the time step for the best of them
+#        python plots.py defects runs.jsonl name [more.jsonl]              errors over the accumulated defects of all runs, both norms
+#        python plots.py corner_errors runs.jsonl name [net] [N]           p over time and the errors with L2(Gamma) and H1(Gamma) of one parametrization
+#        python plots.py centers runs.jsonl name                           learned centre of the coordinates over t, random start
+#        python plots.py traces traces.jsonl name                          error from the boundary values over norms of int p dt on Gamma
+#        python plots.py accumulated_trace runs.jsonl name [more.jsonl]    int p dt along both walls
 
 FOLDER = os.path.join(HERE, "plots")
 INK, MUTED = "#191919", "#666666"
@@ -672,8 +680,9 @@ def corner_convergence_plot(files, name, at=None, main="usual"):
     save(fig, name)
 
 
-def candidate_convergence_plot(file, name, title):
-    # corner_convergence_gn5 for another parametrization (effort.py convergence): lines = file, dotted = 3363 parameters, solver gn5
+def candidate_convergence_plot(file, name, title, other="sine network, 3363 parameters", mark_failed=False):
+    # corner_convergence_gn5 for another parametrization (effort.py convergence): lines = file, dotted = 3363 parameters, solver gn5.
+    # Also for the semilinear equation (semilinear_corner.py), dotted = linear equation; mark_failed: crosses for runs that blew up
     T, eps_all, steps = 1.2, [1e-4, 1e-5], [30, 60, 120, 240, 480]
     def table(path):
         return {(r["config"]["alpha"], r["config"]["N"], r["config"]["eps"]): r for r in (load(path) if os.path.exists(path) else [])}
@@ -681,10 +690,10 @@ def candidate_convergence_plot(file, name, title):
     error = lambda d, a, N, e: 100 * d[a, N, e]["error"][-1]
     thin = dict(lw=1.3, ls=":", ms=4, alpha=0.9)
     fig, axes = plt.subplots(2, 2, figsize=(12, 9.4), sharey=True)
-    alone = {N: 100 * r["error_time"][-1] for d in (old, runs) for (_, N, _), r in d.items()}
+    alone = {N: 100 * r["error_time"][-1] for d in ((runs,) if mark_failed else (old, runs)) for (_, N, _), r in d.items()}
     for a, norm in enumerate([r"$L^2(\Gamma)$", r"$H^1(\Gamma)$"]):
         top, bottom = axes[:, a]
-        top.loglog([T / N for N in steps], [alone[N] for N in steps], color=MUTED, lw=1.5, ls="--", label="time step alone")
+        top.loglog([T / N for N in steps if N in alone], [alone[N] for N in steps if N in alone], color=MUTED, lw=1.5, ls="--", label="time step alone")
         for ax, outer, inner, x, colors, marks in ((top, eps_all, steps, lambda N, e: T / N, sequential(5)[3:], "os"),
                                                    (bottom, steps, eps_all, lambda N, e: e, sequential(6)[1:], "^Dosv")):
             for o, color, mark in zip(outer, colors, marks):
@@ -694,17 +703,333 @@ def candidate_convergence_plot(file, name, title):
                     if points:
                         label = (rf"$\varepsilon = {power(o)}$" if ax is top else rf"$N = {o}$") if d is runs else None
                         ax.loglog(*zip(*points), color=color, marker=mark, label=label, **style)
-            ax.plot([], [], color=MUTED, **thin, label="sine network, 3363 parameters")
+            ax.plot([], [], color=MUTED, **thin, label=other)
             ax.set_xticks([], minor=True)
             ax.legend(fontsize=11, loc="lower right")
             grid(ax)
         top.set(title=norm, xlabel=r"time step $\tau$", xlim=(0.0021, 0.048), ylim=(0.8, 110))
         top.set_xticks([T / N for N in steps[::-1]], [f"{T / N:g}" for N in steps[::-1]])
         bottom.set(xlabel=r"$\varepsilon$", xlim=(0.6e-5, 1.5e-2), xticks=eps_all)
+        failed = [k for k in runs if k[0] == a and not error(runs, *k) < 110] if mark_failed else []
+        for _, N, e in failed:
+            top.plot(T / N, 95, "x", ms=9, mew=2.2, color=sequential(5)[3:][eps_all.index(e)], zorder=6)
+        if failed:
+            top.plot([], [], "x", ms=9, mew=2.2, color=MUTED, label=r"blew up or above 110 \%")
+            top.legend(fontsize=11, loc="lower right")
     for ax in axes[:, 0]:
         ax.set_ylabel(r"relative error at $t = 1.2$ [\%]")
     fig.suptitle(title, fontsize=13)
     fig.tight_layout(w_pad=2, h_pad=2)
+    save(fig, name)
+
+
+def parametrization_name(c):
+    # name of a parametrization of semilinear_corner.py, and True if its start uses the position of the corner
+    o, first = dict(c.get("net", {})), []
+    corner = o.get("centers", "corner") == "corner"
+    knows = corner and bool(o.get("polar") or o.get("warp") == "lens" or o.get("enrich") or o.get("first") == "basis")
+    if c["kind"] == "pretrained":
+        return "pretrained, " + ("low-rank and output weights evolve" if o.get("evolve", "output") == "output" else "low-rank weights evolve"), True
+    if o.get("potential"):
+        first.append(r"$v = -\nabla \psi$")
+    first += [{"grid": "Fourier features", "quadratic": "curved wave fronts", "distance": "circular waves", "gabor": "localized waves",
+               "basis": "local basis functions"}.get(o.get("first"), "")]
+    if o.get("polar"):
+        first.append("log-polar inputs" + (f", {o['polar']} centers" if o["polar"] > 1 and not o.get("lengths") else "") + (rf", $d \geq {o['floor']}$" if o.get("floor") else "") + (f", {len(o['lengths'])} lengths" if o.get("lengths") else ""))
+    first += [{"lens": "learned lenses", "net": "learned coordinates"}.get(o.get("warp"), ""),
+              {"gauss": "Gaussians added", "power": "learned powers added", "levels": "refinement levels added"}.get(o.get("enrich"), "")]
+    first += [t for k, t in (("derivatives", "derivatives in the output"), ("ahead", "start fitted to later waves"), ("gated", "gated"),
+                             ("residual", "residual"), ("separate", "separate networks for $p$, $v$")) if o.get(k)]
+    if o.get("parallel", 1) > 1:
+        first.append(f"sum of {o['parallel']} networks")
+    if o.get("first_activation"):
+        first.append("sine, then tanh")
+    if not o:
+        first.append({4: "plain sine network", 2: "two wide layers", 1: "one wide layer"}[c.get("depth", 4)])
+    if o.get("centers") == "random":
+        first.append("random start" if o.get("first") != "basis" else "uniform")
+    return ", ".join(t for t in first if t), knows
+
+
+def parametrizations_plot(file, name, N=120, eps=1e-4, order=3):
+    # semilinear equation: error at T without the time step part for all parametrizations with about 1900 parameters, L2(Gamma) and H1(Gamma);
+    # order: that of the Gauss-Newton updates (integrator.py), 1 was only used for the first few runs; order 3: at most 8 iterations, 3 Jacobians
+    groups = {}
+    for r in load(file):
+        c = r["config"]
+        if c["N"] == N and c["eps"] == eps and c["kind"] == "flexible" and r["n_params"] < 2500 and c.get("order", 1) == order and (order == 1 or c.get("refresh", 5) == 3) and not c.get("scaled"):
+            e = 100 * r["error_projection"][-1]
+            groups.setdefault(parametrization_name(c), {0: [], 1: []})[c["alpha"]].append(e if np.isfinite(e) else np.inf)
+    plain = groups.pop(("plain sine network", False), None)
+    key = lambda g: np.median(g[1][0] or g[1][1])
+    rows = ([(("plain sine network", False), plain)] if plain else []) + sorted(groups.items(), key=key)
+    top, height = 100, 1.7 + 0.42 * len(rows)
+    fig = plt.figure(figsize=(9.6, height))
+    ax = fig.gca()
+    fig.subplots_adjust(bottom=1.2 / height, top=1 - 0.5 / height)
+    place = lambda e: min(e, top)
+    for y, (_, g) in enumerate(rows):
+        both = [place(np.median(g[a])) for a in (0, 1) if g[a]]
+        ax.plot(both, [y] * len(both), color="0.8", lw=2, zorder=1)
+        for a, mark in ((0, "o"), (1, "s")):
+            for e in g[a] if len(g[a]) > 1 else []:
+                ax.plot(place(e), y, mark, ms=5, color=SLOTS[a], alpha=0.45, mew=0, zorder=2)
+            if g[a]:
+                e = np.median(g[a])
+                ax.plot(place(e), y, mark if e < top else ">", ms=9, color=SLOTS[a], mec="white", mew=1, zorder=3, clip_on=False)
+    if plain:
+        for a in (0, 1):
+            if plain[a]:
+                ax.axvline(np.median(plain[a]), color=SLOTS[a], lw=1, ls=":", zorder=0)
+    ax.plot([], [], "o", ms=9, color=SLOTS[0], label=r"$L^2(\Gamma)$")
+    ax.plot([], [], "s", ms=9, color=SLOTS[1], label=r"$H^1(\Gamma)$")
+    ax.plot([], [], ">", ms=9, color=MUTED, label=r"above 100 \%")
+    ax.set_xscale("log")
+    ax.set(xlim=(0.9 * min([1.0] + [e for _, g in rows for a in (0, 1) for e in g[a]]), top), ylim=(len(rows) - 0.5, -0.7),
+           xlabel=r"error at $t = 1.2$ without the time step part [\%]")
+    ticks = [1, 2, 5, 10, 20, 50, 100]
+    ax.set_xticks(ticks, [str(t) for t in ticks])
+    ax.set_xticks([], minor=True)
+    ax.set_yticks(range(len(rows)), [n + (r" $\ast$" if k else "") for (n, k), _ in rows], color=INK)
+    ax.tick_params(axis="y", length=0)
+    ax.grid(True, axis="x", color="0.9", lw=0.7)
+    ax.set_axisbelow(True)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=12)
+    fig.text(0.02, 0.5 / height, rf"Semilinear equation, about 1900 parameters, $\tau = {1.2 / N:g}$, $\varepsilon = {power(eps)}$. Large marks: median, small marks: single seeds. "
+             "\n" r"Dotted lines: plain sine network. $\ast$: the start uses the position of the corner.", fontsize=11, color=MUTED, va="top")
+    save(fig, name)
+
+
+def norms_convergence_plot(file, name, main="semilinear_corner_gn5.jsonl", refresh=3, eps=1e-4):
+    # semilinear equation: error at T over the time step, one panel per parametrization, colors = norm of the boundary term. First panel: the study with
+    # 3363 parameters and the old solver (file main); the others: updates of order 3, `refresh` Jacobians per step
+    T, steps, runs = 1.2, [30, 60, 120, 240, 480], load(file)
+    def select(net, large=False):
+        return [r for r in runs if r["config"]["kind"] in ("flexible", "mlp") and r["config"].get("net", {}) == net and r["config"].get("depth", 4) == 4
+                and (r["n_params"] > 2500) == large and r["config"].get("order", 1) == 3 and r["config"].get("refresh", 5) == refresh]
+    polar, three = {"polar": 1, "floor": 0.01}, {"polar": 3, "floor": 0.002, "lengths": [0.1, 0.02, 0.004]}
+    panels = [("sine network, solver of the linear study", load(os.path.join(os.path.dirname(file), main))), ("sine network, improved solver", select({}, True)),
+              ("log-polar, random start", select({**polar, "centers": "random"}, True)), ("sine network", select({})),
+              ("log-polar, random start", select({**polar, "centers": "random"})), ("log-polar, start at the corner", select(polar)),
+              ("log-polar, three lengths, at the corner", select(three)), ("learned lenses, start at the corner", select({"warp": "lens", "K": 3}))]
+    panels = [(t, [r for r in c if r["config"]["eps"] == eps]) for t, c in panels]
+    panels = [(t, c) for t, c in panels if c]
+    columns = min(len(panels), 4)
+    rows = -(-len(panels) // columns)
+    fig, axes = plt.subplots(rows, columns, figsize=(3.9 * columns, 0.7 + 4.2 * rows), sharex=True, sharey=True, squeeze=False)
+    alone = {r["config"]["N"]: 100 * r["error_time"][-1] for _, c in panels for r in c}
+    for ax in axes.flat[len(panels):]:
+        ax.set_visible(False)
+    for i, (ax, (title, c)) in enumerate(zip(axes.flat, panels)):
+        ax.loglog([T / N for N in steps if N in alone], [alone[N] for N in steps if N in alone], color=MUTED, lw=1.5, ls="--")
+        for a, mark in ((0, "o"), (1, "s")):
+            for key, look in (("error", dict(lw=2, ms=8)), ("error_projection", dict(lw=1.3, ms=4, ls=":"))):
+                values = {N: [100 * r[key][-1] for r in c if (r["config"]["alpha"], r["config"]["N"]) == (a, N)] for N in steps}
+                values = {N: [v if np.isfinite(v) else np.inf for v in w] for N, w in values.items() if w}
+                line = [(T / N, np.median(w)) for N, w in values.items() if np.median(w) < 110]
+                if line:
+                    ax.loglog(*zip(*line), color=SLOTS[a], marker=mark, mec="white", mew=0.8, zorder=3, **look)
+                if key == "error":
+                    for N, w in values.items():
+                        for v in w if len(w) > 1 else []:
+                            ax.plot(T / N, min(v, 100), mark, ms=4, color=SLOTS[a], alpha=0.5, mew=0, zorder=2)
+                        if not np.median(w) < 110:
+                            ax.plot(T / N, 100, "x", ms=9, mew=2.2, color=SLOTS[a], zorder=4)
+        ax.set(xlim=(0.0021, 0.048), ylim=(0.8, 120))
+        ax.set_xticks([T / N for N in steps[::-1]], [f"{T / N:g}" for N in steps[::-1]])
+        ax.set_xticks([], minor=True)
+        ax.set_yticks([1, 2, 5, 10, 20, 50, 100], ["1", "2", "5", "10", "20", "50", "100"])
+        ax.set_yticks([], minor=True)
+        grid(ax)
+        ax.set_title(title, fontsize=12, pad=21)
+        ax.text(0.5, 1.02, f"{c[0]['n_params']} parameters", transform=ax.transAxes, ha="center", va="bottom", fontsize=11, color=MUTED)
+        if i + columns >= len(panels):
+            ax.set_xlabel(r"time step $\tau$")
+            ax.tick_params(labelbottom=True)
+        if i % columns == 0:
+            ax.set_ylabel(r"relative error at $t = 1.2$ [\%]")
+    handles = [plt.Line2D([], [], color=SLOTS[0], marker="o", lw=2, ms=8, mec="white", label=r"$L^2(\Gamma)$"),
+               plt.Line2D([], [], color=SLOTS[1], marker="s", lw=2, ms=8, mec="white", label=r"$H^1(\Gamma)$"),
+               plt.Line2D([], [], color=MUTED, lw=1.3, ls=":", marker="o", ms=4, label="without the time step part"),
+               plt.Line2D([], [], color=MUTED, lw=1.5, ls="--", label="time step alone"),
+               plt.Line2D([], [], color=MUTED, ls="", marker="x", ms=9, mew=2.2, label=r"above 110 \% or blew up")]
+    fig.tight_layout(w_pad=1.5, h_pad=1.5, rect=(0, 0, 1, 1 - 0.45 / fig.get_figheight()))
+    fig.legend(handles=handles, loc="upper center", ncol=5, fontsize=12, bbox_to_anchor=(0.5, 1.0))
+    save(fig, name)
+
+
+def defects_plot(files, name):
+    # semilinear equation, all runs of semilinear_corner.py: errors at T over the accumulated defects sum_n tau |defect_n| in the norm of the run.
+    # Left: boundary defect (nodes of the steps) and the error that the boundary values cause. Right: defect in Omega and on Gamma on other nodes, plus
+    # the initial error, and the error without the time step part
+    from semilinear import DEFAULTS, extrapolated
+    ref, exact = extrapolated({**DEFAULTS, "m": 0, "compact": True, "sigma": 0.1, "fine": 1.0}, np.zeros((0, 1)))
+    size = ref.norm(exact[0])
+    points = []
+    for r in [r for f in files for r in load(f)]:
+        k, tau = r["steps"], r["t"][-1] / r["config"]["N"]
+        d = [tau * np.sum(np.array(k[q], dtype=float)) for q in ("boundary", "check")]
+        points.append([r["config"]["alpha"], d[0] / size[-1], r["from_boundary"][-1], d[1] / size[-1] + r["fit_error"] * size[0] / size[-1], r["error_projection"][-1]])
+    points = np.array([q for q in points if np.all(np.isfinite(q))], dtype=float)
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.9))
+    for ax, i, title in ((axes[0], 1, "boundary values only"), (axes[1], 3, "whole defect")):
+        x, y = 100 * points[:, i], 100 * points[:, i + 1]
+        lo, hi, bottom, top = 0.6 * x.min(), 1.6 * x.max(), 0.5 * y.min(), 1.6 * y.max()
+        for q in (1, 0.1, 0.01):  # labels where the lines leave the axes
+            ax.plot([lo, hi], [q * lo, q * hi], color="0.75", lw=1, zorder=1)
+            right = q * hi < top
+            ax.annotate(rf"$\times {q:g}$", (hi, q * hi) if right else (top / q, top), xytext=(4, 0) if right else (0, 3), textcoords="offset points", fontsize=11,
+                        color=MUTED, ha="left" if right else "center", va="center" if right else "bottom", annotation_clip=False)
+        for a, mark, label in ((0, "o", r"$L^2(\Gamma)$"), (1, "s", r"$H^1(\Gamma)$")):
+            on = points[:, 0] == a
+            ratio = y[on] / x[on]
+            ax.plot(x[on], y[on], mark, ms=8, color=SLOTS[a], mec="white", mew=1, zorder=3, label=f"{label}: {ratio.min():.2g} to {ratio.max():.2g}")
+        ax.set(xscale="log", yscale="log", xlim=(lo, hi), ylim=(bottom, top))
+        ax.set_title(title, fontsize=12, color=MUTED, pad=20)
+        ax.legend(title="error / defect", loc="lower right", fontsize=11, title_fontsize=11, frameon=True, framealpha=1, edgecolor="none")
+        grid(ax)
+    axes[0].set(xlabel=r"accumulated boundary defect [\% of the solution]", ylabel="error caused by the\nboundary values at $T$ [\\%]")
+    axes[1].set(xlabel=r"accumulated defect [\% of the solution]", ylabel="error at $T$ without\nthe time step part [\\%]")
+    fig.tight_layout(w_pad=3)
+    save(fig, name)
+
+
+def corner_errors_plot(file, name, net="{}", N=240, eps=1e-4, zoom=0.1):
+    # semilinear equation (semilinear_corner.py), one parametrization with both norms: p over time, below the pointwise error of (p, v)
+    # against the midpoint solution with the same time step, i.e. without the time step part
+    from semilinear import DEFAULTS, extrapolated, initial_pulse, reference
+    from semilinear_corner import DEFAULTS as RUN, build
+    problem = {**DEFAULTS, "m": 0, "compact": True, "sigma": 0.1, "fine": 1.0}
+    runs = [r for r in load(file) if (r["config"]["N"], r["config"]["eps"]) == (N, eps) and r["config"].get("net", {}) == json.loads(net)
+            and r["config"].get("seed", 0) == 0 and np.all(np.isfinite(r["error"]))]
+    runs = {r["config"]["alpha"]: r for r in runs}  # alpha = 0: L2(Gamma), 1: H1(Gamma); the last run of each norm
+    (ref, exact), midpoint = extrapolated(problem, np.zeros((0, 1))), reference(problem, N, np.zeros((0, 1)))[1][0]
+    d, exact, t = ref.domain, exact[0], runs[0]["t"]
+    now, errors = ref.norm(exact), {}
+    for a, r in sorted(runs.items()):
+        network, states = build({**RUN, **r["config"]}, *initial_pulse(problem))[0], np.load(r["frames_file"])
+        u = np.array([np.asarray(network.values(q, jnp.array(d.x))[0]) for q in states[(len(states) - 1) // len(t)::(len(states) - 1) // len(t)]])
+        errors[a] = np.sqrt(np.sum((u - midpoint) ** 2, axis=-1))
+        assert np.allclose(np.sqrt(errors[a] ** 2 @ d.mass) / now, r["error_projection"], rtol=1e-3)
+
+    def bound(share, part=1.0):
+        # value that the error exceeds only on this share of the area (of the nodes with part = 1), largest value over all times and both norms
+        w, values = d.mass * part, []
+        for e in np.concatenate(list(errors.values())):
+            order = np.argsort(-e)
+            values.append(e[order][np.searchsorted(np.cumsum(w[order]), share * w.sum())])
+        return max(values)
+    p_max, e_max, near_max = 0.7 * np.abs(exact[:, :, 0]).max(), bound(0.01), bound(0.05, np.hypot(*d.x) < zoom)
+    fig, axes = plt.subplots(3, len(t), figsize=(2.75 * len(t) + 1.6, 8.4), layout="constrained")
+    for j, time in enumerate(t):
+        im = _field(axes[0, j], d, exact[j, :, 0], p_max)
+        axes[0, j].set_title(rf"$t = {time:g}$", fontsize=14)
+        for i, (a, e) in enumerate(errors.items(), 1):
+            im_e = _field(axes[i, j], d, e[j], e_max, "Blues")
+            axes[i, j].set_title(rf"{100 * runs[a]['error_projection'][j]:.1f}\,\%", fontsize=13)
+            inset = axes[i, j].inset_axes([0.56, 0.02, 0.42, 0.42])  # the free quadrant: the same error within |x| < zoom
+            im_near = _field(inset, d, e[j], near_max, "Oranges")
+            inset.set(xlim=(-zoom, zoom), ylim=(-zoom, zoom))
+            for side in inset.spines.values():
+                side.set(visible=True, color=MUTED, lw=0.8)
+    fig.colorbar(im, ax=axes[0], shrink=0.8, pad=0.01, extend="both")
+    fig.colorbar(im_near, ax=axes[1:], shrink=0.6, pad=0.01, extend="max", label=rf"error, $|x|, |y| < {zoom:g}$ (small images)")
+    fig.colorbar(im_e, ax=axes[1:], shrink=0.6, pad=0.01, extend="max", label=r"error $(|e_p|^2 + |e_v|^2)^{1/2}$, whole domain")
+    fig.suptitle(rf"{runs[0]['n_params']} parameters, $\tau = {problem['T'] / N:g}$, $\varepsilon = {power(eps)}$; percentages: relative error without the "
+                 "time step part", fontsize=13, color=MUTED)
+    for ax, label in zip(axes[:, 0], ("solution $p$", r"error with $L^2(\Gamma)$", r"error with $H^1(\Gamma)$")):
+        ax.set_ylabel(label, fontsize=15)
+    save(fig, name)
+
+
+def centers_plot(file, name, N=120, eps=1e-4):
+    # log-polar inputs log sqrt(|x - c|^2 + d^2) whose centre c starts at a random point (semilinear_networks.py): distance of c(t) to the
+    # corner for all seeds, and below the part of the solution that is within 0.1 of the corner
+    from semilinear import DEFAULTS, reference
+    from semilinear_networks import Flexible
+    ref, u = reference({**DEFAULTS, "m": 0, "compact": True, "sigma": 0.1, "fine": 1.0, "frames": 24}, 480, np.zeros((0, 1)))
+    near = np.hypot(*ref.domain.x) < 0.1
+    part = np.sqrt(np.sum(u[0] ** 2, axis=-1) @ (ref.domain.mass * near)) / ref.norm(u[0])
+    fig, axes = plt.subplots(2, 1, figsize=(7.6, 6.2), sharex=True, height_ratios=[2, 1])
+    seeds = set()
+    for r in load(file):
+        c = r["config"]
+        if c["kind"] != "flexible" or c["net"] != {"polar": 1, "floor": 0.01, "centers": "random"} or (c["N"], c["eps"]) != (N, eps) or r["n_params"] > 2500:
+            continue
+        n, F = Flexible(c["width"], c["depth"], **c["net"]), np.load(r["frames_file"])
+        q = F[:, n.offsets[len(n.hidden)]:n.offsets[len(n.hidden) + 1]]
+        axes[0].semilogy(np.linspace(0, r["t"][-1], len(F)), np.hypot(*q.T), color=SLOTS[c["alpha"]], marker="os"[c["alpha"]], ms=4, lw=1.6)
+        seeds.add(c.get("seed", 0))
+    for a, label in ((0, r"$L^2(\Gamma)$"), (1, r"$H^1(\Gamma)$")):
+        axes[0].plot([], [], color=SLOTS[a], marker="os"[a], ms=6, lw=1.6, label=label)
+    axes[0].set_ylabel("distance of the learned\ncenter to the corner")
+    axes[0].legend(loc="upper right", fontsize=12)
+    axes[1].plot(np.linspace(0, 1.2, 25), 100 * np.concatenate([[0.0], part]), color=MUTED, lw=2)
+    axes[1].set(xlabel=r"$t$", ylabel="solution within 0.1\nof the corner [\\%]", xlim=(0, 1.2), ylim=(0, None))
+    for ax in axes:
+        grid(ax)
+    k = len(seeds)
+    axes[0].set_title(f"Log-polar inputs, {k} random start{'s' if k > 1 else ''} per norm", fontsize=12, color=MUTED)
+    fig.align_ylabels(axes)
+    fig.tight_layout(h_pad=1.2)
+    save(fig, name)
+
+
+def traces_plot(file, name):
+    # semilinear equation, all runs (semilinear_corner.py traces): error at T that the boundary values of the network cause, over three norms of
+    # their time integral G = int_0^T p dt on Gamma. By the Dirichlet principle this error is at least |G|_{H^{1/2}(Gamma)} (line in the middle)
+    runs, fig = load(file), plt.figure(figsize=(13.2, 4.6))
+    axes = fig.subplots(1, 3, sharey=True)
+    y = np.array([100 * r["from_boundary"] for r in runs])
+    x = np.array([[100 * v for v in r["integral"][-1]] for r in runs])
+    alpha = np.array([r["config"]["alpha"] for r in runs])
+    names = [r"$\|G\|_{L^2(\Gamma)}$", r"$|G|_{H^{1/2}(\Gamma)}$", r"$|G|_{H^1(\Gamma)}$"]
+    for i, ax in enumerate(axes):
+        for a, mark, label in ((0, "o", r"runs with $L^2(\Gamma)$"), (1, "s", r"runs with $H^1(\Gamma)$")):
+            ax.plot(x[alpha == a, i], y[alpha == a], mark, ms=8, color=SLOTS[a], mec="white", mew=1, label=label, zorder=3)
+        lo, hi = 0.7 * x[:, i].min(), 1.4 * x[:, i].max()
+        if i == 1:
+            ax.plot([lo, hi], [lo, hi], color=MUTED, lw=1.2, label="lower bound", zorder=2)
+        ratio = y / x[:, i]
+        ax.set(xscale="log", yscale="log", xlim=(lo, hi), xlabel=names[i] + r" [\% of the solution]",
+               title=rf"error / norm: {ratio.min():.2g} to {ratio.max():.2g}")
+        ax.title.set(fontsize=12, color=MUTED)
+        grid(ax)
+    axes[0].set_ylabel("error caused by the\nboundary values at $T$ [\\%]")
+    axes[1].legend(loc="lower right", fontsize=11)
+    fig.tight_layout(w_pad=1.5)
+    save(fig, name)
+
+
+def accumulated_trace_plot(files, name):
+    # semilinear equation: G(s) = int_0^T p dt on the two walls over the signed distance s to the corner, for pairs of runs that differ only in
+    # the norm of the boundary term. The error of v is at least the H^{1/2}(Gamma) seminorm of G
+    from semilinear_corner import DEFAULTS, PROBLEM, build, initial_pulse
+    omega, psi0, u0 = initial_pulse({**PROBLEM, "m": 0, "compact": True, "sigma": 0.1})
+    r = np.concatenate([[0.0], np.geomspace(1e-4, 1.2, 600)])
+    walls = [np.array([r, 0 * r]), np.array([r * np.cos(omega), r * np.sin(omega)])]
+    s = np.concatenate([-r[::-1], r])
+    x = np.concatenate([walls[0][:, ::-1], walls[1]], axis=1)
+    runs = {json.dumps(q["config"], sort_keys=True): q for f in files for q in load(f)}
+    want = [(dict(kind="mlp", width=32, n_interior=7000, n_boundary=3500, N=60, eps=1e-4), r"sine network, 3363 parameters, $\tau = 0.02$"),
+            (dict(kind="flexible", width=24, depth=4, net={}, N=120, eps=1e-4), r"sine network, 1947 parameters, $\tau = 0.01$"),
+            (dict(kind="flexible", width=23, depth=4, net={"polar": 1}, N=120, eps=1e-4), r"log-polar inputs, 1869 parameters, $\tau = 0.01$")]
+    fig = plt.figure(figsize=(13.2, 4.2))
+    axes = fig.subplots(1, len(want), sharey=True)
+    for ax, (c, title) in zip(axes, want):
+        for a in (0, 1):
+            q = runs[json.dumps({**c, "alpha": a}, sort_keys=True)]
+            network, frames = build({**DEFAULTS, **q["config"]}, omega, psi0, u0)[0], np.load(q["frames_file"])
+            p = np.array([np.asarray(network.values(f, x)[0][:, 0]) for f in frames])
+            p, dt = p - p[0], q["t"][-1] / (len(frames) - 1)
+            G = dt * (p.sum(0) - (p[0] + p[-1]) / 2)
+            ax.plot(s, 100 * G / 0.1, color=SLOTS[a], lw=1.8, label=[r"$L^2(\Gamma)$", r"$H^1(\Gamma)$"][a], zorder=3 - a)
+        ax.set(xlim=(-0.6, 0.6), xticks=[-0.4, -0.2, 0, 0.2, 0.4], xlabel="signed distance to the corner")
+        ax.set_title(title, fontsize=12, color=MUTED)
+        grid(ax)
+    axes[0].set_ylabel(r"$G / \max \psi_0$ [\%], \ $G = \int_0^T p \, dt$")  # max psi_0 = sigma = 0.1
+    axes[0].legend(fontsize=12)
+    fig.tight_layout(w_pad=1.5)
     save(fig, name)
 
 
@@ -840,6 +1165,23 @@ if __name__ == "__main__":
         corner_network_plot(file, name, *[int(v) for v in rest])
     elif kind == "candidate":
         candidate_convergence_plot(file, name, rest[0])
+    elif kind == "accumulated_trace":
+        accumulated_trace_plot([file, *rest], name)
+    elif kind == "traces":
+        traces_plot(file, name)
+    elif kind == "defects":
+        defects_plot([file, *rest], name)
+    elif kind == "corner_errors":
+        corner_errors_plot(file, name, *rest[:1], *[int(v) for v in rest[1:]])
+    elif kind == "centers":
+        centers_plot(file, name)
+    elif kind == "norms_convergence":
+        norms_convergence_plot(file, name)
+    elif kind == "parametrizations":
+        parametrizations_plot(file, name)
+    elif kind == "semilinear_gn5":
+        candidate_convergence_plot(file, name, "Semilinear equation, sine network with 3363 parameters, Jacobian renewed after every update, at most 5 iterations per step",
+                                   "linear equation", True)
     elif kind == "size":
         size_plot(file, [name, *rest])
     elif kind == "corner":
